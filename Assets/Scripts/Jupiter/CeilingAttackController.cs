@@ -37,9 +37,6 @@ public class CeilingAttackController : MonoBehaviour
             Instantiate(debrisPrefab, anchor.position, Quaternion.Euler(0f, 0f, 180f));
             yield return new WaitForSeconds(Random.Range(delayBetweenDrops.x, delayBetweenDrops.y));
         }
-
-        // give the last piece time to fall before handing control back
-        //yield return new WaitForSeconds(recoveryTime);
         IsRunning = false;
     }
 
@@ -47,8 +44,7 @@ public class CeilingAttackController : MonoBehaviour
     {
         var candidates = new List<Transform>();
         foreach (Transform anchor in anchors)
-        {
-            //bool playerMissing = player == null;
+        { 
 
             float distanceToPlayer = Mathf.Abs(anchor.position.x - player.position.x);
 

@@ -3,11 +3,12 @@ using UnityEngine;
 [RequireComponent(typeof(Rigidbody2D))]
 public class FallingDebris : MonoBehaviour
 {
-    [SerializeField] int damage = 1;
+    [SerializeField] int damage = 10;
     [SerializeField] float lifetimeAfterLanding = 1.5f;
     bool landed;
     void Start()
     {
+        BossDamage.Apply(gameObject, damage);
         Destroy(gameObject, 10f);
     }
     void OnCollisionEnter2D(Collision2D collision)
@@ -16,7 +17,10 @@ public class FallingDebris : MonoBehaviour
 
         if (collision.gameObject.CompareTag("Player"))
         {
-            // deal damage here
+            var health = collision.gameObject.GetComponent<Health>(); // use your actual script name
+            if (health != null)
+                health.Damage(damage);
+
             landed = true;
             Destroy(gameObject);
         }
