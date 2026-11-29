@@ -4,6 +4,13 @@ public class JabAttackArea : MonoBehaviour
 {
     [SerializeField] public int damage = 3;
 
+    private Basic_Movement2 player;
+
+    private void Awake()
+    {
+        player = GetComponentInParent<Basic_Movement2>();
+    }
+
     private void OnTriggerEnter2D(Collider2D collider)
     {
         // Bosses use BossHealth instead of Health
@@ -11,6 +18,8 @@ public class JabAttackArea : MonoBehaviour
         if (bossHealth != null)
         {
             bossHealth.Damage(damage + DamageModifiers.FlatBonus);
+
+            if (player != null) player.ApplyKnockback(collider.bounds.center);
             return;
         }
 

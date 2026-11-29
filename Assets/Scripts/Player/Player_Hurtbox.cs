@@ -24,17 +24,21 @@ public class Player_Hurtbox : MonoBehaviour
         }
     }
 
-    void OnTriggerEnter2D(Collider2D other) {
+    void OnTriggerEnter2D(Collider2D other)
+    {
         Debug.Log("TOUCHING: " + other.name);
 
         // If not invincible, hurt player by the attack's damage and set invincible.
-        if(!invincible) {
+        if (!invincible)
+        {
             BossDamage source = other.GetComponentInParent<BossDamage>();
-            player.HurtPlayer(source != null ? source.damage : defaultDamage);
+            float dmg = source != null ? source.damage : defaultDamage;
+            player.HurtPlayer(dmg, other.bounds.center); // pass the attacker's position so knockback pushes away from it
             invincible = true; itimer = 0.0f;
         }
 
-        if(other.tag == "BossProjectile") {
+        if (other.tag == "BossProjectile")
+        {
             // Destroy the projectile.
             Destroy(other.gameObject);
         }

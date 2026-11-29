@@ -203,6 +203,18 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 421166142908128660, guid: ad4af34d8d483a745bf3290c52f7b6be, type: 3}
+      propertyPath: shakeDuration
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 421166142908128660, guid: ad4af34d8d483a745bf3290c52f7b6be, type: 3}
+      propertyPath: shakeMagnitude
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 421166142908128660, guid: ad4af34d8d483a745bf3290c52f7b6be, type: 3}
+      propertyPath: shakeCameraOnDamage
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 1271919805819237226, guid: ad4af34d8d483a745bf3290c52f7b6be, type: 3}
       propertyPath: m_Layer
       value: 0
@@ -230,6 +242,18 @@ PrefabInstance:
     - target: {fileID: 3665634787247887953, guid: ad4af34d8d483a745bf3290c52f7b6be, type: 3}
       propertyPath: jumpHeight
       value: 25
+      objectReference: {fileID: 0}
+    - target: {fileID: 3665634787247887953, guid: ad4af34d8d483a745bf3290c52f7b6be, type: 3}
+      propertyPath: knockbackHeight
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3665634787247887953, guid: ad4af34d8d483a745bf3290c52f7b6be, type: 3}
+      propertyPath: knockbackLockTime
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3665634787247887953, guid: ad4af34d8d483a745bf3290c52f7b6be, type: 3}
+      propertyPath: knockbackSideSpeed
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 3930302443920900949, guid: ad4af34d8d483a745bf3290c52f7b6be, type: 3}
       propertyPath: m_Layer
@@ -1121,6 +1145,9 @@ MonoBehaviour:
   regen: 1
   regenDelay: 5
   damageMult: 1
+  shakeCameraOnDamage: 0
+  shakeDuration: 0.2
+  shakeMagnitude: 0.3
   returnToHubOnDeath: 1
   returnSceneName: HubWorld
   returnDelay: 2
@@ -1563,6 +1590,8 @@ MonoBehaviour:
   bounds: {fileID: 0}
   topBound: {fileID: 0}
   snapOnStart: 1
+  hitShakeDuration: 1
+  hitShakeMagnitude: 1
 --- !u!81 &2074683447
 AudioListener:
   m_ObjectHideFlags: 0

@@ -21,6 +21,14 @@ public class Basic_Movement2 : MonoBehaviour
     [SerializeField, Min(1f)] private float fallGravityMultiplier = 2.5f; // stronger gravity when falling or when space is let go early
     private bool rising = false;
 
+    [SerializeField] private float knockbackHeight = 1f;       // how high the bump goes
+    [SerializeField] private float knockbackSideSpeed = 4f;    // sideways push 
+    [SerializeField] private float knockbackLockTime = 0.15f;  // how long horizontal input is overridden
+    [SerializeField] private float knockbackCooldown = 1f;     // minimum seconds between knockbacks
+    private float knockbackTimer;
+    private float knockbackVelocityX;
+    private float nextKnockbackTime = 0f;                      // Time.time when knockback is allowed again
+
     [SerializeField] private Transform groundCheck;
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private float groundCheckRadius = 0.1f;
@@ -93,7 +101,16 @@ public class Basic_Movement2 : MonoBehaviour
         }
 
 
-        rb.linearVelocity = new Vector2(moveInput * currentSpeed, rb.linearVelocity.y);
+        if (knockbackTimer > 0f)
+        {
+            knockbackTimer -= Time.deltaTime;
+            rb.linearVelocity = new Vector2(knockbackVelocityX, rb.linearVelocity.y);
+        }
+        else
+        {
+            rb.linearVelocity = new Vector2(moveInput * currentSpeed, rb.linearVelocity.y);
+        }
+
         if (isGrounded)
         {
             jumpCount = 0;
@@ -165,6 +182,39 @@ public class Basic_Movement2 : MonoBehaviour
         playerHealth.Damage(amt);
         return;
     }
+
+    // Damage + knockback away from the source (boss attack, debris, etc.)
+    public void HurtPlayer(float amt, Vector2 sourcePosition)
+    {
+        HurtPlayer(amt);
+        Debug.Log("Knockback is being attempted");
+        ApplyKnockback(sourcePosition);
+    }
+
+    // Call with the world position of whatever hit the player / got hit by the player.
+    public void ApplyKnockback(Vector2 sourcePosition)
+    {
+        if (isGrounded)
+        {
+            return; // air only
+        }
+        if (Time.time < nextKnockbackTime)
+        {
+            return; 
+        }
+        nextKnockbackTime = Time.time + knockbackCooldown;
+
+        float dir = transform.position.x >= sourcePosition.x ? 1f : -1f; // push away from the source
+        knockbackVelocityX = dir * knockbackSideSpeed;
+        knockbackTimer = knockbackLockTime;
+
+        // use the falling gravity so the bump height is predictable
+        rising = false;
+        float gravity = 2f * jumpHeight / (timeToApex * timeToApex) * fallGravityMultiplier;
+        float vy = Mathf.Sqrt(2f * gravity * knockbackHeight);
+        rb.linearVelocity = new Vector2(knockbackVelocityX, vy);
+    }
+
     private void HandleDash()
     {
         if (Input.GetKeyDown(KeyCode.LeftShift) && !dash_cooldown && Time.time >= waitTime && Loadout.IsEquipped(dash))

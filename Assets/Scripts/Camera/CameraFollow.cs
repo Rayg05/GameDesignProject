@@ -2,31 +2,74 @@ using UnityEngine;
 
 public class CameraFollow : MonoBehaviour
 {
+    public static CameraFollow Instance { get; private set; } //lets other scripts call CameraFollow.Instance.Shake()
+
     [SerializeField] private Transform target; //target used for player
     [SerializeField] private Vector3 offset = new Vector3(0f, 5f, -5f); //initial offset of camera
     [SerializeField] private float smoothSpeed = 5f; //movement speed of camera
-    [SerializeField] private Renderer bounds; //optional: camera won't show past the left/right edges of this (e.g. the floor)
-    [SerializeField] private Renderer topBound; //optional: camera won't show above the top edge of this (e.g. the back wall)
+    [SerializeField] private Renderer bounds; 
+    [SerializeField] private Renderer topBound; 
     [SerializeField] private bool snapOnStart = true; //start already on the target instead of gliding/zooming to it
 
+    [Header("Hit Shake")]
+    [SerializeField] private float hitShakeDuration = 0.2f; //how long the shake lasts
+    [SerializeField] private float hitShakeMagnitude = 0.3f; //how far the camera moves at the start of the shake
+
     private Camera cam;
+    private Vector3 basePosition; //where the camera would be without any shake
+    private float shakeTimer;
+    private float shakeDuration;
+    private float shakeMagnitude;
+
+    void Awake()
+    {
+        Instance = this;
+    }
 
     void Start()
     {
         cam = GetComponent<Camera>();
-        if (snapOnStart) SnapToTarget(); //skip the intro zoom
+        basePosition = transform.position;
+        if (snapOnStart) SnapToTarget(); 
     }
 
     public void SnapToTarget()
     {
-        if (target != null) transform.position = GetDesiredPosition(); //jump straight to the target without gliding
+        if (target == null) return;
+        basePosition = GetDesiredPosition(); //jump straight to the target without gliding
+        transform.position = basePosition;
+    }
+
+    public void Shake()
+    {
+        Shake(hitShakeDuration, hitShakeMagnitude);
+    }
+
+    public void Shake(float duration, float magnitude)
+    {
+        // if already shaking, keep whichever shake is stronger
+        if (shakeTimer > 0f && magnitude < shakeMagnitude * (shakeTimer / shakeDuration)) return;
+
+        shakeDuration = duration;
+        shakeMagnitude = magnitude;
+        shakeTimer = duration;
     }
 
     void LateUpdate()
     {
-        if (target == null) return; // base case
+        if (target != null)
+            basePosition = Vector3.Lerp(basePosition, GetDesiredPosition(), smoothSpeed * Time.deltaTime); //move the camera
 
-        transform.position = Vector3.Lerp(transform.position, GetDesiredPosition(), smoothSpeed * Time.deltaTime); //move the camera
+        Vector3 shakeOffset = Vector3.zero;
+        if (shakeTimer > 0f)
+        {
+            shakeTimer -= Time.deltaTime;
+            float falloff = Mathf.Clamp01(shakeTimer / shakeDuration); //shake fades out over time
+            Vector2 random = Random.insideUnitCircle * shakeMagnitude * falloff;
+            shakeOffset = new Vector3(random.x, random.y, 0f);
+        }
+
+        transform.position = basePosition + shakeOffset;
     }
 
     Vector3 GetDesiredPosition()
