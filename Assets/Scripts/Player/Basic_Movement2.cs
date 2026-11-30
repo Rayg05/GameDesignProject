@@ -32,6 +32,9 @@ public class Basic_Movement2 : MonoBehaviour
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private float groundCheckRadius = 0.1f;
 
+    [Header("One-Way Platforms")]
+    [SerializeField] private float platformDropTime = 0.3f; // how long collision with a platform is off after pressing S on it
+
     [Header("Dash")]
     [SerializeField] EquipmentData dash;
     [SerializeField] private float dashSpeed = 140f;     // fixed speed during the dash
@@ -53,6 +56,10 @@ public class Basic_Movement2 : MonoBehaviour
     private float dashReadyTime;
     private float dashDirection = 1f;
     private float externalPushX = 0f; // extra horizontal speed from outside forces (e.g. Jupiter's wind)
+    private Collider2D standingPlatform;  // the one-way platform under the player's feet, if any
+    private Collider2D droppingThrough;   // the platform the player is currently dropping through
+    private float dropEndTime;
+    private readonly Collider2D[] groundHits = new Collider2D[8];
 
     // Right after a jump the feet still overlap the ground for a frame or two; ignore that so it doesn't
     // count as landing (which would refill jumps / allow a second ground jump).
@@ -90,6 +97,7 @@ public class Basic_Movement2 : MonoBehaviour
         if (Input.GetKeyUp(KeyCode.W) || Input.GetKeyUp(KeyCode.UpArrow)) animator.SetBool("Look_Up", false);
 
         HandleDash();
+        HandlePlatformDrop();
         HandleJump();
         UpdateAnimations();
     }
@@ -100,7 +108,7 @@ public class Basic_Movement2 : MonoBehaviour
         Bounds b = bodyCollider.bounds;
         Vector2 feet = new Vector2(b.center.x, b.min.y);
         Vector2 checkSize = new Vector2(b.size.x * 0.9f, groundCheckRadius * 2f);
-        bool touchingGround = Physics2D.OverlapBox(feet, checkSize, 0f, groundLayer);
+        bool touchingGround = CheckGround(feet, checkSize);
         isGrounded = touchingGround && Time.time - lastJumpTime > postJumpGroundIgnore;
         if (isGrounded)
         {
@@ -125,6 +133,53 @@ public class Basic_Movement2 : MonoBehaviour
         // The dash above ignores the push, so it always covers its full distance.
         float vy = Mathf.Max(rb.linearVelocity.y, -maxFallSpeed);
         rb.linearVelocity = new Vector2(moveInput * moveSpeed + externalPushX, vy);
+    }
+
+    // True if the feet are on solid ground. One-way platforms only count when the player is standing on
+    // top of them, not while jumping up through them or dropping down through them.
+    bool CheckGround(Vector2 feet, Vector2 checkSize)
+    {
+        standingPlatform = null;
+        bool grounded = false;
+        int count = Physics2D.OverlapBox(feet, checkSize, 0f, new ContactFilter2D { useLayerMask = true, layerMask = groundLayer, useTriggers = false }, groundHits);
+        for (int i = 0; i < count; i++)
+        {
+            Collider2D hit = groundHits[i];
+            if (hit.GetComponent<OneWayPlatform>() != null)
+            {
+                if (hit == droppingThrough) continue;                      // falling through it on purpose
+                if (rb.linearVelocity.y > 0.1f) continue;                  // jumping up through it
+                if (feet.y < hit.bounds.max.y - 0.3f) continue;            // inside it, not on top
+                standingPlatform = hit;
+            }
+            grounded = true;
+        }
+        return grounded;
+    }
+
+    // Hold S (or Down) while standing on a one-way platform to drop through it.
+    // Holding it keeps dropping through each platform below as you land on it.
+    void HandlePlatformDrop()
+    {
+        bool holdingDown = Input.GetKey(KeyCode.S) || Input.GetKey(KeyCode.DownArrow);
+        if (holdingDown && standingPlatform != null && droppingThrough == null && !dashing)
+        {
+            droppingThrough = standingPlatform;
+            standingPlatform = null;
+            Physics2D.IgnoreCollision(bodyCollider, droppingThrough, true);
+            dropEndTime = Time.time + platformDropTime;
+            isGrounded = false;
+            lastGroundedTime = -10f;   // no coyote jump that would pop the player back up
+            rising = false;
+            rb.linearVelocity = new Vector2(rb.linearVelocity.x, -5f); // start falling right away
+        }
+
+        // Turn the platform solid again once the player has fallen clear of it.
+        if (droppingThrough != null && Time.time >= dropEndTime && !bodyCollider.bounds.Intersects(droppingThrough.bounds))
+        {
+            Physics2D.IgnoreCollision(bodyCollider, droppingThrough, false);
+            droppingThrough = null;
+        }
     }
 
     // Constant horizontal push applied on top of the player's own movement. Pass 0 to stop it.

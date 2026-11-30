@@ -17,6 +17,14 @@ public class Earth_WaterDroplet : MonoBehaviour {
         new System.Collections.Generic.List<Earth_WaterDroplet>();
     float CloudRadius => dropletSize * cloudScale * 0.5f;
 
+    // How many droplets/clouds are in the arena right now (Earth won't start another water attack until it's 0).
+    public static int ActiveCount {
+        get {
+            active.RemoveAll(d => d == null);
+            return active.Count;
+        }
+    }
+
     // True if a cloud of `radius` at `spot` would be at least `gap` away from every other cloud
     // (including droplets still flying to their spot).
     public static bool IsSpotFree(Vector2 spot, float radius, float gap) {

@@ -139,8 +139,14 @@ public class Earth_Boss : Boss
             state_machine.ChangeState(states[0]);
             return;
         }
-        int rand = Random.Range(1, states.Count);
-        state_machine.ChangeState(states[rand]);
+        // No new water attack while clouds from the last one are still in the arena, otherwise they stack up
+        // and box the player into a corner.
+        System.Collections.Generic.List<IState> options = new System.Collections.Generic.List<IState>();
+        for (int i = 1; i < states.Count; i++) {
+            if (states[i] is Earth_WaterCloud && Earth_WaterDroplet.ActiveCount > 0) continue;
+            options.Add(states[i]);
+        }
+        state_machine.ChangeState(options[Random.Range(0, options.Count)]);
     }
 
     // Earth has no animator controller yet (placeholder sprite), so only set parameters once one is assigned.
