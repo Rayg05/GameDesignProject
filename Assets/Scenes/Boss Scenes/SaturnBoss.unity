@@ -227,10 +227,6 @@ PrefabInstance:
       propertyPath: m_Layer
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 3665634787247887953, guid: ad4af34d8d483a745bf3290c52f7b6be, type: 3}
-      propertyPath: jumpHeight
-      value: 25
-      objectReference: {fileID: 0}
     - target: {fileID: 3930302443920900949, guid: ad4af34d8d483a745bf3290c52f7b6be, type: 3}
       propertyPath: m_Layer
       value: 0

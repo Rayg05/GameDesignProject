@@ -8,8 +8,13 @@ public class CameraFollow : MonoBehaviour
     [SerializeField] private Renderer bounds; //optional: camera won't show past the left/right edges of this (e.g. the floor)
     [SerializeField] private Renderer topBound; //optional: camera won't show above the top edge of this (e.g. the back wall)
     [SerializeField] private bool snapOnStart = true; //start already on the target instead of gliding/zooming to it
+    [SerializeField] private float lookAhead = 4f; //how far the camera leads in the direction the target is facing
+    [SerializeField] private float lookAheadSmoothTime = 0.4f; //how quickly the lead swings over when the target turns
 
     private Camera cam;
+    private Vector3 velocity; //used by SmoothDamp
+    private float currentLookAhead;
+    private float lookAheadVelocity;
 
     void Start()
     {
@@ -19,19 +24,34 @@ public class CameraFollow : MonoBehaviour
 
     public void SnapToTarget()
     {
-        if (target != null) transform.position = GetDesiredPosition(); //jump straight to the target without gliding
+        if (target == null) return;
+        currentLookAhead = Facing() * lookAhead;
+        transform.position = GetDesiredPosition(); //jump straight to the target without gliding
+        velocity = Vector3.zero;
     }
 
     void LateUpdate()
     {
         if (target == null) return; // base case
 
-        transform.position = Vector3.Lerp(transform.position, GetDesiredPosition(), smoothSpeed * Time.deltaTime); //move the camera
+        // lead the view in the facing direction, easing over when the target turns around
+        currentLookAhead = Mathf.SmoothDamp(currentLookAhead, Facing() * lookAhead, ref lookAheadVelocity, lookAheadSmoothTime);
+
+        // SmoothDamp eases in and out (no jitter or sudden starts); smoothSpeed 5 = about 0.2s to catch up
+        float smoothTime = 1f / Mathf.Max(smoothSpeed, 0.01f);
+        transform.position = Vector3.SmoothDamp(transform.position, GetDesiredPosition(), ref velocity, smoothTime);
+    }
+
+    // the player flips by mirroring its x scale
+    float Facing()
+    {
+        return target.lossyScale.x >= 0f ? 1f : -1f;
     }
 
     Vector3 GetDesiredPosition()
     {
         Vector3 desiredPosition = target.position + offset; //calculate desired position of camera based on target position and offset
+        desiredPosition.x += currentLookAhead;
         if (bounds != null) desiredPosition.x = ClampToBounds(desiredPosition); //keep the view inside the bounds
         if (topBound != null) desiredPosition.y = ClampToTop(desiredPosition); //don't look over the top of the wall
         return desiredPosition;
