@@ -52,6 +52,7 @@ public class Basic_Movement2 : MonoBehaviour
     private float dashEndTime;
     private float dashReadyTime;
     private float dashDirection = 1f;
+    private float externalPushX = 0f; // extra horizontal speed from outside forces (e.g. Jupiter's wind)
 
     // Right after a jump the feet still overlap the ground for a frame or two; ignore that so it doesn't
     // count as landing (which would refill jumps / allow a second ground jump).
@@ -120,9 +121,16 @@ public class Basic_Movement2 : MonoBehaviour
         float gravity = rising ? RiseGravity : RiseGravity * fallGravityMultiplier;
         rb.gravityScale = gravity / -Physics2D.gravity.y;
 
-        // Instant, responsive horizontal control, and capped fall speed.
+        // Instant, responsive horizontal control (plus any outside push, like wind), and capped fall speed.
+        // The dash above ignores the push, so it always covers its full distance.
         float vy = Mathf.Max(rb.linearVelocity.y, -maxFallSpeed);
-        rb.linearVelocity = new Vector2(moveInput * moveSpeed, vy);
+        rb.linearVelocity = new Vector2(moveInput * moveSpeed + externalPushX, vy);
+    }
+
+    // Constant horizontal push applied on top of the player's own movement. Pass 0 to stop it.
+    public void SetExternalPush(float speedX)
+    {
+        externalPushX = speedX;
     }
 
     void HandleJump()
