@@ -63,6 +63,8 @@ public class InventoryWindow : MonoBehaviour
     //TODO: change so this can only be opened in the hub not during fights
     private void SetOpen(bool open)
     {
+        // closing the inventory unpauses the game, which would cut into a boss's intro dialogue
+        if (open && BossIntroDialogue.IsPlaying) return;
         isOpen = open;
         panel.SetActive(open);
         Time.timeScale = open ? 0f : 1f;

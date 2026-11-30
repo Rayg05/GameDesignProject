@@ -726,6 +726,8 @@ MonoBehaviour:
   target: {fileID: 493244526}
   leftEdgeX: -40
   rightEdgeX: 40
+  introDialogue: {fileID: 11400000, guid: 8932ba6c40fa4cebaf096b1a8b7f5def, type: 2}
+  alwaysPlayIntro: 0
   contactDamage: 5
   projectile: {fileID: 0}
   projectileDamage: 15

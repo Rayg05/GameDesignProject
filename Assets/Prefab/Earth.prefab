@@ -223,6 +223,8 @@ MonoBehaviour:
   target: {fileID: 0}
   leftEdgeX: -76
   rightEdgeX: 76
+  introDialogue: {fileID: 11400000, guid: 8924171070604bec947c2b81d44ea881, type: 2}
+  alwaysPlayIntro: 0
   contactDamage: 5
   idleTime: 1.2
   radialVineDamage: 8
