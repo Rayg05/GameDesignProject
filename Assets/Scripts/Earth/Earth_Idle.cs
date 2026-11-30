@@ -3,7 +3,6 @@ using UnityEngine;
 public class Earth_Idle : IState {
     readonly Earth_Boss earth;
     float timer;
-    const float idleTime = 2.5f;
 
     public Earth_Idle(Earth_Boss boss) {
         earth = boss;
@@ -18,7 +17,7 @@ public class Earth_Idle : IState {
 
     public void Execute() {
         timer += Time.deltaTime;
-        if (timer > idleTime) earth.ChooseNextState();
+        if (timer > earth.idleTime) earth.ChooseNextState();
     }
 
     public void Exit() {

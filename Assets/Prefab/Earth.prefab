@@ -221,16 +221,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Earth_Boss
   projectile: {fileID: 0}
   target: {fileID: 0}
-  leftEdgeX: -55
-  rightEdgeX: 55
+  leftEdgeX: -76
+  rightEdgeX: 76
   contactDamage: 5
+  idleTime: 1.2
   radialVineDamage: 8
   groundVineDamage: 12
   enhancedHealthThreshold: 0.5
   enhancedSpeedMultiplier: 0.6
   teleportCount: 3
-  teleportFadeTime: 0.25
-  teleportPauseTime: 0.3
+  teleportFadeTime: 0.15
+  teleportPauseTime: 0.15
   teleportInnerRadius: 10
   teleportOuterRadius: 18
   teleportMinMoveDistance: 6
@@ -238,12 +239,12 @@ MonoBehaviour:
   radialVineCount: 8
   radialVineLength: 16
   radialVineWidth: 1.5
-  radialWarnTime: 0.45
+  radialWarnTime: 0.35
   radialExtendTime: 0.15
   radialHoldTime: 0.3
   moonSize: 5
-  moonFlyTime: 0.6
-  scaredTime: 0.8
+  moonFlyTime: 0.35
+  scaredTime: 0.45
   scaredShake: 0.3
   groundVinesPerSide: 5
   groundVineSpacing: 13
@@ -256,3 +257,22 @@ MonoBehaviour:
   secondWaveSpacing: 10
   secondWaveOffset: 7
   secondWaveDelay: 1
+  waterDropletDamage: 5
+  cloudDamage: 5
+  waterWindupTime: 0.25
+  waterWaves: 2
+  waterWavePause: 0.15
+  dropletCount: 6
+  dropletCountVariance: 1
+  waterSprayAngle: 70
+  dropletMinDistance: 12
+  dropletMaxDistance: 38
+  cloudGap: 3
+  dropletTravelTime: 0.6
+  dropletSize: 2.5
+  cloudScale: 1.5
+  condenseTime: 0.4
+  cloudLifetime: 10
+  cloudDissipateTime: 0.6
+  enhancedCloudSizeMultiplier: 1.5
+  enhancedCloudLifetimeMultiplier: 1.5

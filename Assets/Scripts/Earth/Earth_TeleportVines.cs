@@ -26,12 +26,7 @@ public class Earth_TeleportVines : IState {
     public void Exit() {
         if (routine != null) earth.StopCoroutine(routine);
         routine = null;
-
-        // Make sure she's back to normal (and on the floor) if the attack was cut short.
-        earth.SetAlpha(1f);
-        earth.Body.enabled = true;
-        Vector3 p = earth.transform.position;
-        earth.transform.position = new Vector3(p.x, earth.StandY, p.z);
+        earth.ResetToFloor(); // in case the attack was cut short
         earth.SetAnim("Teleport", false);
         Debug.Log("Exiting Earth_TeleportVines.");
     }
@@ -44,16 +39,8 @@ public class Earth_TeleportVines : IState {
         float pause = earth.teleportPauseTime * speed;
 
         for (int i = 0; i < count; i++) {
-            // Teleport near the player.
-            yield return Fade(1f, 0f, fade);
-            earth.Body.enabled = false; // can't hurt or be hit while gone
-
             // Somewhere in the ring around the player, on the floor or in the air (she has no gravity, so she hovers).
-            earth.transform.position = PickTeleportPosition();
-            earth.FaceTarget();
-
-            earth.Body.enabled = true;
-            yield return Fade(0f, 1f, fade);
+            yield return earth.TeleportTo(earth.PickTeleportPosition(), fade);
 
             // Shoot vines in evenly spaced directions from her center.
             Vector2 origin = earth.Center;
@@ -69,73 +56,9 @@ public class Earth_TeleportVines : IState {
             yield return new WaitForSeconds(pause);
         }
 
-        // If she ended up in the air, teleport back down to the floor (same spot) before idling.
-        if (!Mathf.Approximately(earth.transform.position.y, earth.StandY)) {
-            yield return Fade(1f, 0f, fade);
-            Vector3 p = earth.transform.position;
-            earth.transform.position = new Vector3(p.x, earth.StandY, p.z);
-            yield return Fade(0f, 1f, fade);
-        }
+        yield return earth.ReturnToFloor(fade);
 
         routine = null;
         earth.ChooseNextState();
-    }
-
-    IEnumerator Fade(float from, float to, float duration) {
-        for (float t = 0f; t < duration; t += Time.deltaTime) {
-            earth.SetAlpha(Mathf.Lerp(from, to, t / duration));
-            yield return null;
-        }
-        earth.SetAlpha(to);
-    }
-
-    // Pluto's body is about 4 x 12.75; used so Earth never reappears on top of the player.
-    static readonly Vector2 playerHalfSize = new Vector2(2f, 6.4f);
-    const float groundSnapDistance = 3f;
-
-    // A random point in the ring between teleportInnerRadius and teleportOuterRadius around the player
-    // (any direction), that keeps her above the floor, under airMaxHeight, inside the arena, not overlapping
-    // the player, and at least teleportMinMoveDistance from where she is now.
-    Vector3 PickTeleportPosition() {
-        Vector3 current = earth.transform.position;
-        if (earth.target == null) return current;
-
-        Vector2 player = earth.target.position;
-        Vector2 offset = earth.Body.offset;                // her transform -> her center
-        Vector2 half = earth.Body.size * 0.5f;
-        bool hasEdges = earth.rightEdgeX > earth.leftEdgeX;
-        float minY = earth.StandY;                         // feet on the floor
-        float maxY = earth.StandY + earth.airMaxHeight;    // feet at max hover height
-
-        Vector3 best = current;
-        float bestScore = float.MinValue;
-        for (int i = 0; i < 40; i++) {
-            // Uniform over the ring's area (sqrt so points aren't bunched toward the inner radius).
-            float angle = Random.Range(0f, Mathf.PI * 2f);
-            float r = Mathf.Sqrt(Random.Range(earth.teleportInnerRadius * earth.teleportInnerRadius,
-                                              earth.teleportOuterRadius * earth.teleportOuterRadius));
-            Vector2 center = player + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * r;
-            Vector3 pos = new Vector3(center.x - offset.x, center.y - offset.y, current.z);
-
-            // Close to the floor (just above or a bit into it): stand on the floor instead of hovering an inch up.
-            if (Mathf.Abs(pos.y - minY) < groundSnapDistance) {
-                pos.y = minY;
-                center.y = minY + offset.y;
-            }
-
-            bool valid = pos.y >= minY && pos.y <= maxY
-                && (!hasEdges || (center.x - half.x >= earth.leftEdgeX && center.x + half.x <= earth.rightEdgeX))
-                && !(Mathf.Abs(center.x - player.x) < half.x + playerHalfSize.x + 0.5f
-                     && Mathf.Abs(center.y - player.y) < half.y + playerHalfSize.y + 0.5f)
-                && Vector2.Distance(pos, current) >= earth.teleportMinMoveDistance;
-            if (valid) return pos;
-
-            // Nothing valid yet: remember the least-bad spot (snapped into bounds) as a fallback.
-            pos.y = Mathf.Clamp(pos.y, minY, maxY);
-            if (hasEdges) pos.x = Mathf.Clamp(pos.x, earth.leftEdgeX + half.x - offset.x, earth.rightEdgeX - half.x - offset.x);
-            float score = Vector2.Distance(pos, current) + Mathf.Abs(pos.x - player.x);
-            if (score > bestScore) { bestScore = score; best = pos; }
-        }
-        return best;
     }
 }

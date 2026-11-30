@@ -73,23 +73,16 @@ public class Earth_VineEruption : IState {
         grow = earth.groundVineGrowTime * speed;
         hold = earth.groundVineHoldTime;
 
-        float reach = earth.groundVinesPerSide * earth.groundVineSpacing; // how far out the first wave goes
-        float lastWaveTime;
-
         if (!enhanced) {
-            yield return Wave(earth.groundVineSpacing, earth.groundVineSpacing, earth.groundVinesPerSide);
-            lastWaveTime = earth.groundVinesPerSide * ripple;
+            yield return Wave(earth.groundVineSpacing, earth.groundVineSpacing);
         } else {
             // Wave 1 runs on its own coroutine so wave 2 can be scheduled against its start time.
-            waveRoutine = earth.StartCoroutine(Wave(earth.groundVineSpacing, earth.groundVineSpacing, earth.groundVinesPerSide));
+            waveRoutine = earth.StartCoroutine(Wave(earth.groundVineSpacing, earth.groundVineSpacing));
 
             // Wave 2's vines shoot up secondWaveDelay after wave 1's retract, giving the player time to
             // move to a new gap. Its glows show up before that, so they can see where the new gaps are.
             yield return new WaitForSeconds(grow * 2f + hold + earth.secondWaveDelay);
-
-            int count2 = Mathf.CeilToInt((reach - earth.secondWaveOffset) / earth.secondWaveSpacing) + 1;
-            yield return Wave(earth.secondWaveOffset, earth.secondWaveSpacing, count2);
-            lastWaveTime = count2 * ripple;
+            yield return Wave(earth.secondWaveOffset, earth.secondWaveSpacing);
         }
 
         Object.Destroy(moon); // the moon leaves once she's lashed out
@@ -106,20 +99,27 @@ public class Earth_VineEruption : IState {
     float ripple, warn, grow, hold;
     Coroutine waveRoutine;
 
-    // Spawns `count` vines on each side of Earth, the first `offset` away and then every `spacing`,
-    // rippling outward.
-    IEnumerator Wave(float offset, float spacing, int count) {
-        for (int i = 0; i < count; i++) {
+    // Spawns vines on both sides of Earth, the first `offset` away and then every `spacing`, rippling
+    // outward until each side reaches the arena edge (so they cover the whole floor wherever she stands).
+    // If the arena edges aren't set, it does groundVinesPerSide per side instead.
+    IEnumerator Wave(float offset, float spacing) {
+        bool hasEdges = earth.rightEdgeX > earth.leftEdgeX;
+        float half = earth.groundVineWidth * 0.5f;
+        for (int i = 0; ; i++) {
             float d = offset + i * spacing;
-            SpawnVine(restPosition.x - d);
-            SpawnVine(restPosition.x + d);
+            float left = restPosition.x - d;
+            float right = restPosition.x + d;
+            bool leftFits = hasEdges ? left - half >= earth.leftEdgeX : i < earth.groundVinesPerSide;
+            bool rightFits = hasEdges ? right + half <= earth.rightEdgeX : i < earth.groundVinesPerSide;
+            if (!leftFits && !rightFits) yield break; // both sides have reached the edge
+
+            if (leftFits) SpawnVine(left);
+            if (rightFits) SpawnVine(right);
             yield return new WaitForSeconds(ripple);
         }
     }
 
     void SpawnVine(float x) {
-        // Skip vines that would be outside the arena.
-        if (earth.rightEdgeX > earth.leftEdgeX && (x < earth.leftEdgeX || x > earth.rightEdgeX)) return;
         Earth_Vine.Spawn(new Vector2(x, earth.GroundY), earth.groundVineWidth, earth.groundVineHeight,
                          earth.groundVineDamage, warn, grow, hold);
     }
