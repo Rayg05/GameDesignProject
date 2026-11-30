@@ -6,11 +6,11 @@ using UnityEngine;
 // Built entirely in code (placeholder art), so no prefab is needed.
 public class Earth_WaterDroplet : MonoBehaviour {
     static readonly Color dropletColor = new Color(0.3f, 0.6f, 1f);
-    static readonly Color cloudColor = new Color(0.88f, 0.92f, 0.97f, 0.9f);
+    static readonly Color cloudColor = Color.white;
 
     Vector2 start, target;
     float travelTime, dropletSize, cloudScale, condenseTime, lifetime, dissipateTime, cloudDamage;
-    SpriteRenderer[] renderers;
+    SpriteRenderer sr;
 
     // Every droplet/cloud currently in the arena, so new ones can be placed without overlapping.
     static readonly System.Collections.Generic.List<Earth_WaterDroplet> active =
@@ -50,14 +50,11 @@ public class Earth_WaterDroplet : MonoBehaviour {
         d.cloudDamage = cloudDamage;
         active.Add(d);
 
-        // Main body plus two smaller puffs (hidden until it turns into a cloud) so the cloud looks lumpy.
-        SpriteRenderer main = go.AddComponent<SpriteRenderer>();
-        main.sprite = Earth_Placeholders.Circle;
-        main.color = dropletColor;
-        main.sortingOrder = 2;
-        SpriteRenderer left = AddPuff(go.transform, new Vector2(-0.38f, -0.12f), 0.65f);
-        SpriteRenderer right = AddPuff(go.transform, new Vector2(0.38f, -0.1f), 0.7f);
-        d.renderers = new[] { main, left, right };
+        // Placeholder art: a blue dot that turns into a white dot when it becomes a cloud.
+        d.sr = go.AddComponent<SpriteRenderer>();
+        d.sr.sprite = Earth_Placeholders.Circle;
+        d.sr.color = dropletColor;
+        d.sr.sortingOrder = 2;
 
         CircleCollider2D col = go.AddComponent<CircleCollider2D>();
         col.isTrigger = true;
@@ -65,18 +62,6 @@ public class Earth_WaterDroplet : MonoBehaviour {
 
         BossDamage.Apply(go, dropletDamage); // Player_Hurtbox reads this on contact
         return d;
-    }
-
-    static SpriteRenderer AddPuff(Transform parent, Vector2 localPos, float size) {
-        GameObject puff = new GameObject("Puff");
-        puff.transform.SetParent(parent, false);
-        puff.transform.localPosition = localPos;
-        puff.transform.localScale = Vector3.one * size;
-        SpriteRenderer sr = puff.AddComponent<SpriteRenderer>();
-        sr.sprite = Earth_Placeholders.Circle;
-        sr.color = new Color(1f, 1f, 1f, 0f);
-        sr.sortingOrder = 2;
-        return sr;
     }
 
     IEnumerator Start() {
@@ -88,21 +73,17 @@ public class Earth_WaterDroplet : MonoBehaviour {
         }
         transform.position = target;
 
-        // Condense into a cloud: grow to cloudScale and turn white, puffs fade in.
+        // Condense into a cloud: grow to cloudScale and turn white.
         BossDamage.Apply(gameObject, cloudDamage);
         float cloudSize = dropletSize * cloudScale;
         for (float t = 0f; t < condenseTime; t += Time.deltaTime) {
             float k = t / condenseTime;
             transform.localScale = Vector3.one * Mathf.Lerp(dropletSize, cloudSize, k);
-            renderers[0].color = Color.Lerp(dropletColor, cloudColor, k);
-            Color puff = cloudColor;
-            puff.a *= k;
-            renderers[1].color = puff;
-            renderers[2].color = puff;
+            sr.color = Color.Lerp(dropletColor, cloudColor, k);
             yield return null;
         }
         transform.localScale = Vector3.one * cloudSize;
-        foreach (SpriteRenderer sr in renderers) sr.color = cloudColor;
+        sr.color = cloudColor;
 
         // Linger, bobbing gently.
         Vector2 home = transform.position;
@@ -117,7 +98,7 @@ public class Earth_WaterDroplet : MonoBehaviour {
         for (float t = 0f; t < dissipateTime; t += Time.deltaTime) {
             Color c = cloudColor;
             c.a *= 1f - t / dissipateTime;
-            foreach (SpriteRenderer sr in renderers) sr.color = c;
+            sr.color = c;
             yield return null;
         }
         Destroy(gameObject);

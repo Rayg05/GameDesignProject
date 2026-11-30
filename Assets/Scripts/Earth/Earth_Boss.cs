@@ -3,7 +3,7 @@ using UnityEngine;
 
 // Earth has three attacks:
 //   Earth_TeleportVines - teleports near the player and shoots 8 vines radially outward after each teleport.
-//   Earth_VineEruption  - gets scared by the Moon and erupts big vines out of the ground (glow telegraph first).
+//   Earth_VineEruption  - erupts big vines out of the ground across the arena (glow telegraph first).
 //   Earth_WaterCloud    - sprays random water droplets at the player that condense into lingering clouds.
 // Enhanced mode (once she drops to enhancedHealthThreshold of max HP, and stays on even if she regens):
 //   teleport attack: one more teleport, and teleports faster.
@@ -42,13 +42,7 @@ public class Earth_Boss : Boss
     public float radialExtendTime = 0.15f;        // time to shoot out (and to retract)
     public float radialHoldTime = 0.3f;           // time fully extended
 
-    [Header("Vine Eruption Attack: Moon Scare")]
-    public float moonSize = 5f;                   // diameter of the moon
-    public float moonFlyTime = 0.35f;              // time for the moon to swoop in
-    public float scaredTime = 0.45f;               // how long Earth shakes before the vines start
-    public float scaredShake = 0.3f;              // shake distance
-
-    [Header("Vine Eruption Attack: Ground Vines")]
+    [Header("Vine Eruption Attack")]
     public int groundVinesPerSide = 5;            // only used if the arena edges aren't set; otherwise vines fill to the edges
     public float groundVineSpacing = 13f;         // gap = spacing - width (player is 4 wide)
     public float groundVineWidth = 4f;
@@ -66,7 +60,9 @@ public class Earth_Boss : Boss
     public float cloudDamage = 5f;                // touching a cloud
     public float waterWindupTime = 0.25f;         // blue tint before the spray (telegraph)
     public int waterWaves = 2;                    // sprays per attack; she teleports once between each
-    public float waterWavePause = 0.15f;           // pause after a spray before teleporting
+    public float waterWavePause = 1f;             // time after a spray before she teleports for the next one
+    public float waterTeleportInnerRadius = 22f;  // water attack teleports farther from the player than the vine
+    public float waterTeleportOuterRadius = 32f;  // attack, so the player has time to react to the spray
     public int dropletCount = 6;                  // average droplets per spray...
     public int dropletCountVariance = 1;          // ...plus or minus this many (random each time)
     public float waterSprayAngle = 70f;           // full width of the cone aimed at the player, in degrees
@@ -197,10 +193,15 @@ public class Earth_Boss : Boss
     static readonly Vector2 playerHalfSize = new Vector2(2f, 6.4f);
     const float groundSnapDistance = 3f;
 
-    // A random point in the ring between teleportInnerRadius and teleportOuterRadius around the player
+    // Teleport spot for the vine attack: the ring between teleportInnerRadius and teleportOuterRadius.
+    public Vector3 PickTeleportPosition() {
+        return PickTeleportPosition(teleportInnerRadius, teleportOuterRadius);
+    }
+
+    // A random point in the ring between innerRadius and outerRadius around the player
     // (any direction), that keeps her above the floor, under airMaxHeight, inside the arena, not overlapping
     // the player, and at least teleportMinMoveDistance from where she is now.
-    public Vector3 PickTeleportPosition() {
+    public Vector3 PickTeleportPosition(float innerRadius, float outerRadius) {
         Vector3 current = transform.position;
         if (target == null) return current;
 
@@ -213,11 +214,10 @@ public class Earth_Boss : Boss
 
         Vector3 best = current;
         float bestScore = float.MinValue;
-        for (int i = 0; i < 40; i++) {
+        for (int i = 0; i < 60; i++) {
             // Uniform over the ring's area (sqrt so points aren't bunched toward the inner radius).
             float angle = Random.Range(0f, Mathf.PI * 2f);
-            float r = Mathf.Sqrt(Random.Range(teleportInnerRadius * teleportInnerRadius,
-                                              teleportOuterRadius * teleportOuterRadius));
+            float r = Mathf.Sqrt(Random.Range(innerRadius * innerRadius, outerRadius * outerRadius));
             Vector2 center = player + new Vector2(Mathf.Cos(angle), Mathf.Sin(angle)) * r;
             Vector3 pos = new Vector3(center.x - offset.x, center.y - offset.y, current.z);
 

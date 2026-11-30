@@ -1,6 +1,6 @@
 using UnityEngine;
 
-// Placeholder sprites generated at runtime for Earth's attack effects (vines, moon, glow).
+// Placeholder sprites generated at runtime for Earth's attack effects (vines, water droplets, glow).
 // Swap these for real art later by giving the effects proper sprites.
 public static class Earth_Placeholders {
     static Sprite squareBottomPivot;

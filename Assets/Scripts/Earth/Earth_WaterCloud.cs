@@ -45,7 +45,10 @@ public class Earth_WaterCloud : IState {
         for (int wave = 0; wave < earth.waterWaves; wave++) {
             if (wave > 0) {
                 yield return new WaitForSeconds(earth.waterWavePause);
-                yield return earth.TeleportTo(earth.PickTeleportPosition(), earth.teleportFadeTime);
+                // Farther out than the vine attack's teleport, so the player can see the spray coming.
+                yield return earth.TeleportTo(earth.PickTeleportPosition(earth.waterTeleportInnerRadius,
+                                                                         earth.waterTeleportOuterRadius),
+                                              earth.teleportFadeTime);
             }
 
             earth.FaceTarget();

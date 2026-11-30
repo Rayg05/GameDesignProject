@@ -242,10 +242,6 @@ MonoBehaviour:
   radialWarnTime: 0.35
   radialExtendTime: 0.15
   radialHoldTime: 0.3
-  moonSize: 5
-  moonFlyTime: 0.35
-  scaredTime: 0.45
-  scaredShake: 0.3
   groundVinesPerSide: 5
   groundVineSpacing: 13
   groundVineWidth: 4
@@ -261,7 +257,9 @@ MonoBehaviour:
   cloudDamage: 5
   waterWindupTime: 0.25
   waterWaves: 2
-  waterWavePause: 0.15
+  waterWavePause: 1
+  waterTeleportInnerRadius: 22
+  waterTeleportOuterRadius: 32
   dropletCount: 6
   dropletCountVariance: 1
   waterSprayAngle: 70
