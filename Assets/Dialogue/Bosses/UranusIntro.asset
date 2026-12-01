@@ -16,6 +16,8 @@ MonoBehaviour:
   npcPortrait: {fileID: 0}
   dialogueBox: {fileID: 0}
   dialogueLines:
-  - 'You''re on my side of the solar system now.'
-  - 'Blink and you''ll miss me.'
+  - Pluto... Pluto... you are way out of your league...
+  - How is a shorty like you going to defeat a gas giant like me?
+  - I don't get why my brother has a soft spot for you.
+  - You won't get to Earth, and I'll make sure of it!
   typingSpeed: 0.04

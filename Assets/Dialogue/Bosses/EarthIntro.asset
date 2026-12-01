@@ -16,6 +16,7 @@ MonoBehaviour:
   npcPortrait: {fileID: 0}
   dialogueBox: {fileID: 0}
   dialogueLines:
-  - 'Pluto? You came all this way?'
-  - 'I don''t want to fight... but I won''t let you walk all over my garden either!'
+  - Pluto..? You came all this way?
+  - I understand why you're mad... but surely we don't need to fight?
+  - I don't like fighting... so I'd like to solve this as qui-
   typingSpeed: 0.04

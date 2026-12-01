@@ -16,6 +16,8 @@ MonoBehaviour:
   npcPortrait: {fileID: 0}
   dialogueBox: {fileID: 0}
   dialogueLines:
-  - 'So, the little planet finally made it out here.'
-  - 'It''s cold this far from the Sun. Let me show you just how cold.'
+  - Hiya Pluto!
+  - Wanting to beat up the big bad Earth for making you not a planet anymore?
+  - Well I'm here to help!
+  - Neptune told me to teach you the basics, so let's go!
   typingSpeed: 0.04
