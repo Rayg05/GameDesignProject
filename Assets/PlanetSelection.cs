@@ -19,9 +19,10 @@ public class PlanetSelection : MonoBehaviour
 
     private GameObject controlsHint; // [A / D] Browse  [E] Select  [ESC] Back
 
-    private string[] planetNames = { "Neptune", "Uranus", "Saturn", "Jupiter", "Other" };
+    // Same order as planetPositions in the Inspector (left to right on screen; the Sun is on the right).
+    private string[] planetNames = { "Larissa", "Uranus", "Saturn", "Jupiter", "Earth" };
     // boss scene for each planet above, in the same order; empty = no boss scene yet
-    private string[] bossScenes = { "LarissaBoss", "UranusBoss", "", "", "" };
+    private string[] bossScenes = { "LarissaBoss", "UranusBoss", "SaturnBoss", "JupiterBoss", "EarthBoss" };
     private int numPlanets;
     private int targetX = 0;
     private int targetY = 0;
@@ -51,6 +52,7 @@ public class PlanetSelection : MonoBehaviour
         numPlanets = planetPositions.Length;
         // Set initial position to the leftmost planet.
         targetPos = planetPositions[0].position;
+        tmp.text = planetNames[0];
 
         // DEBUG
         for(int i = 0; i < planetPositions.Length; i++) {

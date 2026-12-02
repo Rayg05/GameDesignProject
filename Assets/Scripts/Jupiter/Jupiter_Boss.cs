@@ -8,15 +8,17 @@ public class Jupiter_Boss : Boss
     public Vector2 fistSpawnOffset = new Vector2(9f, 0f);  // x is toward the player, y is up
     public float fistAttackMaxDuration = 6f;               // safety cap in case the fist never despawns
 
-    [Header("Wind Attack")]
-    public float windDuration = 15f;
-    public float windStrength = 5f;   // speed added to the player in the wind's direction (player runs at 26)
+    // The wind isn't a state: it lives in the Jupiter_Wind component and runs alongside the attacks
+    // once Jupiter is at half HP. Tune it on that component.
+    protected override void Awake() {
+        if (GetComponent<Jupiter_Wind>() == null) gameObject.AddComponent<Jupiter_Wind>();
+        base.Awake();
+    }
 
     protected override void BuildStates() {
         // IDLE SHOULD BE FIRST ON THE LIST!
         states.Add(new Jupiter_Idle(this));        // 0
         states.Add(new Jupiter_FistAttack(this));  // 1
-        states.Add(new Jupiter_Wind(this));        // 2
     }
 
     // Just Idle, in this case.
@@ -25,7 +27,6 @@ public class Jupiter_Boss : Boss
     }
 
     // Placeholder pattern: Idle -> random attack -> Idle -> ...
-    // TODO: wind should only be picked at half HP.
     public override void ChooseNextState() {
         IState prev = GetCurrentState();
 
@@ -38,11 +39,5 @@ public class Jupiter_Boss : Boss
         // From Idle, pick a random attack.
         int rand = Random.Range(1, states.Count);
         state_machine.ChangeState(states[rand]);
-    }
-
-    // BossHealth destroys Jupiter the moment he dies, so the current state's Exit() never runs.
-    // If he dies mid-wind, stop the wind here so the player isn't left being pushed.
-    void OnDestroy() {
-        if (state_machine != null && state_machine.current_state is Jupiter_Wind wind) wind.Exit();
     }
 }
