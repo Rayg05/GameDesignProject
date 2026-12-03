@@ -17,7 +17,7 @@ public class Jupiter_CeilingAttack : IState
     {
         Debug.Log("Entering Jupiter_CeilingAttack.");
         jupiter.FaceTarget();
-        attack.StartAttack();
+        attack.StartAttack(false);
     }
 
     public void Execute()
