@@ -5,14 +5,11 @@ TagManager:
   serializedVersion: 3
   tags:
   - BossProjectile
-<<<<<<< HEAD
-  - Ground
-  - Pluto
-=======
   - Wall
   - Boss
   - SaturnHat
->>>>>>> main
+  - Ground
+  - Pluto
   layers:
   - Default
   - TransparentFX
