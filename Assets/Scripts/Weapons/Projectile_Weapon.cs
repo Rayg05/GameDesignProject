@@ -33,8 +33,6 @@ public class Projectile_Weapon : MonoBehaviour
             if (anim != null) anim.SetBool("Shooting", false);
             return;
         }
-        //make sure its equipped
-        if (!Loadout.IsEquipped(projectileWeapon)) return;
 
         //reload timer until you can shoot again
         if (isReloading)
@@ -56,7 +54,7 @@ public class Projectile_Weapon : MonoBehaviour
             nextFireTime = Time.time + fireRate;
         }
 
-        //reload whenever you are at 0 or less ammo and press R
+        //reload whenever you are at 0 
         if (currentAmmo <= 0 && !isReloading)
         {
             isReloading = true;
