@@ -9,6 +9,11 @@ public class Health : MonoBehaviour
     [SerializeField] private float regenDelay = 5f;  // delay after damage before regen starts
     [SerializeField] public float damageMult = 1f; //editable damage multiplier so that incoming damage can be edited
 
+    [Header("Camera Shake")]
+    [SerializeField] private bool shakeCameraOnDamage = false; // tick this on the PLAYER only
+    [SerializeField] private float shakeDuration = 0.2f;
+    [SerializeField] private float shakeMagnitude = 0.3f;
+
     [Header("On Death")]
     [SerializeField] private bool returnToHubOnDeath = true; // same fade back to the hub as beating a boss
     [SerializeField] private string returnSceneName = "HubWorld";
@@ -34,6 +39,7 @@ public class Health : MonoBehaviour
 
     private void OnTakeDamage()
     {
+
         needsRegen = true;
         startRegenTime = Time.time + regenDelay;
     }
@@ -42,8 +48,14 @@ public class Health : MonoBehaviour
     {
         if (dead) return;
 
+        Debug.Log($"Damage() on '{name}' | shake ticked: {shakeCameraOnDamage} | camera found: {CameraFollow.Instance != null}");
+
         health -= amount * damageMult;
         HealthChanged?.Invoke(Mathf.Max(health, 0f), maxHP);
+
+        // shake the camera whenever this object (the player) takes a hit
+        if (shakeCameraOnDamage && amount > 0f && CameraFollow.Instance != null)
+            CameraFollow.Instance.Shake(shakeDuration, shakeMagnitude);
 
         if (health <= 0)
         {

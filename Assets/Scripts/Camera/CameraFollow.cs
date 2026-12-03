@@ -2,88 +2,77 @@ using UnityEngine;
 
 public class CameraFollow : MonoBehaviour
 {
-    [SerializeField] private Transform target; //target used for player
-    [SerializeField] private Vector3 offset = new Vector3(0f, 5f, -5f); //initial offset of camera
-    [SerializeField] private float smoothSpeed = 5f; //movement speed of camera
-    [SerializeField] private Renderer bounds; //optional: camera won't show past the left/right edges of this (e.g. the floor)
-    [SerializeField] private Renderer topBound; //optional: camera won't show above the top edge of this (e.g. the back wall)
-    [SerializeField] private bool snapOnStart = true; //start already on the target instead of gliding/zooming to it
-    [SerializeField] private float lookAhead = 4f; //how far the camera leads in the direction the target is facing
-    [SerializeField] private float lookAheadSmoothTime = 0.4f; //how quickly the lead swings over when the target turns
+    public static CameraFollow Instance { get; private set; }
 
-    private Camera cam;
-    private Vector3 velocity; //used by SmoothDamp
-    private float currentLookAhead;
-    private float lookAheadVelocity;
+    [SerializeField] Transform target;
+    [SerializeField] Vector3 offset = new Vector3(0f, 5f, -5f);
+    [SerializeField] float smoothSpeed = 5f;
+    [SerializeField] float minX = -20f;
+    [SerializeField] float maxX = 20f;
+    [SerializeField] float maxY = 10f;
+    [SerializeField] float minY = -10f;
+    [SerializeField] float hitShakeDuration = 1f;
+    [SerializeField] float hitShakeMagnitude = 5f;
+
+    Vector3 basePosition;
+    float shakeTimer;
+    float currentDuration;
+    float currentMagnitude;
+
+    void Awake()
+    {
+        Instance = this;
+    }
 
     void Start()
     {
-        cam = GetComponent<Camera>();
-        if (snapOnStart) SnapToTarget(); //skip the intro zoom
+        SnapToTarget();
     }
 
+    // jump straight onto the target 
     public void SnapToTarget()
     {
         if (target == null) return;
-        currentLookAhead = Facing() * lookAhead;
-        transform.position = GetDesiredPosition(); //jump straight to the target without gliding
-        velocity = Vector3.zero;
-    }
-
-    void LateUpdate()
-    {
-        if (target == null) return; // base case
-
-        // lead the view in the facing direction, easing over when the target turns around
-        currentLookAhead = Mathf.SmoothDamp(currentLookAhead, Facing() * lookAhead, ref lookAheadVelocity, lookAheadSmoothTime);
-
-        // SmoothDamp eases in and out (no jitter or sudden starts); smoothSpeed 5 = about 0.2s to catch up
-        float smoothTime = 1f / Mathf.Max(smoothSpeed, 0.01f);
-        transform.position = Vector3.SmoothDamp(transform.position, GetDesiredPosition(), ref velocity, smoothTime);
-    }
-
-    // the player flips by mirroring its x scale
-    float Facing()
-    {
-        return target.lossyScale.x >= 0f ? 1f : -1f;
+        basePosition = GetDesiredPosition();
+        transform.position = basePosition;
+        shakeTimer = 0f;
     }
 
     Vector3 GetDesiredPosition()
     {
-        Vector3 desiredPosition = target.position + offset; //calculate desired position of camera based on target position and offset
-        desiredPosition.x += currentLookAhead;
-        if (bounds != null) desiredPosition.x = ClampToBounds(desiredPosition); //keep the view inside the bounds
-        if (topBound != null) desiredPosition.y = ClampToTop(desiredPosition); //don't look over the top of the wall
-        return desiredPosition;
+        Vector3 desired = target.position + offset;
+        desired.x = Mathf.Clamp(desired.x, minX, maxX);
+        desired.y = Mathf.Clamp(desired.y, minY, maxY);
+        return desired;
     }
 
-    float ClampToBounds(Vector3 cameraPosition)
+    void LateUpdate()
     {
-        Bounds b = bounds.bounds;
+        if (target == null) return;
 
-        // half the width the camera can see at the depth of the bounds object
-        float halfWidth = HalfViewHeight(b, cameraPosition) * cam.aspect;
+        //moves toward where the camera wants to be
+        basePosition = Vector3.Lerp(basePosition, GetDesiredPosition(), smoothSpeed * Time.deltaTime);
 
-        float minX = b.min.x + halfWidth;
-        float maxX = b.max.x - halfWidth;
-        if (minX > maxX) return b.center.x; // bounds narrower than the view: just center on it
+        //wobble that fades out
+        Vector3 shake = Vector3.zero;
+        if (shakeTimer > 0f)
+        {
+            shakeTimer -= Time.deltaTime;
+            float fade = shakeTimer / currentDuration;
+            shake = Random.insideUnitCircle * currentMagnitude * fade;
+        }
 
-        return Mathf.Clamp(cameraPosition.x, minX, maxX);
+        transform.position = basePosition + shake;
+    }
+    public void Shake()
+    {
+        Shake(hitShakeDuration, hitShakeMagnitude);
     }
 
-    float ClampToTop(Vector3 cameraPosition)
+    public void Shake(float duration, float magnitude)
     {
-        Bounds b = topBound.bounds;
-
-        // lowest point is still free, only the top of the view is held at the wall's top edge
-        float maxY = b.max.y - HalfViewHeight(b, cameraPosition);
-        return Mathf.Min(cameraPosition.y, maxY);
-    }
-
-    // half the height the camera can see at the depth of the given object
-    float HalfViewHeight(Bounds b, Vector3 cameraPosition)
-    {
-        if (cam.orthographic) return cam.orthographicSize;
-        return Mathf.Abs(b.center.z - cameraPosition.z) * Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad);
+        currentDuration = duration;
+        currentMagnitude = magnitude;
+        shakeTimer = duration;
     }
 }

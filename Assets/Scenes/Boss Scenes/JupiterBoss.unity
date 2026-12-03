@@ -217,7 +217,7 @@ MonoBehaviour:
   - {fileID: 1700414242}
   - {fileID: 877718592}
   - {fileID: 1642647631}
-  debrisPrefab: {fileID: 1490146781002820824, guid: 8857bda9f7339504c88dc7aafc3ac2ca, type: 3}
+  debrisPrefab: {fileID: 0}
   player: {fileID: 1602606931}
   minPieces: 10
   maxPieces: 20
@@ -2008,11 +2008,12 @@ MonoBehaviour:
   target: {fileID: 1602606931}
   offset: {x: 0, y: 2.5, z: -50}
   smoothSpeed: 3
-  bounds: {fileID: 0}
-  topBound: {fileID: 0}
-  snapOnStart: 1
-  lookAhead: 4
-  lookAheadSmoothTime: 0.4
+  minX: -20
+  maxX: 20
+  maxY: 10
+  minY: -10
+  hitShakeDuration: 1
+  hitShakeMagnitude: 1
 --- !u!81 &2074683447
 AudioListener:
   m_ObjectHideFlags: 0

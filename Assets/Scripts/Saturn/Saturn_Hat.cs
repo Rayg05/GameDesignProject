@@ -30,7 +30,7 @@ public class Saturn_Hat : IState
             //shoots the hat
             fired = true;
             Transform lt = saturn.transform;
-            GameObject projectile = ((Boss)saturn).projectile;
+            GameObject projectile = saturn.projectile;
             GameObject p1 = GameObject.Instantiate(projectile, lt.position, lt.rotation);
             BossDamage.Apply(p1, saturn.hatDamage);
             p1.GetComponent<Hat_Projectile>().Shoot(new Vector2(-lt.localScale.x, 0));

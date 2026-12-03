@@ -746,11 +746,12 @@ MonoBehaviour:
   target: {fileID: 5169804198190220910}
   offset: {x: 0, y: 2.5, z: -50}
   smoothSpeed: 3
-  bounds: {fileID: 0}
-  topBound: {fileID: 0}
-  snapOnStart: 1
-  lookAhead: 4
-  lookAheadSmoothTime: 0.4
+  minX: -20
+  maxX: 20
+  maxY: 10
+  minY: -10
+  hitShakeDuration: 1
+  hitShakeMagnitude: 1
 --- !u!81 &2074683447
 AudioListener:
   m_ObjectHideFlags: 0

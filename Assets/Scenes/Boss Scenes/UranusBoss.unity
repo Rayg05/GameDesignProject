@@ -645,11 +645,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!212 &1074788858 stripped
-SpriteRenderer:
-  m_CorrespondingSourceObject: {fileID: 4045932356015971921, guid: 75a71cd55fd14a643bf2fc06b110fadb, type: 3}
-  m_PrefabInstance: {fileID: 1792943557}
-  m_PrefabAsset: {fileID: 0}
 --- !u!1 &1189144118
 GameObject:
   m_ObjectHideFlags: 0
@@ -1352,6 +1347,9 @@ MonoBehaviour:
   regen: 1
   regenDelay: 5
   damageMult: 1
+  shakeCameraOnDamage: 0
+  shakeDuration: 0.2
+  shakeMagnitude: 0.3
   returnToHubOnDeath: 1
   returnSceneName: HubWorld
   returnDelay: 2
@@ -1808,9 +1806,12 @@ MonoBehaviour:
   target: {fileID: 8569775284991598}
   offset: {x: 0, y: 16, z: -70}
   smoothSpeed: 3
-  bounds: {fileID: 1074788858}
-  topBound: {fileID: 1584910147}
-  snapOnStart: 1
+  minX: -20
+  maxX: 20
+  maxY: 10
+  minY: -10
+  hitShakeDuration: 1
+  hitShakeMagnitude: 1
 --- !u!81 &2074683447
 AudioListener:
   m_ObjectHideFlags: 0
@@ -1933,6 +1934,10 @@ PrefabInstance:
     - target: {fileID: 4149344224241198165, guid: e595c33099aa704488a015dfae950cb3, type: 3}
       propertyPath: returnToHubOnDeath
       value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 5663766634154847838, guid: e595c33099aa704488a015dfae950cb3, type: 3}
+      propertyPath: knockbackHeight
+      value: 10
       objectReference: {fileID: 0}
     - target: {fileID: 8988230479173707971, guid: e595c33099aa704488a015dfae950cb3, type: 3}
       propertyPath: m_LocalPosition.x
