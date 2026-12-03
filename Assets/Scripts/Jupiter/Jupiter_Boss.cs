@@ -10,9 +10,13 @@ public class Jupiter_Boss : Boss
 
     [Header("Wind Attack")]
     public float windDuration = 15f;
+<<<<<<< HEAD
     public float windStrength = 5f;   // speed added to the player in the wind's direction (player moves at 10)
     public CeilingAttackController ceilingAttackController;
     public Spawn_Minions minion_spawner;
+=======
+    public float windStrength = 5f;   // speed added to the player in the wind's direction (player runs at 26)
+>>>>>>> main
 
     protected override void BuildStates() {
         // IDLE SHOULD BE FIRST ON THE LIST!
@@ -42,5 +46,11 @@ public class Jupiter_Boss : Boss
         // From Idle, pick a random attack.
         int rand = Random.Range(1, states.Count);
         state_machine.ChangeState(states[rand]);
+    }
+
+    // BossHealth destroys Jupiter the moment he dies, so the current state's Exit() never runs.
+    // If he dies mid-wind, stop the wind here so the player isn't left being pushed.
+    void OnDestroy() {
+        if (state_machine != null && state_machine.current_state is Jupiter_Wind wind) wind.Exit();
     }
 }

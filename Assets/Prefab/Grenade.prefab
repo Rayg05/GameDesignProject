@@ -54,7 +54,7 @@ MonoBehaviour:
   hitLayers:
     serializedVersion: 2
     m_Bits: 4294967295
-  explosionSprite: {fileID: 21300006, guid: 947c0cbf176869a45b7fd547776a2b0c, type: 3}
+  explosionSprite: {fileID: -8508967902654733376, guid: 9e1babb6a2d409541ace794c78df69e9, type: 3}
   explosionScale: 15
   explosionDuration: 0.3
 --- !u!50 &869673583368017451

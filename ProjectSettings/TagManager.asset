@@ -5,19 +5,25 @@ TagManager:
   serializedVersion: 3
   tags:
   - BossProjectile
+<<<<<<< HEAD
   - Ground
   - Pluto
+=======
+  - Wall
+  - Boss
+  - SaturnHat
+>>>>>>> main
   layers:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - Boss
   - Water
   - UI
   - Ground
   - background
-  - 
-  - 
+  - Projectile
+  - player
   - 
   - 
   - 

@@ -22,8 +22,8 @@ public class JabAttack : MonoBehaviour
     private SpriteRenderer downAttackAreaRenderer;
 
     private bool attacking = false;
-    private const float baseAttackDuration = 1.15f; //DO NOT CHANGE FOR CLEAN ANIMATION SAKE (length of the attack animation at speed 1)
-    [SerializeField] private float attackSpeed = 1.75f; // >1 = faster attack and animation
+    private const float baseAttackDuration = 1f; //DO NOT CHANGE FOR CLEAN ANIMATION SAKE (length of the attack animation at speed 1)
+    [SerializeField] private float attackSpeed = .2f; // >1 = faster attack and animation
     private float timeToAttack => baseAttackDuration / attackSpeed;
     private float timer = 0f;
 
@@ -115,7 +115,7 @@ public class JabAttack : MonoBehaviour
         }
         if (Input.GetKey(KeyCode.S))
         {
-            //Debug.Log("Up attack branch hit");
+            //Debug.Log("Down attack branch hit");
             attack_Animation.SetBool("Attack_Down", true);
             attack_Down_Effect_Animation.SetBool("Press_Down_Attack", true);
 

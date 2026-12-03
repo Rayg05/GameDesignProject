@@ -392,6 +392,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Pluto
       objectReference: {fileID: 0}
+    - target: {fileID: 2974347782935590562, guid: ad4af34d8d483a745bf3290c52f7b6be, type: 3}
+      propertyPath: attackSpeed
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3665634787247887953, guid: ad4af34d8d483a745bf3290c52f7b6be, type: 3}
       propertyPath: dash
       value: 
@@ -436,8 +440,10 @@ MonoBehaviour:
   reloadCooldown: 10
   bulletSpeed: 50
   fireRate: 0.15
-  projectilePrefab: {fileID: 4468432386827043254, guid: 711d154fbe43a574aba665dbca4e4d89, type: 3}
+  bulletLifetime: 2
+  projectilePrefabs: []
   firePoint: {fileID: 832264017}
+  playerRoot: {fileID: 0}
   projectileWeapon: {fileID: 11400000, guid: fce75ea871050be4ebf6c5717f42936f, type: 2}
 --- !u!1 &560135186
 GameObject:
@@ -630,6 +636,7 @@ MonoBehaviour:
   returnToHubOnDeath: 1
   returnSceneName: HubWorld
   returnDelay: 2
+  deathAnimTime: 30
 --- !u!95 &560135192
 Animator:
   serializedVersion: 7
@@ -834,8 +841,10 @@ MonoBehaviour:
   reloadCooldown: 10
   bulletSpeed: 50
   fireRate: 0.15
-  projectilePrefab: {fileID: 4468432386827043254, guid: 711d154fbe43a574aba665dbca4e4d89, type: 3}
+  bulletLifetime: 2
+  projectilePrefabs: []
   firePoint: {fileID: 832264017}
+  playerRoot: {fileID: 0}
   projectileWeapon: {fileID: 11400000, guid: fce75ea871050be4ebf6c5717f42936f, type: 2}
 --- !u!1 &1014181853
 GameObject:
@@ -1573,8 +1582,7 @@ Transform:
   m_Children:
   - {fileID: 270573591}
   - {fileID: 1227866331}
-  - {fileID: 600907834}
-  m_Father: {fileID: 460498001}
+  m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1001 &8523052625019061875
 PrefabInstance:
@@ -2192,3 +2200,4 @@ SceneRoots:
   - {fileID: 8523052625019061875}
   - {fileID: 1388023645}
   - {fileID: 397275963}
+  - {fileID: 1938387068}

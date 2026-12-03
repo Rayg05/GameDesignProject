@@ -2,7 +2,6 @@ using UnityEngine;
 
 public class Larissa_Boss : Boss
 {
-    public GameObject projectile;
 
     [Header("Attack Damage")]
     public float projectileDamage = 5f; // per ice projectile
