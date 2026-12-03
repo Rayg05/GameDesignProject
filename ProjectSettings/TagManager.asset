@@ -8,6 +8,8 @@ TagManager:
   - Wall
   - Boss
   - SaturnHat
+  - Ground
+  - Pluto
   layers:
   - Default
   - TransparentFX

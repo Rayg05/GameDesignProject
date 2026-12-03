@@ -8,13 +8,17 @@ public class Projectile_Area : MonoBehaviour
     {
         // Bosses use BossHealth instead of Health
         BossHealth bossHealth = collider.GetComponentInParent<BossHealth>();
+        Minion_Health minionhealth = collider.GetComponentInParent<Minion_Health>();
+        Health health = collider.GetComponent<Health>();
         if (bossHealth != null)
         {
             bossHealth.Damage(damage + DamageModifiers.FlatBonus);
             return;
         }
-
-        Health health = collider.GetComponent<Health>();
+        if (minionhealth != null)
+        {
+            minionhealth.Damage(damage + DamageModifiers.FlatBonus);
+        }
         if (health != null)
         {
             health.Damage(damage + DamageModifiers.FlatBonus);

@@ -380,6 +380,8 @@ MonoBehaviour:
   target: {fileID: 0}
   leftEdgeX: 0
   rightEdgeX: 0
+  introDialogue: {fileID: 11400000, guid: 3b6e71708f7740348df66047d51c94a2, type: 2}
+  alwaysPlayIntro: 0
   contactDamage: 5
   whipDamage: 5
   whipDist: 35

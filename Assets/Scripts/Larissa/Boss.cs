@@ -1,6 +1,7 @@
 using NUnit.Framework;
 using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine.SceneManagement;
 
 public abstract class Boss : MonoBehaviour {
     public FSM state_machine { get; private set; }
@@ -9,6 +10,13 @@ public abstract class Boss : MonoBehaviour {
     public float leftEdgeX;
     public float rightEdgeX;
     public float contactDamage = 5f; // touching the boss itself
+
+    [Header("Intro Dialogue (first fight only)")]
+    public NPCDialogue introDialogue;   // what the boss says before the first fight; leave empty for no intro
+    public bool alwaysPlayIntro = false; // testing: play the intro every time, not just the first
+
+    // The boss does nothing until this is true (it stays false while the intro dialogue plays).
+    public bool FightStarted { get; private set; }
 
     protected List<IState> states = new List<IState>();
     int num_states;
@@ -28,11 +36,28 @@ public abstract class Boss : MonoBehaviour {
     }
 
     void Start() {
-        // Start in Larissa_Idle.
+        // First time fighting this boss: talk first, and start the fight when the dialogue is done.
+        if (introDialogue != null && (alwaysPlayIntro || !BossIntroDialogue.HasSeen(IntroId))) {
+            BossIntroDialogue.Play(introDialogue, () => {
+                BossIntroDialogue.MarkSeen(IntroId);
+                BeginFight();
+            });
+        } else {
+            BeginFight();
+        }
+    }
+
+    void BeginFight() {
+        FightStarted = true;
         state_machine.ChangeState(GetStartState());
     }
 
+    // Each boss's intro is remembered separately (scene + boss name).
+    string IntroId => SceneManager.GetActiveScene().name + "/" + gameObject.name;
+
     void Update() {
+        if (!FightStarted) return; // inactive until the intro dialogue is finished
+
         // Execute whatever state we're in, every frame.
         state_machine.Tick();
     }
