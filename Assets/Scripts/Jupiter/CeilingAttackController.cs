@@ -6,7 +6,7 @@ using UnityEngine;
 public class CeilingAttackController : MonoBehaviour
 {
     [SerializeField] Transform[] anchors;
-    [SerializeField] Earth_Teardrop tearPrefab;
+    [SerializeField] GameObject tearPrefab;
     [SerializeField] Transform player;
     [SerializeField] int minPieces = 4;
     [SerializeField] int maxPieces = 5;

@@ -125,9 +125,9 @@ public class Earth_Boss : Boss
     protected override void BuildStates() {
         // IDLE SHOULD BE FIRST ON THE LIST!
         states.Add(new Earth_Idle(this));
-        //states.Add(new Earth_TeleportVines(this)); // 1
-        //states.Add(new Earth_VineEruption(this));  // 2
-        //states.Add(new Earth_WaterCloud(this));    // 3
+        states.Add(new Earth_TeleportVines(this)); // 1
+        states.Add(new Earth_VineEruption(this));  // 2
+        states.Add(new Earth_WaterCloud(this));    // 3
         states.Add(new Earth_CeilingAttack(this, ceilingAttackController));
     }
 

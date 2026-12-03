@@ -20,6 +20,7 @@ public class FallingDebris : MonoBehaviour
             var health = collision.gameObject.GetComponent<Health>(); // use your actual script name
             if (health != null)
                 health.Damage(damage);
+            CameraFollow.Instance?.Shake();
 
             landed = true;
             Destroy(gameObject);
