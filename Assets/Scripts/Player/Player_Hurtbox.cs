@@ -30,8 +30,15 @@ public class Player_Hurtbox : MonoBehaviour
         // If not invincible, hurt player by the attack's damage and set invincible.
         if(!invincible) {
             BossDamage source = other.GetComponentInParent<BossDamage>();
-            player.HurtPlayer(source != null ? source.damage : defaultDamage);
+            if(source == null)
+            {
+                return;
+            }else
+            {
+            player.HurtPlayer(source.damage);
             invincible = true; itimer = 0.0f;
+            }
+            
         }
 
         if(other.tag == "BossProjectile") {
