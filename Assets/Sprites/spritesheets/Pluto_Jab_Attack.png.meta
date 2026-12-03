@@ -102,34 +102,12 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: Base_Attack_Movement_0
+      name: Pluto_Jab_Attack_0
       rect:
         serializedVersion: 2
-        x: 100
-        y: 0
-        width: 1000
-        height: 1333
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: db8f9ad4f054afb50800000000000000
-      internalID: 6627685733658917053
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Base_Attack_Movement_1
-      rect:
-        serializedVersion: 2
-        x: 1150
-        y: 0
-        width: 1000
+        x: 0
+        y: 2666
+        width: 1100
         height: 1333
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -139,19 +117,19 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 055b50d3ceea72a48b192ff3cc637c50
-      internalID: -317748952
+      spriteID: ec796efcaf05812428d53f43553625e7
+      internalID: 1379922003
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Base_Attack_Movement_2
+      name: Pluto_Jab_Attack_1
       rect:
         serializedVersion: 2
-        x: 2250
-        y: 0
-        width: 1000
+        x: 1100
+        y: 2666
+        width: 1100
         height: 1333
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -161,19 +139,19 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 14b4c85ac7145474fb900c418e52da52
-      internalID: -606808014
+      spriteID: 944ab18ab373f8c4b94c3e4b68a28257
+      internalID: 1684180559
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Base_Attack_Movement_3
+      name: Pluto_Jab_Attack_2
       rect:
         serializedVersion: 2
-        x: 3310
-        y: 0
-        width: 1000
+        x: 2200
+        y: 2666
+        width: 1100
         height: 1333
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -183,19 +161,19 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: ada614da813ba3e48bf9eb4615e3294e
-      internalID: -1497107293
+      spriteID: 1cad94daab6107e4e883acc21da72f4c
+      internalID: -1615686000
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Base_Attack_Movement_6
+      name: Pluto_Jab_Attack_3
       rect:
         serializedVersion: 2
-        x: 6650
-        y: 0
-        width: 1000
+        x: 3300
+        y: 2666
+        width: 1100
         height: 1333
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -205,19 +183,19 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 6db3740a46516114c98e9c04606147a8
-      internalID: -1382726128
+      spriteID: 622082bd541fe3d42bd64eb19c137f74
+      internalID: -455835728
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Base_Attack_Movement_7
+      name: Pluto_Jab_Attack_4
       rect:
         serializedVersion: 2
-        x: 7750
-        y: 0
-        width: 1000
+        x: 0
+        y: 1333
+        width: 1100
         height: 1333
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -227,19 +205,19 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 8ca2c1de08dac844fbdda32a83c4229a
-      internalID: -1342697101
+      spriteID: 6ff65661029d3bc4697237c49b26f630
+      internalID: -1792558167
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Base_Attack_Movement_8
+      name: Pluto_Jab_Attack_5
       rect:
         serializedVersion: 2
-        x: 8870
-        y: 0
-        width: 1000
+        x: 1100
+        y: 1333
+        width: 1100
         height: 1333
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -249,19 +227,19 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 9d546e6e8ee439c469c1f2b7e45feab3
-      internalID: -1185553443
+      spriteID: 9c80c3c32b3a9de4a9ff04a2ca92613d
+      internalID: -2018209695
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Base_Attack_Movement_9
+      name: Pluto_Jab_Attack_6
       rect:
         serializedVersion: 2
-        x: 10103
-        y: 0
-        width: 1000
+        x: 2200
+        y: 1333
+        width: 1100
         height: 1333
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -271,19 +249,19 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d78d90f1d91292f43b7b49a23b427426
-      internalID: 756151848
+      spriteID: afccbe7de6b5a644f94760708f8c66b0
+      internalID: -2119031185
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Base_Attack_Movement_11
+      name: Pluto_Jab_Attack_7
       rect:
         serializedVersion: 2
-        x: 11108
-        y: 0
-        width: 1000
+        x: 3300
+        y: 1333
+        width: 1100
         height: 1333
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -293,19 +271,19 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: d466af7c18d4a7e4cbb6cec7b9ba7127
-      internalID: 355634303
+      spriteID: 4706a564cee1d1c4fb310b950f7d7ad6
+      internalID: -1008112485
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Base_Attack_Movement_13
+      name: Pluto_Jab_Attack_8
       rect:
         serializedVersion: 2
-        x: 12201
+        x: 0
         y: 0
-        width: 1000
+        width: 1100
         height: 1333
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -315,19 +293,19 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: b0e782bd357117b4888154f691984af2
-      internalID: -659178291
+      spriteID: 8c93fb0c043848d4697472af67d98977
+      internalID: -1006582992
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Base_Attack_Movement_15
+      name: Pluto_Jab_Attack_9
       rect:
         serializedVersion: 2
-        x: 13321
+        x: 1100
         y: 0
-        width: 1000
+        width: 1100
         height: 1333
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -337,74 +315,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: dba043ff9ad93994394e48ebae5af2e4
-      internalID: 1319166573
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Base_Attack_Movement_17
-      rect:
-        serializedVersion: 2
-        x: 14400
-        y: 0
-        width: 1000
-        height: 1333
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 14d001d201b665e4990a59c27302b518
-      internalID: 692364695
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Base_Attack_Movement_20
-      rect:
-        serializedVersion: 2
-        x: 4420
-        y: 0
-        width: 1000
-        height: 1333
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 430922a3f30c64046b4d15a5320c4486
-      internalID: -1289200266
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Base_Attack_Movement_21
-      rect:
-        serializedVersion: 2
-        x: 5550
-        y: 0
-        width: 1000
-        height: 1333
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 4b929fda93766084a91a5762621ca2f6
-      internalID: 1033562785
+      spriteID: 32e2cf6cf21815149a977417dd350741
+      internalID: 1272684592
       vertices: []
       indices: 
       edges: []
@@ -423,32 +335,18 @@ TextureImporter:
     spriteCustomMetadata:
       entries:
       - key: SpriteEditor.SliceSettings
-        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":4.0,"y":3.0},"gridSpriteSize":{"x":1100.0,"y":1333.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
-      Base_Attack_Movement_0: 6627685733658917053
-      Base_Attack_Movement_1: -317748952
-      Base_Attack_Movement_10: 1336091176
-      Base_Attack_Movement_11: 355634303
-      Base_Attack_Movement_12: 1119080151
-      Base_Attack_Movement_13: -659178291
-      Base_Attack_Movement_14: -1593903373
-      Base_Attack_Movement_15: 1319166573
-      Base_Attack_Movement_16: 2069596767
-      Base_Attack_Movement_17: 692364695
-      Base_Attack_Movement_18: 1844710076
-      Base_Attack_Movement_19: 737539857
-      Base_Attack_Movement_2: -606808014
-      Base_Attack_Movement_20: -1289200266
-      Base_Attack_Movement_21: 1033562785
-      Base_Attack_Movement_22: -369063170
-      Base_Attack_Movement_23: -191287814
-      Base_Attack_Movement_3: -1497107293
-      Base_Attack_Movement_4: 1415836111
-      Base_Attack_Movement_5: -1234389008
-      Base_Attack_Movement_6: -1382726128
-      Base_Attack_Movement_7: -1342697101
-      Base_Attack_Movement_8: -1185553443
-      Base_Attack_Movement_9: 756151848
+      Pluto_Jab_Attack_0: 1379922003
+      Pluto_Jab_Attack_1: 1684180559
+      Pluto_Jab_Attack_2: -1615686000
+      Pluto_Jab_Attack_3: -455835728
+      Pluto_Jab_Attack_4: -1792558167
+      Pluto_Jab_Attack_5: -2018209695
+      Pluto_Jab_Attack_6: -2119031185
+      Pluto_Jab_Attack_7: -1008112485
+      Pluto_Jab_Attack_8: -1006582992
+      Pluto_Jab_Attack_9: 1272684592
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

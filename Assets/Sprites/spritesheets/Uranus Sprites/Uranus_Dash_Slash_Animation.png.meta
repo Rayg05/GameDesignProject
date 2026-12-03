@@ -92,7 +92,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 8192
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
@@ -124,8 +124,8 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 0
-        y: 0
-        width: 2100
+        y: 7200
+        width: 2900
         height: 2400
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -145,9 +145,9 @@ TextureImporter:
       name: Uranus_Dash_Slash_Animation_1
       rect:
         serializedVersion: 2
-        x: 2199
-        y: 0
-        width: 2100
+        x: 2900
+        y: 7200
+        width: 2900
         height: 2400
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -167,9 +167,9 @@ TextureImporter:
       name: Uranus_Dash_Slash_Animation_2
       rect:
         serializedVersion: 2
-        x: 4400
-        y: 0
-        width: 2100
+        x: 5800
+        y: 7200
+        width: 2900
         height: 2400
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -189,9 +189,9 @@ TextureImporter:
       name: Uranus_Dash_Slash_Animation_3
       rect:
         serializedVersion: 2
-        x: 6700
-        y: 0
-        width: 2100
+        x: 8700
+        y: 7200
+        width: 2900
         height: 2400
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -211,9 +211,9 @@ TextureImporter:
       name: Uranus_Dash_Slash_Animation_4
       rect:
         serializedVersion: 2
-        x: 8800
-        y: 0
-        width: 2100
+        x: 11600
+        y: 7200
+        width: 2900
         height: 2400
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -233,9 +233,9 @@ TextureImporter:
       name: Uranus_Dash_Slash_Animation_5
       rect:
         serializedVersion: 2
-        x: 11000
-        y: 0
-        width: 2100
+        x: 0
+        y: 4800
+        width: 2900
         height: 2400
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -255,9 +255,9 @@ TextureImporter:
       name: Uranus_Dash_Slash_Animation_6
       rect:
         serializedVersion: 2
-        x: 13200
-        y: 0
-        width: 2100
+        x: 2900
+        y: 4800
+        width: 2900
         height: 2400
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -269,6 +269,292 @@ TextureImporter:
       bones: []
       spriteID: aa9bb88785c767020800000000000000
       internalID: 2339193775886940586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Uranus_Dash_Slash_Animation_7
+      rect:
+        serializedVersion: 2
+        x: 5800
+        y: 4800
+        width: 2900
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 21b1976c554de364b9ed1fd58f65edae
+      internalID: -575638928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Uranus_Dash_Slash_Animation_8
+      rect:
+        serializedVersion: 2
+        x: 8700
+        y: 4800
+        width: 2900
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 72b07845b8b028844b7858999e2a30c4
+      internalID: -289324707
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Uranus_Dash_Slash_Animation_9
+      rect:
+        serializedVersion: 2
+        x: 11600
+        y: 4800
+        width: 2900
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: cc7e39df700ec6c49b6a9bf7c590d681
+      internalID: -512389582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Uranus_Dash_Slash_Animation_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2400
+        width: 2900
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4c56a5a6e88fd7747b38498ff63656e1
+      internalID: 492584750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Uranus_Dash_Slash_Animation_11
+      rect:
+        serializedVersion: 2
+        x: 2900
+        y: 2400
+        width: 2900
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 8868173675c8fa248bdf555c8c7da991
+      internalID: 1317718855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Uranus_Dash_Slash_Animation_12
+      rect:
+        serializedVersion: 2
+        x: 5800
+        y: 2400
+        width: 2900
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d2ac64b28fa3b2842ba0fa97583dd731
+      internalID: 228377350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Uranus_Dash_Slash_Animation_13
+      rect:
+        serializedVersion: 2
+        x: 8700
+        y: 2400
+        width: 2900
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: bc54c6b93854dd84386b9e2d1a4c2c81
+      internalID: -413116174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Uranus_Dash_Slash_Animation_14
+      rect:
+        serializedVersion: 2
+        x: 11600
+        y: 2400
+        width: 2900
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61bfd4c795d5fa74a800f239b879df11
+      internalID: 176325974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Uranus_Dash_Slash_Animation_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 2900
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 61ecd6ed4317cd541a4a5ed1a1dca47b
+      internalID: -1174628291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Uranus_Dash_Slash_Animation_16
+      rect:
+        serializedVersion: 2
+        x: 2900
+        y: 0
+        width: 2900
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 50e501af81e1d5d409e39440695207c6
+      internalID: 1516773383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Uranus_Dash_Slash_Animation_17
+      rect:
+        serializedVersion: 2
+        x: 5800
+        y: 0
+        width: 2900
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c7e89dbae7852ef46aa18af92c62fd2a
+      internalID: -1592881154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Uranus_Dash_Slash_Animation_18
+      rect:
+        serializedVersion: 2
+        x: 8700
+        y: 0
+        width: 2900
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: b9aefeaaa0df1884f82075ab4fcea69f
+      internalID: -355448526
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Uranus_Dash_Slash_Animation_19
+      rect:
+        serializedVersion: 2
+        x: 11600
+        y: 0
+        width: 2900
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f561b39c5ebe8464eafc7c3d8b859727
+      internalID: 1307655912
       vertices: []
       indices: 
       edges: []
@@ -285,15 +571,30 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":5.0,"y":4.0},"gridSpriteSize":{"x":2900.0,"y":2400.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       Uranus_Dash_Slash_Animation_0: -7728322107656095081
       Uranus_Dash_Slash_Animation_1: 559356130938122961
+      Uranus_Dash_Slash_Animation_10: 492584750
+      Uranus_Dash_Slash_Animation_11: 1317718855
+      Uranus_Dash_Slash_Animation_12: 228377350
+      Uranus_Dash_Slash_Animation_13: -413116174
+      Uranus_Dash_Slash_Animation_14: 176325974
+      Uranus_Dash_Slash_Animation_15: -1174628291
+      Uranus_Dash_Slash_Animation_16: 1516773383
+      Uranus_Dash_Slash_Animation_17: -1592881154
+      Uranus_Dash_Slash_Animation_18: -355448526
+      Uranus_Dash_Slash_Animation_19: 1307655912
       Uranus_Dash_Slash_Animation_2: 3592917022414208504
       Uranus_Dash_Slash_Animation_3: 6896337312288228190
       Uranus_Dash_Slash_Animation_4: -7088271866204653968
       Uranus_Dash_Slash_Animation_5: -3169099076917822474
       Uranus_Dash_Slash_Animation_6: 2339193775886940586
+      Uranus_Dash_Slash_Animation_7: -575638928
+      Uranus_Dash_Slash_Animation_8: -289324707
+      Uranus_Dash_Slash_Animation_9: -512389582
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

@@ -1,0 +1,373 @@
+fileFormatVersion: 2
+guid: 9e1babb6a2d409541ace794c78df69e9
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8508967902654733376
+    second: Pluto Bomb_0
+  - first:
+      213: 2662812689337085447
+    second: Pluto Bomb_1
+  - first:
+      213: 5633683967438428655
+    second: Pluto Bomb_2
+  - first:
+      213: 1471738545142209687
+    second: Pluto Bomb_3
+  - first:
+      213: 6426990779782658481
+    second: Pluto Bomb_4
+  - first:
+      213: -836336647495103571
+    second: Pluto Bomb_5
+  - first:
+      213: 7784493584961751908
+    second: Pluto Bomb_6
+  - first:
+      213: -3507960234378481264
+    second: Pluto Bomb_7
+  - first:
+      213: 5030498563617383857
+    second: Pluto Bomb_8
+  - first:
+      213: -2988177126608839615
+    second: Pluto Bomb_9
+  - first:
+      213: -6196687458579185726
+    second: Pluto Bomb_10
+  - first:
+      213: -4232161803199118923
+    second: Pluto Bomb_11
+  - first:
+      213: 6160479089715053084
+    second: Pluto Bomb_12
+  - first:
+      213: -6015905643400085729
+    second: Pluto Bomb_13
+  - first:
+      213: 1510109841560044195
+    second: Pluto Bomb_14
+  - first:
+      213: 7026328212245898298
+    second: Pluto Bomb_15
+  - first:
+      213: 1267094713976424985
+    second: Pluto Bomb_16
+  - first:
+      213: 4047577135807781667
+    second: Pluto Bomb_17
+  - first:
+      213: 8694153105434816658
+    second: Pluto Bomb_18
+  - first:
+      213: 721816276556709887
+    second: Pluto Bomb_19
+  - first:
+      213: 2924947265349167046
+    second: Pluto Bomb_20
+  - first:
+      213: 8159637971969721630
+    second: Pluto Bomb_21
+  - first:
+      213: -4794235771621737822
+    second: Pluto Bomb_22
+  - first:
+      213: -3375521919685473331
+    second: Pluto Bomb_23
+  - first:
+      213: 4266081804461137262
+    second: Pluto Bomb_24
+  - first:
+      213: 2115505586957319631
+    second: Pluto Bomb_25
+  - first:
+      213: 1704015961030146295
+    second: Pluto Bomb_26
+  - first:
+      213: -1009211611047431797
+    second: Pluto Bomb_27
+  - first:
+      213: 5815662639254309466
+    second: Pluto Bomb_28
+  - first:
+      213: -6741464140665945106
+    second: Pluto Bomb_29
+  - first:
+      213: 795108034952156806
+    second: Pluto Bomb_30
+  - first:
+      213: -4271922054844726578
+    second: Pluto Bomb_31
+  - first:
+      213: -7982546659883663215
+    second: Pluto Bomb_32
+  - first:
+      213: 8575834166830581485
+    second: Pluto Bomb_33
+  - first:
+      213: -4000091848290194535
+    second: Pluto Bomb_34
+  - first:
+      213: 5154969319291356756
+    second: Pluto Bomb_35
+  - first:
+      213: 8733371904895194893
+    second: Pluto Bomb_36
+  - first:
+      213: -5557127913790283957
+    second: Pluto Bomb_37
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Pluto Bomb_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 1000
+        width: 1000
+        height: 1000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c3601566c21ae980800000000000000
+      internalID: -8508967902654733376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pluto Bomb_1
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 1000
+        width: 1000
+        height: 1000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70ee653680634f420800000000000000
+      internalID: 2662812689337085447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pluto Bomb_2
+      rect:
+        serializedVersion: 2
+        x: 2000
+        y: 1000
+        width: 1000
+        height: 1000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe91bf748bdde2e40800000000000000
+      internalID: 5633683967438428655
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pluto Bomb_3
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1000
+        height: 1000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79c9371c86aac6410800000000000000
+      internalID: 1471738545142209687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pluto Bomb_4
+      rect:
+        serializedVersion: 2
+        x: 1000
+        y: 0
+        width: 1000
+        height: 1000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b9f7a30012413950800000000000000
+      internalID: 6426990779782658481
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Pluto Bomb_5
+      rect:
+        serializedVersion: 2
+        x: 2000
+        y: 0
+        width: 1000
+        height: 1000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dabc96d004cb464f0800000000000000
+      internalID: -836336647495103571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: f99477bc06f16ca4ab5d0bdbcbf14ca4
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":3.0,"y":2.0},"gridSpriteSize":{"x":1000.0,"y":1000.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Pluto Bomb_0: -8508967902654733376
+      Pluto Bomb_1: 2662812689337085447
+      Pluto Bomb_2: 5633683967438428655
+      Pluto Bomb_3: 1471738545142209687
+      Pluto Bomb_4: 6426990779782658481
+      Pluto Bomb_5: -836336647495103571
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -123,9 +123,9 @@ TextureImporter:
       name: Uranus_Screen_Slash_Animation_0
       rect:
         serializedVersion: 2
-        x: 100
-        y: 0
-        width: 1400
+        x: 0
+        y: 4800
+        width: 2900
         height: 2400
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -145,9 +145,9 @@ TextureImporter:
       name: Uranus_Screen_Slash_Animation_1
       rect:
         serializedVersion: 2
-        x: 1900
-        y: 0
-        width: 1400
+        x: 2900
+        y: 4800
+        width: 2900
         height: 2400
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -155,9 +155,9 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 19c9f83823e440e40800000000000000
+      spriteID: bf6c48cb7d9139943bb7a5d64209af1b
       internalID: 5621704213727779985
       vertices: []
       indices: 
@@ -167,9 +167,9 @@ TextureImporter:
       name: Uranus_Screen_Slash_Animation_2
       rect:
         serializedVersion: 2
-        x: 3700
-        y: 0
-        width: 1400
+        x: 5800
+        y: 4800
+        width: 2900
         height: 2400
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -177,9 +177,9 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: f06257e15d275faf0800000000000000
+      spriteID: 46dc22e7c5927914ca0bc91b18afb50d
       internalID: -363257935268862449
       vertices: []
       indices: 
@@ -189,9 +189,9 @@ TextureImporter:
       name: Uranus_Screen_Slash_Animation_3
       rect:
         serializedVersion: 2
-        x: 5600
-        y: 0
-        width: 1400
+        x: 8700
+        y: 4800
+        width: 2900
         height: 2400
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -199,10 +199,32 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 8a11ca67fe38b07a0800000000000000
+      spriteID: 102c8f0c667b1ec4480f4da00b5850d6
       internalID: -6409884580120358488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Uranus_Screen_Slash_Animation_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2400
+        width: 2900
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2eda65585794f9045b964c30b6d9c493
+      internalID: -1402257025434138443
       vertices: []
       indices: 
       edges: []
@@ -211,9 +233,9 @@ TextureImporter:
       name: Uranus_Screen_Slash_Animation_5
       rect:
         serializedVersion: 2
-        x: 7400
-        y: 0
-        width: 1400
+        x: 2900
+        y: 2400
+        width: 2900
         height: 2400
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -221,9 +243,9 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 480a30ed9cb8a14f0800000000000000
+      spriteID: ff25056a743734d45af75449bf94472b
       internalID: -857219079931191164
       vertices: []
       indices: 
@@ -233,9 +255,9 @@ TextureImporter:
       name: Uranus_Screen_Slash_Animation_6
       rect:
         serializedVersion: 2
-        x: 9200
-        y: 0
-        width: 1400
+        x: 5800
+        y: 2400
+        width: 2900
         height: 2400
       alignment: 0
       pivot: {x: 0.5, y: 0.5}
@@ -243,10 +265,120 @@ TextureImporter:
       customData: 
       outline: []
       physicsShape: []
-      tessellationDetail: -1
+      tessellationDetail: 0
       bones: []
-      spriteID: 62d72e031b62b5430800000000000000
+      spriteID: caca4f5b9872f6e4ea51cbca0c9ae25e
       internalID: 3772651655324138790
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Uranus_Screen_Slash_Animation_7
+      rect:
+        serializedVersion: 2
+        x: 8700
+        y: 2400
+        width: 2900
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e0df10a3678547e4bb84050fe4e03fbe
+      internalID: 1763586033
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Uranus_Screen_Slash_Animation_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 2900
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: c6ec9fba60e8e274eb0b92b7f54c4c2e
+      internalID: -1013069501
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Uranus_Screen_Slash_Animation_9
+      rect:
+        serializedVersion: 2
+        x: 2900
+        y: 0
+        width: 2900
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 7b5d2262872b7ab418d3f5db199e6247
+      internalID: 48019855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Uranus_Screen_Slash_Animation_10
+      rect:
+        serializedVersion: 2
+        x: 5800
+        y: 0
+        width: 2900
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2e9bbc1f9057c7642a3119453c6f8202
+      internalID: -1199180750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Uranus_Screen_Slash_Animation_11
+      rect:
+        serializedVersion: 2
+        x: 8700
+        y: 0
+        width: 2900
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f9836d64e925ada42927cfe6970e75ac
+      internalID: 651234182
       vertices: []
       indices: 
       edges: []
@@ -263,15 +395,22 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":4.0,"y":3.0},"gridSpriteSize":{"x":2900.0,"y":2400.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":true,"isAlternate":false}'
     nameFileIdTable:
       Uranus_Screen_Slash_Animation_0: 8278955065813026280
       Uranus_Screen_Slash_Animation_1: 5621704213727779985
+      Uranus_Screen_Slash_Animation_10: -1199180750
+      Uranus_Screen_Slash_Animation_11: 651234182
       Uranus_Screen_Slash_Animation_2: -363257935268862449
       Uranus_Screen_Slash_Animation_3: -6409884580120358488
       Uranus_Screen_Slash_Animation_4: -1402257025434138443
       Uranus_Screen_Slash_Animation_5: -857219079931191164
       Uranus_Screen_Slash_Animation_6: 3772651655324138790
+      Uranus_Screen_Slash_Animation_7: 1763586033
+      Uranus_Screen_Slash_Animation_8: -1013069501
+      Uranus_Screen_Slash_Animation_9: 48019855
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
