@@ -32,7 +32,10 @@ public class Player_Hurtbox : MonoBehaviour
         if (!invincible)
         {
             BossDamage source = other.GetComponentInParent<BossDamage>();
-            float dmg = source != null ? source.damage : defaultDamage;
+            if (source == null) {
+                return;
+            }
+            float dmg = source.damage;
             player.HurtPlayer(dmg, other.bounds.center); // pass the attacker's position so knockback pushes away from it
             CameraFollow.Instance?.Shake();
             invincible = true; itimer = 0.0f;
