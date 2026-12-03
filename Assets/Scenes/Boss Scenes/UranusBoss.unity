@@ -1809,8 +1809,9 @@ MonoBehaviour:
   minX: -20
   maxX: 20
   maxY: 10
+  minY: -10
   hitShakeDuration: 1
-  hitShakeMagnitude: 5
+  hitShakeMagnitude: 1
 --- !u!81 &2074683447
 AudioListener:
   m_ObjectHideFlags: 0

@@ -2,7 +2,7 @@ using UnityEngine;
 
 public class Saturn_Boss : Boss
 {
-    public GameObject projectile;
+    //public GameObject projectile;
     [Header("Attack Damage")]
     public float whipDamage = 5f;
     public float diveDamage = 5f;   // touching her at any point during the dive attack
