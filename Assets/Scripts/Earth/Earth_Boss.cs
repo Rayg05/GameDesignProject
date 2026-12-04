@@ -84,6 +84,7 @@ public class Earth_Boss : Boss
     public float GroundY { get; private set; }    // Y of Earth's feet (the floor she stands on)
     public float StandY { get; private set; }     // her transform Y when standing on the floor
     public Vector3 Center => transform.position + (Vector3)Body.offset;
+    public CeilingAttackController ceilingAttackController;
 
     Animator animator;
     bool enhanced;
@@ -127,6 +128,7 @@ public class Earth_Boss : Boss
         states.Add(new Earth_TeleportVines(this)); // 1
         states.Add(new Earth_VineEruption(this));  // 2
         states.Add(new Earth_WaterCloud(this));    // 3
+        states.Add(new Earth_CeilingAttack(this, ceilingAttackController));
     }
 
     protected override IState GetStartState() {

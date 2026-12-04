@@ -10,6 +10,7 @@ TagManager:
   - SaturnHat
   - Ground
   - Pluto
+  - ignoreCollisions
   layers:
   - Default
   - TransparentFX

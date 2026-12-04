@@ -6,25 +6,42 @@ using UnityEngine;
 public class CeilingAttackController : MonoBehaviour
 {
     [SerializeField] Transform[] anchors;
-    [SerializeField] FallingDebris debrisPrefab;
+    [SerializeField] GameObject tearPrefab;
     [SerializeField] Transform player;
     [SerializeField] int minPieces = 4;
     [SerializeField] int maxPieces = 5;
     [SerializeField] Vector2 delayBetweenDrops = new Vector2(0.1f, 0.35f);
     [SerializeField] float recoveryTime = 1f;
     [SerializeField] float maxDistanceFromPlayer = 8f;   // anchors farther than this (on x) won't be used
+    [SerializeField] float enhancedAttackMult = 2f;
 
     public bool IsRunning { get; private set; }
 
-    public void StartAttack()
+    public void StartAttack(bool enhanced)
     {
+        Rigidbody2D rb = tearPrefab.GetComponent<Rigidbody2D>();
+        Debug.Log("here");
         if (IsRunning) return;
         if (anchors == null || anchors.Length <= 0)
         {
             Debug.LogError("no anchors assigned");
             return;
         }
-        StartCoroutine(RunAttack());
+        if (enhanced)
+        {
+            tearPrefab.transform.localScale *= enhancedAttackMult;
+            if (rb != null)
+            {
+                rb.gravityScale *= enhancedAttackMult;
+            }
+            enhancedAttackMult = 1f;
+        }
+        else
+        {
+            tearPrefab.transform.localScale = new Vector3(3, 3, 3);
+            rb.gravityScale = 1.5f;
+        }
+            StartCoroutine(RunAttack());
     }
 
     IEnumerator RunAttack()
@@ -34,7 +51,7 @@ public class CeilingAttackController : MonoBehaviour
         int count = Random.Range(minPieces, maxPieces + 1);
         foreach (var anchor in PickAnchors(count))
         {
-            Instantiate(debrisPrefab, anchor.position, Quaternion.Euler(0f, 0f, 180f));
+            Instantiate(tearPrefab, anchor.position, Quaternion.Euler(0f, 0f, 180f));
             yield return new WaitForSeconds(Random.Range(delayBetweenDrops.x, delayBetweenDrops.y));
         }
 

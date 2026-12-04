@@ -18,7 +18,7 @@ public class Jupiter_Boss : Boss
         // IDLE SHOULD BE FIRST ON THE LIST!
         states.Add(new Jupiter_Idle(this));        // 0
         states.Add(new Jupiter_FistAttack(this));  // 1
-        states.Add(new Jupiter_Wind(this));        // 2
+        //states.Add(new Jupiter_Wind(this));        // 2
         states.Add(new Jupiter_CeilingAttack(this, ceilingAttackController));
         states.Add(new Jupiter_Minions(this, minion_spawner));
     }
