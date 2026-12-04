@@ -6,8 +6,14 @@ public class Earth_Teardrop : MonoBehaviour
     [SerializeField] int damage = 10;
     [SerializeField] float lifetimeAfterLanding = 1.5f;
     bool landed;
+    private Collider2D myCollider;
     void Start()
     {
+        myCollider = GetComponentInChildren<Collider2D>();
+
+        foreach (var go in GameObject.FindGameObjectsWithTag("ignoreCollisions"))
+            foreach (var col in go.GetComponentsInChildren<Collider2D>())
+                Physics2D.IgnoreCollision(myCollider, col, true);
         BossDamage.Apply(gameObject, damage);
         Destroy(gameObject, 10f);
     }

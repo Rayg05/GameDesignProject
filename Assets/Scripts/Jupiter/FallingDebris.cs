@@ -17,7 +17,7 @@ public class FallingDebris : MonoBehaviour
 
         if (collision.gameObject.CompareTag("Player"))
         {
-            var health = collision.gameObject.GetComponent<Health>(); // use your actual script name
+            var health = collision.gameObject.GetComponent<Health>();
             if (health != null)
                 health.Damage(damage);
             CameraFollow.Instance?.Shake();

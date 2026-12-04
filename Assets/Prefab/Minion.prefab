@@ -189,7 +189,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 302d78991e57e7444b7b86e27fd6f896, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Minion
-  damage: 1
+  damage: 10
   lifetimeAfterLanding: 1.5
 --- !u!114 &5050525944480657926
 MonoBehaviour:

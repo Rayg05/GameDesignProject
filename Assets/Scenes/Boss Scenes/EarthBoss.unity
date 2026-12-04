@@ -233,13 +233,14 @@ MonoBehaviour:
   - {fileID: 1777803426}
   - {fileID: 1925919587}
   - {fileID: 1657558374}
-  tearPrefab: {fileID: 1350341216920649732, guid: 8857bda9f7339504c88dc7aafc3ac2ca, type: 3}
+  tearPrefab: {fileID: 3373760275239016281, guid: 8857bda9f7339504c88dc7aafc3ac2ca, type: 3}
   player: {fileID: 5169804198190220910}
   minPieces: 10
   maxPieces: 20
   delayBetweenDrops: {x: 0.1, y: 0.35}
   recoveryTime: 1
   maxDistanceFromPlayer: 40
+  enhancedAttackMult: 2
 --- !u!4 &441535713
 Transform:
   m_ObjectHideFlags: 0
@@ -1729,7 +1730,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4687575629924025826, guid: 11b77b57a53f4892828168be239f1681, type: 3}
       propertyPath: m_TagString
-      value: Ground
+      value: ignoreCollisions
       objectReference: {fileID: 0}
     - target: {fileID: 4780050837242968836, guid: 11b77b57a53f4892828168be239f1681, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1856,7 +1857,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4687575629924025826, guid: 11b77b57a53f4892828168be239f1681, type: 3}
       propertyPath: m_TagString
-      value: Ground
+      value: ignoreCollisions
       objectReference: {fileID: 0}
     - target: {fileID: 4780050837242968836, guid: 11b77b57a53f4892828168be239f1681, type: 3}
       propertyPath: m_LocalPosition.x
@@ -1917,7 +1918,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4687575629924025826, guid: 11b77b57a53f4892828168be239f1681, type: 3}
       propertyPath: m_TagString
-      value: Ground
+      value: ignoreCollisions
       objectReference: {fileID: 0}
     - target: {fileID: 4780050837242968836, guid: 11b77b57a53f4892828168be239f1681, type: 3}
       propertyPath: m_LocalPosition.x
