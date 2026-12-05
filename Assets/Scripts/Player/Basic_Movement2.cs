@@ -80,13 +80,9 @@ public class Basic_Movement2 : MonoBehaviour
     void Awake()
     {
         if (dash != null) DashData = dash;
-        GameStateManager.Instance.OnGameStateChanged += OnGameStateChanged;
     }
 
-    void OnDestroy()
-    {
-        GameStateManager.Instance.OnGameStateChanged -= OnGameStateChanged;
-    }
+
 
     void Start()
     {
@@ -116,10 +112,6 @@ public class Basic_Movement2 : MonoBehaviour
         UpdateAnimations();
     }
 
-    private void OnGameStateChanged(GameState newGameState)
-    {
-        enabled = newGameState == GameState.Gameplay;
-    }
 
     void FixedUpdate()
     {

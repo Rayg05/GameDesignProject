@@ -254,7 +254,7 @@ GameObject:
   - component: {fileID: 1555419444329170027}
   m_Layer: 0
   m_Name: Pluto
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -365,6 +365,10 @@ MonoBehaviour:
   coyoteTime: 0.1
   jumpBufferTime: 0.12
   doubleJump: {fileID: 11400000, guid: a65180b267275c44cb5b0e9b79ba4373, type: 2}
+  knockbackHeight: 20
+  knockbackSideSpeed: 4
+  knockbackLockTime: 0.15
+  knockbackCooldown: 1
   groundCheck: {fileID: 8941260577890559082}
   groundLayer:
     serializedVersion: 2
@@ -501,6 +505,9 @@ MonoBehaviour:
   regen: 1
   regenDelay: 5
   damageMult: 1
+  shakeCameraOnDamage: 0
+  shakeDuration: 0.2
+  shakeMagnitude: 0.3
   returnToHubOnDeath: 1
   returnSceneName: HubWorld
   returnDelay: 5
