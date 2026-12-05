@@ -13,8 +13,10 @@ public class Uranus_Blitz : IState
 
     float uranusSpd = 35f;
     float duration = 8f;   // total time spent blitzing
+    bool ismoving = false;
 
     readonly Animator animator;
+    AudioSource source;
 
     public Uranus_Blitz(Uranus_Boss boss)
     {
@@ -22,17 +24,32 @@ public class Uranus_Blitz : IState
         rEX = uranus.rightEdgeX;
         lEX = uranus.leftEdgeX;
 
+        Uranus_Boss.BeginMovement += BlitzMove;
+        Uranus_Boss.EndMovement += StopMove;
+
         Transform hb = uranus.transform.Find("Hitbox");
         hitbox = hb != null ? hb.gameObject : null;
         if (hitbox == null)
             Debug.LogWarning("Uranus has no child named 'Hitbox'. Blitz won't deal damage.");
 
+        // Get components.
         animator = uranus.GetComponent<Animator>();
+        source = uranus.audiosource;
+    }
+
+    public void BlitzMove() {
+        ismoving = true;
+        return;
+    }
+
+    public void StopMove() {
+        ismoving = false;
     }
 
     public void Enter()
     {
         Debug.Log("Entering Uranus_Blitz.");
+        ismoving = false;
         startTime = Time.time;
         curY = uranus.transform.position.y;
         if (hitbox != null)
@@ -40,6 +57,13 @@ public class Uranus_Blitz : IState
             BossDamage.Apply(hitbox, uranus.blitzDamage);
             hitbox.SetActive(true);
         }
+
+        // Audio parameters.
+        source.clip = uranus.sfx_blitz;
+        source.loop = true;
+
+        // Play audio.
+        source.Play();
 
         // his body hits as hard as the blitz while blitzing, so it doesn't matter which collider touches first
         BossDamage.Apply(uranus.gameObject, uranus.blitzDamage);
@@ -59,11 +83,14 @@ public class Uranus_Blitz : IState
             return;
         }
 
-        // Move toward the current edge.
         Vector3 pos = uranus.transform.position;
-        pos.x = Mathf.MoveTowards(pos.x, targetX, uranusSpd * Time.deltaTime);
-        pos.y = curY;
-        uranus.transform.position = pos;
+
+        // Move toward the current edge.
+        if (ismoving) {
+            pos.x = Mathf.MoveTowards(pos.x, targetX, uranusSpd * Time.deltaTime);
+            pos.y = curY;
+            uranus.transform.position = pos;
+        }
 
         //when arrived flip to opposed edge
         if (Mathf.Approximately(pos.x, targetX))
@@ -75,6 +102,11 @@ public class Uranus_Blitz : IState
 
     public void Exit()
     {
+        ismoving = false;
+        // Reset audio.
+        source.Stop();
+        
+        // Animation.
         animator.SetBool("Blitz", false);
         if (hitbox != null) hitbox.SetActive(false);
         BossDamage.Apply(uranus.gameObject, uranus.contactDamage);
