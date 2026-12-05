@@ -1811,7 +1811,7 @@ MonoBehaviour:
   maxY: 10
   minY: -10
   hitShakeDuration: 1
-  hitShakeMagnitude: 1
+  hitShakeMagnitude: 5
 --- !u!81 &2074683447
 AudioListener:
   m_ObjectHideFlags: 0
@@ -2052,6 +2052,10 @@ PrefabInstance:
       propertyPath: target
       value: 
       objectReference: {fileID: 8569775284991598}
+    - target: {fileID: 8336132183604343561, guid: 0e46c532aaa52e54f880af7dc7d5b0db, type: 3}
+      propertyPath: sfx_blitz
+      value: 
+      objectReference: {fileID: 8300000, guid: 11a38ca25d1054a43aa31635dfbfc6d7, type: 3}
     - target: {fileID: 8336132183604343561, guid: 0e46c532aaa52e54f880af7dc7d5b0db, type: 3}
       propertyPath: blitzDamage
       value: 40
