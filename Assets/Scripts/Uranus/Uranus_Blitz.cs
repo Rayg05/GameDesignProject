@@ -69,8 +69,6 @@ public class Uranus_Blitz : IState
             return;
         }
 
-        uranus.FaceTarget();
-
         // Move toward the current edge.
         Vector3 pos = uranus.transform.position;
         pos.x = Mathf.MoveTowards(pos.x, targetX, uranusSpd * Time.deltaTime);
@@ -79,7 +77,10 @@ public class Uranus_Blitz : IState
 
         //when arrived flip to opposed edge
         if (Mathf.Approximately(pos.x, targetX))
+        {
+            uranus.FaceTarget();
             targetX = (targetX == rEX) ? lEX : rEX;
+        }
     }
 
     public void Exit()

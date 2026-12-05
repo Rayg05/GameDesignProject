@@ -37,7 +37,7 @@ public class Larissa_Projectile : IState {
 
             fired = true;
             Transform lt = larissa.transform;
-            GameObject projectile = ((Boss)larissa).projectile; // Boss.projectile, not the one Larissa_Boss hides it with
+            GameObject projectile = larissa.projectile; ; // Boss.projectile, not the one Larissa_Boss hides it with
 
             // Spawn the projectiles.
             GameObject p1 = GameObject.Instantiate(projectile, lt.position, lt.rotation);
