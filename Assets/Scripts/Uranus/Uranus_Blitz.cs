@@ -13,6 +13,7 @@ public class Uranus_Blitz : IState
 
     float uranusSpd = 35f;
     float duration = 8f;   // total time spent blitzing
+    bool ismoving = false;
 
     readonly Animator animator;
 
@@ -22,12 +23,24 @@ public class Uranus_Blitz : IState
         rEX = uranus.rightEdgeX;
         lEX = uranus.leftEdgeX;
 
+        Uranus_Boss.BeginMovement += BlitzMove;
+        Uranus_Boss.EndMovement += StopMove;
+
         Transform hb = uranus.transform.Find("Hitbox");
         hitbox = hb != null ? hb.gameObject : null;
         if (hitbox == null)
             Debug.LogWarning("Uranus has no child named 'Hitbox'. Blitz won't deal damage.");
 
         animator = uranus.GetComponent<Animator>();
+    }
+
+    public void BlitzMove() {
+        ismoving = true;
+        return;
+    }
+
+    public void StopMove() {
+        ismoving = false;
     }
 
     public void Enter()
@@ -59,11 +72,14 @@ public class Uranus_Blitz : IState
             return;
         }
 
-        // Move toward the current edge.
         Vector3 pos = uranus.transform.position;
-        pos.x = Mathf.MoveTowards(pos.x, targetX, uranusSpd * Time.deltaTime);
-        pos.y = curY;
-        uranus.transform.position = pos;
+
+        // Move toward the current edge.
+        if (ismoving) {
+            pos.x = Mathf.MoveTowards(pos.x, targetX, uranusSpd * Time.deltaTime);
+            pos.y = curY;
+            uranus.transform.position = pos;
+        }
 
         //when arrived flip to opposed edge
         if (Mathf.Approximately(pos.x, targetX))
