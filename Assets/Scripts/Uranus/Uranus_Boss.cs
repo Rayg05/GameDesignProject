@@ -1,3 +1,4 @@
+using System;
 using UnityEngine;
 
 public class Uranus_Boss : Boss
@@ -5,6 +6,12 @@ public class Uranus_Boss : Boss
     [Header("Attack Damage")]
     public float blitzDamage = 5f;
     public float slashDamage = 5f; // per slash line
+
+    public static event Action BeginMovement; // For animation event
+    public static event Action EndMovement;
+    // Activates animation event.
+    public void Move() { BeginMovement.Invoke(); }
+    public void StopMove() { EndMovement.Invoke(); }
 
     [Header("Sounds")]
     public AudioClip sfx_blitz;
@@ -34,7 +41,7 @@ public class Uranus_Boss : Boss
         }
 
         // From Idle, pick a random state to transition to.
-        int rand = Random.Range(1, states.Count);
+        int rand = UnityEngine.Random.Range(1, states.Count);
         Debug.Log("Rand = " + rand + ", num_states = " + states.Count);
         state_machine.ChangeState(states[rand]);
     }

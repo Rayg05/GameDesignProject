@@ -13,6 +13,7 @@ public class Uranus_Blitz : IState
 
     float uranusSpd = 35f;
     float duration = 8f;   // total time spent blitzing
+    bool ismoving = false;
 
     readonly Animator animator;
     AudioSource source;
@@ -22,6 +23,9 @@ public class Uranus_Blitz : IState
         uranus = boss;
         rEX = uranus.rightEdgeX;
         lEX = uranus.leftEdgeX;
+
+        Uranus_Boss.BeginMovement += BlitzMove;
+        Uranus_Boss.EndMovement += StopMove;
 
         Transform hb = uranus.transform.Find("Hitbox");
         hitbox = hb != null ? hb.gameObject : null;
@@ -33,9 +37,19 @@ public class Uranus_Blitz : IState
         source = uranus.audiosource;
     }
 
+    public void BlitzMove() {
+        ismoving = true;
+        return;
+    }
+
+    public void StopMove() {
+        ismoving = false;
+    }
+
     public void Enter()
     {
         Debug.Log("Entering Uranus_Blitz.");
+        ismoving = false;
         startTime = Time.time;
         curY = uranus.transform.position.y;
         if (hitbox != null)
@@ -69,11 +83,14 @@ public class Uranus_Blitz : IState
             return;
         }
 
-        // Move toward the current edge.
         Vector3 pos = uranus.transform.position;
-        pos.x = Mathf.MoveTowards(pos.x, targetX, uranusSpd * Time.deltaTime);
-        pos.y = curY;
-        uranus.transform.position = pos;
+
+        // Move toward the current edge.
+        if (ismoving) {
+            pos.x = Mathf.MoveTowards(pos.x, targetX, uranusSpd * Time.deltaTime);
+            pos.y = curY;
+            uranus.transform.position = pos;
+        }
 
         //when arrived flip to opposed edge
         if (Mathf.Approximately(pos.x, targetX))
@@ -85,6 +102,7 @@ public class Uranus_Blitz : IState
 
     public void Exit()
     {
+        ismoving = false;
         // Reset audio.
         source.Stop();
         
