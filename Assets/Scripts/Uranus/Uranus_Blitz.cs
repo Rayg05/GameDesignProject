@@ -46,6 +46,7 @@ public class Uranus_Blitz : IState
     public void Enter()
     {
         Debug.Log("Entering Uranus_Blitz.");
+        ismoving = false;
         startTime = Time.time;
         curY = uranus.transform.position.y;
         if (hitbox != null)
@@ -91,6 +92,7 @@ public class Uranus_Blitz : IState
 
     public void Exit()
     {
+        ismoving = false;
         animator.SetBool("Blitz", false);
         if (hitbox != null) hitbox.SetActive(false);
         BossDamage.Apply(uranus.gameObject, uranus.contactDamage);
