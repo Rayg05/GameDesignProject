@@ -13,6 +13,10 @@ public class Uranus_Boss : Boss
     public void Move() { BeginMovement.Invoke(); }
     public void StopMove() { EndMovement.Invoke(); }
 
+    [Header("Sounds")]
+    public AudioClip sfx_blitz;
+    public AudioClip sfx_slash;
+
     protected override void BuildStates() {
         // IDLE SHOULD BE FIRST ON THE LIST!
         states.Add(new Uranus_Idle(this));
