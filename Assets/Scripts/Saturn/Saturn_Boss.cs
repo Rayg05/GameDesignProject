@@ -21,6 +21,10 @@ public class Saturn_Boss : Boss
 
     public float whipDist = 40.0f;
 
+    [Header("Sounds")]
+    public AudioClip sfx_whipStart;
+    public AudioClip sfx_whipCrack;
+
     public GameObject whipHitbox;
     BoxCollider2D selfHitbox;
 
@@ -96,6 +100,8 @@ public class Saturn_Boss : Boss
 
     // Called on animation events only.
     public void WhipHitboxActivation(int activate) {
+        // Play crack sound when hitbox activates.
+        if(activate != 0) { audiosource.PlayOneShot(sfx_whipCrack); }
         // Activate and deactivate whip at given keyframes.
         whipHitbox.SetActive(activate != 0);
     }
@@ -108,5 +114,9 @@ public class Saturn_Boss : Boss
     public void LengthenHitbox() {
         selfHitbox.size = new Vector2(selfHitbox.size.x, 20f);
         selfHitbox.offset = new Vector2(selfHitbox.offset.x, 0f);
+    }
+
+    public void PlayWhipWoosh() {
+        audiosource.PlayOneShot(sfx_whipStart);
     }
 }
