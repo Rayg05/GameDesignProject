@@ -21,6 +21,9 @@ public class Saturn_Boss : Boss
 
     public float whipDist = 40.0f;
 
+    [Header("Durations")]
+    public float idleDuration = 3f;
+
     [Header("Sounds")]
     public AudioClip sfx_whipStart;
     public AudioClip sfx_whipCrack;
@@ -94,6 +97,9 @@ public class Saturn_Boss : Boss
         // Call random function.
         int picked = PickWeight(weights, total);
         prevIndex = picked;
+        // Change idle durations after attack.
+        if(picked == 1) { idleDuration = 1.5f; } else { idleDuration = 3f; }
+        // Go to attack.
         state_machine.ChangeState(states[picked]);
         return;
     }
