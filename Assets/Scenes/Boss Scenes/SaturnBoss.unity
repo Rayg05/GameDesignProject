@@ -234,8 +234,32 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 3803703699655012891, guid: 2731e3f023b10824ba20385cd9ae6875, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 660296580}
   m_SourcePrefab: {fileID: 100100000, guid: 2731e3f023b10824ba20385cd9ae6875, type: 3}
+--- !u!1 &660296579 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 3803703699655012891, guid: 2731e3f023b10824ba20385cd9ae6875, type: 3}
+  m_PrefabInstance: {fileID: 660296578}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &660296580
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 660296579}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d27d5b1198a229498a8c0e263decd4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossReward
+  rewards:
+  - {fileID: 11400000, guid: fce75ea871050be4ebf6c5717f42936f, type: 2}
+  - {fileID: 11400000, guid: ddff4c7e1d4c0a34098364163ae89fe4, type: 2}
+  - {fileID: 11400000, guid: 5bf82a30c4ec3734599b9e64b8f5d52c, type: 2}
 --- !u!1 &668294635
 GameObject:
   m_ObjectHideFlags: 0
@@ -1334,6 +1358,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5065902149407471087, guid: 60e23b9982af8d841bd58683e418b47f, type: 3}
       propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5218416619105352696, guid: 60e23b9982af8d841bd58683e418b47f, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5267623956379167574, guid: 60e23b9982af8d841bd58683e418b47f, type: 3}

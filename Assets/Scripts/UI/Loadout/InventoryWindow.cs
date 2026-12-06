@@ -54,9 +54,10 @@ public class InventoryWindow : MonoBehaviour
 
     private void Update()
     {
-        if (isOpen && Input.GetKeyDown(KeyCode.Escape)) SetOpen(false);
+        // also closes if the Neptune conversation ends while it's open
+        if (isOpen && (Input.GetKeyDown(KeyCode.Escape) || !InventoryGate.CanOpen))
+            SetOpen(false);
     }
-
     private void Toggle() => SetOpen(!isOpen);
 
     //shows or doesnt show the inventory and pauses game while its open
@@ -64,7 +65,7 @@ public class InventoryWindow : MonoBehaviour
     private void SetOpen(bool open)
     {
         // closing the inventory unpauses the game, which would cut into a boss's intro dialogue
-        if (open && BossIntroDialogue.IsPlaying) return;
+        if (open && (!InventoryGate.CanOpen || BossIntroDialogue.IsPlaying)) return;
         isOpen = open;
         panel.SetActive(open);
         Time.timeScale = open ? 0f : 1f;
@@ -81,7 +82,7 @@ public class InventoryWindow : MonoBehaviour
 
     // fills each row according to what kind of equipment it is and leaves whatever left as blank
     private void Refresh()
-    {
+    { 
         for (int s = 0; s < entries.Length; s++)
         {
             SlotType type = (SlotType)s;
@@ -89,7 +90,7 @@ public class InventoryWindow : MonoBehaviour
 
             var owned = new List<EquipmentData>();
             foreach (EquipmentData data in ownedEquipment)
-                if (data != null && data.slotType == type) owned.Add(data);
+                if (data != null && data.slotType == type && Unlock.IsUnlocked(data)) owned.Add(data);
 
             for (int i = 0; i < SlotsPerSection; i++)
             {
@@ -99,6 +100,7 @@ public class InventoryWindow : MonoBehaviour
                     entries[s][i].SetEmpty();
             }
         }
+
     }
 
     // equips or unequips specific weapons/abilites/items
