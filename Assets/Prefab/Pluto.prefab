@@ -599,7 +599,7 @@ MonoBehaviour:
   firePoint: {fileID: 7097296200218521884}
   playerRoot: {fileID: 8999961288751990356}
   projectileWeapon: {fileID: 11400000, guid: fce75ea871050be4ebf6c5717f42936f, type: 2}
-  sfx_pop: {fileID: 0}
+  sfx_pop: {fileID: 8300000, guid: 403d9a0dec222c54ebc677184ec82d31, type: 3}
 --- !u!114 &1555419444329170027
 MonoBehaviour:
   m_ObjectHideFlags: 0
