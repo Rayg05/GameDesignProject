@@ -19,11 +19,32 @@ public class Saturn_Boss : Boss
     public float diveGroundedTime = 0.5f;      // pause on the floor before the next jump
     public float diveMinSurfaceDistance = 4f;  // try to resurface at least this far from the player
 
-    public float whipDist = 35.0f;
+    public float whipDist = 40.0f;
+
+    [Header("Durations")]
+    public float idleDuration = 3f;
+
+    [Header("Sounds")]
+    public AudioClip sfx_whipStart;
+    public AudioClip sfx_whipCrack;
 
     public GameObject whipHitbox;
+    BoxCollider2D selfHitbox;
 
     public float hatDamage= 5f;
+    float[] weights;
+    float baseWeight = 10f;
+
+    // Weight modifiers.
+    float distMod = 1f;
+
+    // Index of previous state.
+    int prevIndex = 0;
+
+    protected override void Awake() {
+        base.Awake();
+        selfHitbox = GetComponent<BoxCollider2D>();
+    }
 
     protected override void BuildStates() {
         // IDLE SHOULD BE FIRST ON THE LIST!
@@ -31,6 +52,9 @@ public class Saturn_Boss : Boss
         states.Add(new Saturn_Whip(this));   // 1
         states.Add(new Saturn_Drill(this));  // 2
         states.Add(new Saturn_Hat(this)); //3
+
+        // # of weights depends on # of states.
+        weights = new float[states.Count];
     }
 
     // Just Idle, in this case.
@@ -38,9 +62,9 @@ public class Saturn_Boss : Boss
         return states[0];
     }
 
-    // == IN PROGRESS ==
     public override void ChooseNextState() {
         IState prev = GetCurrentState();
+        float total = 0f;
 
         // If the previous state wasn't idle, just go to idling.
         if (prev != states[0]) {
@@ -50,26 +74,55 @@ public class Saturn_Boss : Boss
 
         // Distance between Saturn and player.
         float dist = Mathf.Abs(target.position.x - transform.position.x);
+        if(dist < whipDist) { distMod = 3f; } else { distMod = 0.3f; }
 
-        // If close, whip. If far, drill (the jump closes the distance).
-        if (dist < whipDist) {
-            state_machine.ChangeState(states[1]);
-        } else {
-            int rand = Random.Range(2, states.Count);
-            state_machine.ChangeState(states[rand]);
+        // Number of hats in the scene.
+        int numhats = GameObject.FindGameObjectsWithTag("SaturnHat").Length;
+
+        // Initialize weights.
+        for (int i = 0; i < weights.Length; i++) {
+            // Start with base weight.
+            float curWeight = baseWeight;
+            // Weight modifiers.
+            if(i == 0) { curWeight = 0f; } // Idle should not be possible.
+            if(i == 1) { curWeight *= distMod; } // Whip is affected by distance.
+            if (i == 3) { curWeight *= (numhats > 1) ? 0f : (1/distMod); } // Hat is inversely affected by distance and whether there is already two hats out.
+            if (i == prevIndex) { curWeight *= 0.1f; } // Heavily reduce previous attack weight.
+            // Assign to total weight.
+            weights[i] = curWeight;
+            total += weights[i];
+            Debug.Log("Weight " + i + ": " + weights[i]);
         }
 
-        // From Idle, pick a random state to transition to.
-        
-        // int rand = Random.Range(1, states.Count);
-        // Debug.Log("Rand = " + rand + ", num_states = " + states.Count);
-        // state_machine.ChangeState(states[rand]);
-        
+        // Call random function.
+        int picked = PickWeight(weights, total);
+        prevIndex = picked;
+        // Change idle durations after attack.
+        if(picked == 1) { idleDuration = 1.5f; } else { idleDuration = 3f; }
+        // Go to attack.
+        state_machine.ChangeState(states[picked]);
+        return;
     }
 
     // Called on animation events only.
     public void WhipHitboxActivation(int activate) {
+        // Play crack sound when hitbox activates.
+        if(activate != 0) { audiosource.PlayOneShot(sfx_whipCrack); }
         // Activate and deactivate whip at given keyframes.
         whipHitbox.SetActive(activate != 0);
+    }
+
+    public void ShortenHitbox() {
+        selfHitbox.size = new Vector2(selfHitbox.size.x, 10f);
+        selfHitbox.offset = new Vector2(selfHitbox.offset.x, 5f);
+    }
+
+    public void LengthenHitbox() {
+        selfHitbox.size = new Vector2(selfHitbox.size.x, 20f);
+        selfHitbox.offset = new Vector2(selfHitbox.offset.x, 0f);
+    }
+
+    public void PlayWhipWoosh() {
+        audiosource.PlayOneShot(sfx_whipStart);
     }
 }

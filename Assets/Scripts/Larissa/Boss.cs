@@ -73,4 +73,19 @@ public abstract class Boss : MonoBehaviour {
             transform.localScale = new Vector2(-1, transform.localScale.y);
         }
     }
+
+    public int PickWeight(float[] weights, float total) {
+        // Pick random weight.
+        float val = Random.value * total;
+        for (int i = 0; i < weights.Length; i++) {
+            val -= weights[i];
+            if (val <= 0 && weights[i] > 0f) {
+                // Return chosen position.
+                return i;
+            }
+        }
+
+        // If failed, return idle.
+        return 0;
+    }
 }
