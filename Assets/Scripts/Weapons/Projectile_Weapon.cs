@@ -11,6 +11,8 @@ public class Projectile_Weapon : MonoBehaviour
     [SerializeField] private Transform firePoint;
     [SerializeField] private Transform playerRoot;
     [SerializeField] private EquipmentData projectileWeapon;
+    [SerializeField] private AudioClip sfx_pop;
+    private AudioSource source;
     private Animator anim;
 
     private int currentAmmo;
@@ -24,6 +26,7 @@ public class Projectile_Weapon : MonoBehaviour
         cam = Camera.main;
         currentAmmo = numOfShots;
         anim = GetComponentInParent<Animator>();
+        source = GetComponent<AudioSource>();
     }
 
     void Update()
@@ -69,6 +72,10 @@ public class Projectile_Weapon : MonoBehaviour
     {
         if (projectilePrefabs == null || projectilePrefabs.Length == 0) return;
         currentAmmo--;
+
+        // play sound
+        source.pitch = Random.Range(0.4f, 1.4f);
+        source.PlayOneShot(sfx_pop);
 
         // get mouse position 
         Vector3 mousePos = Input.mousePosition;

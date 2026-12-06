@@ -1,6 +1,5 @@
 using System;
 using System.Collections;
-using Unity.InferenceEngine;
 using UnityEngine;
 
 public class BossHealth : MonoBehaviour, IDamageable
@@ -27,10 +26,25 @@ public class BossHealth : MonoBehaviour, IDamageable
     [SerializeField] private string returnSceneName = "HubWorld";
     [SerializeField] private float returnDelay = 5f;
 
+    // Sound effects to be played when boss is hit.
+    private AudioClip[] sfx_hits;
+    private int numHitSounds = 3;
+    private AudioClip sfx_finalhit;
+    private AudioSource source;
+
     private void Awake()
     {
         // Hit flash + damage numbers for every boss
         if (GetComponent<BossHitFeedback>() == null) gameObject.AddComponent<BossHitFeedback>();
+
+        // Sound effects
+        source = GetComponent<AudioSource>();
+        sfx_hits = new AudioClip[numHitSounds];
+        sfx_hits[0] = Resources.Load<AudioClip>("Sounds/hit1");
+        sfx_hits[1] = Resources.Load<AudioClip>("Sounds/hit2");
+        sfx_hits[2] = Resources.Load<AudioClip>("Sounds/hit3");
+
+        sfx_finalhit = Resources.Load<AudioClip>("Sounds/finalhit");
     }
 
     private void OnTakeDamage()
@@ -42,6 +56,12 @@ public class BossHealth : MonoBehaviour, IDamageable
     public void Damage(float amount)
     {
         if (defeated || invincible) { return; }
+
+        // Play hit sound effect
+        int hitsnd = (int)Mathf.Floor(UnityEngine.Random.Range(0, numHitSounds));
+        source.pitch = UnityEngine.Random.Range(0.5f, 1.2f);
+        source.PlayOneShot(sfx_hits[hitsnd]);
+
         // Deal damage if not invincible.
         health -= amount;
         HealthChanged?.Invoke(Mathf.Max(health, 0f), maxHP);
@@ -66,6 +86,11 @@ public class BossHealth : MonoBehaviour, IDamageable
         GameObject player = GameObject.FindGameObjectWithTag("Player");
 
         RedOut();
+
+        // Final hit audio.
+        source.pitch = 1f;
+        source.PlayOneShot(sfx_finalhit);
+
         StopAllButDeath(gameObject);
         Silhouette(gameObject);
         if(player != null)
