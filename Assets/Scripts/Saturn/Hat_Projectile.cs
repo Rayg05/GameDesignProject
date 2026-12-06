@@ -14,8 +14,21 @@ public class Hat_Projectile : MonoBehaviour
 
     public Transform saturn;
 
+    private AudioSource source;
+    private AudioClip hatwoosh;
+    private float basevolume = 0.4f;
+    private float fadedist = 10f;
    
     void Awake() {
+        // Get and play audio.
+        hatwoosh = Resources.Load<AudioClip>("Sounds/woosh");
+        source = GetComponent<AudioSource>();
+        source.clip = hatwoosh;
+        source.loop = true;
+        source.volume = basevolume;
+        source.pitch = 1.5f;
+        source.Play();
+
         rb = GetComponent<Rigidbody2D>();
         Shoot(new Vector2(2, 0));
 
@@ -65,6 +78,9 @@ public class Hat_Projectile : MonoBehaviour
     }
 
     void Update() {
+        float dist = Vector3.Distance(plutoPos.position, transform.position);
+        plutoPos = GameObject.Find("Pluto").transform;
+        source.volume = basevolume * 1/(1f + (dist/fadedist));
         if(bounces == 0)
         {   //returns back to the boss after it is done bouncing
             Vector2 direction = (Vector2)saturn.position - rb.position;

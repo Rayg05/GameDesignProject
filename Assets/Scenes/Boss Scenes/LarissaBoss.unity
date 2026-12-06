@@ -581,6 +581,10 @@ PrefabInstance:
       propertyPath: m_Name
       value: Pluto
       objectReference: {fileID: 0}
+    - target: {fileID: 3549846464567994389, guid: dca2db0a5e2fbdf4ba8764525773fcf5, type: 3}
+      propertyPath: sfx_pop
+      value: 
+      objectReference: {fileID: 8300000, guid: 403d9a0dec222c54ebc677184ec82d31, type: 3}
     - target: {fileID: 8999961288751990356, guid: dca2db0a5e2fbdf4ba8764525773fcf5, type: 3}
       propertyPath: m_LocalPosition.x
       value: -11
