@@ -82,6 +82,8 @@ public class Basic_Movement2 : MonoBehaviour
         if (dash != null) DashData = dash;
     }
 
+
+
     void Start()
     {
         animator = GetComponent<Animator>();
@@ -109,6 +111,7 @@ public class Basic_Movement2 : MonoBehaviour
         HandleJump();
         UpdateAnimations();
     }
+
 
     void FixedUpdate()
     {
