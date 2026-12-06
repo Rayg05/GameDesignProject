@@ -1370,7 +1370,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2a2c4ddd268f7d94f8b0d8cf9bfee0c3, type: 2}
   - {fileID: 11400000, guid: a65180b267275c44cb5b0e9b79ba4373, type: 2}
   - {fileID: 11400000, guid: 8669902dbe98191458b5f78d86ca63a0, type: 2}
-  bossHealth: {fileID: 2027382802}
+  bossHealth: {fileID: 0}
 --- !u!1001 &2036356756
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1832,7 +1832,7 @@ MonoBehaviour:
   maxY: 10
   minY: -10
   hitShakeDuration: 1
-  hitShakeMagnitude: 5
+  hitShakeMagnitude: 0
 --- !u!81 &2074683447
 AudioListener:
   m_ObjectHideFlags: 0
@@ -1956,6 +1956,18 @@ PrefabInstance:
       propertyPath: returnToHubOnDeath
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 5663766634154847838, guid: e595c33099aa704488a015dfae950cb3, type: 3}
+      propertyPath: hurtSpeedY
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 5663766634154847838, guid: e595c33099aa704488a015dfae950cb3, type: 3}
+      propertyPath: jumpHeight
+      value: 23
+      objectReference: {fileID: 0}
+    - target: {fileID: 5663766634154847838, guid: e595c33099aa704488a015dfae950cb3, type: 3}
+      propertyPath: hitBounceHeight
+      value: 8
+      objectReference: {fileID: 0}
     - target: {fileID: 8988230479173707971, guid: e595c33099aa704488a015dfae950cb3, type: 3}
       propertyPath: m_LocalPosition.x
       value: -11
@@ -2019,19 +2031,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7176578589272541424, guid: 0e46c532aaa52e54f880af7dc7d5b0db, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1
+      value: 0.75988835
       objectReference: {fileID: 0}
     - target: {fileID: 7176578589272541424, guid: 0e46c532aaa52e54f880af7dc7d5b0db, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1
+      value: 0.81086904
       objectReference: {fileID: 0}
     - target: {fileID: 7176578589272541424, guid: 0e46c532aaa52e54f880af7dc7d5b0db, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 14.95
+      value: 13.7486
       objectReference: {fileID: 0}
     - target: {fileID: 7176578589272541424, guid: 0e46c532aaa52e54f880af7dc7d5b0db, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 11.78
+      value: 9.5108
       objectReference: {fileID: 0}
     - target: {fileID: 7176578589272541424, guid: 0e46c532aaa52e54f880af7dc7d5b0db, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2064,6 +2076,10 @@ PrefabInstance:
     - target: {fileID: 7176578589272541424, guid: 0e46c532aaa52e54f880af7dc7d5b0db, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8026818287504522656, guid: 0e46c532aaa52e54f880af7dc7d5b0db, type: 3}
+      propertyPath: m_Enabled
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 8336132183604343561, guid: 0e46c532aaa52e54f880af7dc7d5b0db, type: 3}
       propertyPath: target

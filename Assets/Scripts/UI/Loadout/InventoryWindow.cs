@@ -13,6 +13,15 @@ public class InventoryWindow : MonoBehaviour
     [SerializeField] private Transform[] sectionSlots;   //holds the 3 rows of weapons/abilities/items
     [SerializeField] private List<EquipmentData> ownedEquipment; //holds equipment that can be used to trigger what is active
 
+
+    //DELETE THIS BEFORE FINAL BINARY////////////////////////////////////////////////////////////////
+    [Header("Debug")]
+    [SerializeField] private bool debugOpenAnywhere = true;
+    private bool CanOpenNow => (debugOpenAnywhere && Application.isEditor) || InventoryGate.CanOpen;
+
+    /// ///////////////////////////////////////////////////////////////////////////////////
+
+
     private InventoryEntry[][] entries;
     private bool isOpen;
 
@@ -54,9 +63,13 @@ public class InventoryWindow : MonoBehaviour
 
     private void Update()
     {
-        // also closes if the Neptune conversation ends while it's open
-        if (isOpen && (Input.GetKeyDown(KeyCode.Escape) || !InventoryGate.CanOpen))
+        // also closes if the Neptune conversation ends while it's open 
+        
+        //if (isOpen && (Input.GetKeyDown(KeyCode.Escape) || !InventoryGate.CanOpen || !CanOpenNow))
+        if (isOpen && (Input.GetKeyDown(KeyCode.Escape) || !CanOpenNow))///////////REPLACE IF STATEMENT WITH THIS COMMENTED OUT ONE ABOVE BEFORE SUBMISSION
+        {  
             SetOpen(false);
+        }
     }
     private void Toggle() => SetOpen(!isOpen);
 
@@ -64,8 +77,9 @@ public class InventoryWindow : MonoBehaviour
     //TODO: change so this can only be opened in the hub not during fights
     private void SetOpen(bool open)
     {
-        // closing the inventory unpauses the game, which would cut into a boss's intro dialogue
-        if (open && (!InventoryGate.CanOpen || BossIntroDialogue.IsPlaying)) return;
+
+        //if (open && (!InventoryGate.CanOpen || BossIntroDialogue.IsPlaying)) return; ///////////REPLACE IF STATEMENT BELOW WITH THIS COMMENTED OUT ONE BEFORE SUBMISSION
+        if (open && (!CanOpenNow || BossIntroDialogue.IsPlaying)) return;
         isOpen = open;
         panel.SetActive(open);
         Time.timeScale = open ? 0f : 1f;

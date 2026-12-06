@@ -18,7 +18,7 @@ public class JabAttackArea : MonoBehaviour
         {
             target.Damage(damage + DamageModifiers.FlatBonus);
             CameraFollow.Instance?.Shake();
-
+            GetComponentInParent<Basic_Movement2>()?.OnHitEnemy(collider.bounds.center);
             if (player != null) player.ApplyKnockback(collider.bounds.center);
             return;
         }
@@ -27,6 +27,7 @@ public class JabAttackArea : MonoBehaviour
         if (health != null)
         {
             health.Damage(damage + DamageModifiers.FlatBonus);
+            GetComponentInParent<Basic_Movement2>()?.OnHitEnemy(collider.bounds.center);
             CameraFollow.Instance?.Shake();
             return;
         }
