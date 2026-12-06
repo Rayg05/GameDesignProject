@@ -19,11 +19,19 @@ public class Saturn_Boss : Boss
     public float diveGroundedTime = 0.5f;      // pause on the floor before the next jump
     public float diveMinSurfaceDistance = 4f;  // try to resurface at least this far from the player
 
-    public float whipDist = 35.0f;
+    public float whipDist = 40.0f;
 
     public GameObject whipHitbox;
 
     public float hatDamage= 5f;
+    float[] weights;
+    float baseWeight = 10f;
+
+    // Weight modifiers.
+    float distMod = 1f;
+
+    // Index of previous state.
+    int prevIndex = 0;
 
     protected override void BuildStates() {
         // IDLE SHOULD BE FIRST ON THE LIST!
@@ -31,6 +39,9 @@ public class Saturn_Boss : Boss
         states.Add(new Saturn_Whip(this));   // 1
         states.Add(new Saturn_Drill(this));  // 2
         states.Add(new Saturn_Hat(this)); //3
+
+        // # of weights depends on # of states.
+        weights = new float[states.Count];
     }
 
     // Just Idle, in this case.
@@ -41,30 +52,50 @@ public class Saturn_Boss : Boss
     // == IN PROGRESS ==
     public override void ChooseNextState() {
         IState prev = GetCurrentState();
+        float total = 0f;
 
         // If the previous state wasn't idle, just go to idling.
         if (prev != states[0]) {
             state_machine.ChangeState(states[0]);
+            prevIndex = 0;
             return;
         }
 
         // Distance between Saturn and player.
         float dist = Mathf.Abs(target.position.x - transform.position.x);
+        if(dist < whipDist) { distMod = 3f; } else { distMod = 0.2f; }
 
-        // If close, whip. If far, drill (the jump closes the distance).
-        if (dist < whipDist) {
-            state_machine.ChangeState(states[1]);
-        } else {
-            int rand = Random.Range(2, states.Count);
-            state_machine.ChangeState(states[rand]);
+        // Initialize weights.
+        for (int i = 0; i < weights.Length; i++) {
+            // Start with base weight.
+            float curWeight = baseWeight;
+            // Weight modifiers.
+            if(i == 0) { curWeight = 0f; } // Idle should not be possible.
+            if(i == 1) { curWeight *= distMod; } // Whip is affected by distance.
+            if(i == 3) { curWeight *= (1/distMod); } // Hat is inversely affected by distance.
+            if (i == prevIndex) { curWeight *= 0.2f; } // Heavily reduce previous attack weight.
+            // Assign to total weight.
+            weights[i] = curWeight;
+            total += weights[i];
         }
 
-        // From Idle, pick a random state to transition to.
-        
-        // int rand = Random.Range(1, states.Count);
-        // Debug.Log("Rand = " + rand + ", num_states = " + states.Count);
-        // state_machine.ChangeState(states[rand]);
-        
+        // Call random function.
+        float val = Random.value * total;
+        Debug.Log("Val was " + val);
+        for(int i = 0; i < weights.Length; i++) {
+            Debug.Log("Weight: " + weights[i]);
+            val -= weights[i];
+            if(val <= 0 && weights[i] > 0f) {
+                prevIndex = i;
+                state_machine.ChangeState(states[i]);
+                return;
+            }
+        }
+
+        // If somehow failed, default to drill.
+        prevIndex = 2;
+        state_machine.ChangeState(states[2]);
+        return;
     }
 
     // Called on animation events only.
