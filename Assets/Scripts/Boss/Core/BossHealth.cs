@@ -80,7 +80,7 @@ public class BossHealth : MonoBehaviour, IDamageable
         SceneFader.LoadScene(returnSceneName, 0f);
     }
 
-    private void StopAllButDeath(GameObject target)
+    private void StopAllButDeath(GameObject target) //freezes anims and other actions when the boss dies
     {
         foreach(MonoBehaviour script in target.GetComponentsInChildren<MonoBehaviour>())
         {
@@ -92,11 +92,9 @@ public class BossHealth : MonoBehaviour, IDamageable
         foreach(Animator anim in target.GetComponentsInChildren<Animator>())
         {
             anim.enabled = false;
-        }
-
-        
+        } 
     }
-
+    //creates red screen
     private void RedOut()
     {
         Camera cam = Camera.main;
@@ -121,6 +119,7 @@ public class BossHealth : MonoBehaviour, IDamageable
 
     }
 
+    //draws sihlouette
     private void Silhouette(GameObject target)
     {
         foreach(SpriteRenderer sr in target.GetComponentsInChildren<SpriteRenderer>())
@@ -131,6 +130,7 @@ public class BossHealth : MonoBehaviour, IDamageable
         }
     }
 
+    //sends to top layer
     private int TopLayer()
     {
         SortingLayer[] layers = SortingLayer.layers;
