@@ -260,7 +260,7 @@ GameObject:
   - component: {fileID: 9141883271657906617}
   m_Layer: 0
   m_Name: Pluto_11_12_26
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -363,17 +363,28 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Basic_Movement2
   moveSpeed: 26
-  dash: {fileID: 11400000, guid: ddff4c7e1d4c0a34098364163ae89fe4, type: 2}
   jumpHeight: 18
   timeToApex: 0.35
   fallGravityMultiplier: 2.5
+  jumpCutMultiplier: 0.4
   maxFallSpeed: 100
+  coyoteTime: 0.1
+  jumpBufferTime: 0.12
+  doubleJump: {fileID: 11400000, guid: a65180b267275c44cb5b0e9b79ba4373, type: 2}
+  knockbackHeight: 20
+  knockbackSideSpeed: 4
+  knockbackLockTime: 0.15
+  knockbackCooldown: 1
   groundCheck: {fileID: 8599214883080791962}
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
   groundCheckRadius: 0.1
-  doubleJump: {fileID: 11400000, guid: a65180b267275c44cb5b0e9b79ba4373, type: 2}
+  platformDropTime: 0.3
+  dash: {fileID: 11400000, guid: ddff4c7e1d4c0a34098364163ae89fe4, type: 2}
+  dashSpeed: 140
+  dashDuration: 0.2
+  dashCooldown: 4
 --- !u!50 &6930018035075012739
 Rigidbody2D:
   serializedVersion: 5
@@ -500,9 +511,13 @@ MonoBehaviour:
   regen: 1
   regenDelay: 5
   damageMult: 1
+  shakeCameraOnDamage: 0
+  shakeDuration: 0.2
+  shakeMagnitude: 0.3
   returnToHubOnDeath: 1
   returnSceneName: HubWorld
   returnDelay: 2
+  deathAnimTime: 30
 --- !u!114 &244550036749271540
 MonoBehaviour:
   m_ObjectHideFlags: 0
