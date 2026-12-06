@@ -2,11 +2,12 @@ using UnityEngine;
 
 public class Uranus_Idle : IState
 {
-    readonly Boss uranus;
+    readonly Uranus_Boss uranus;
     readonly Animator animator;
     float timer;
+    float dur;
 
-    public Uranus_Idle(Boss boss)
+    public Uranus_Idle(Uranus_Boss boss)
     {
         uranus = boss;
         animator = uranus.GetComponent<Animator>();
@@ -15,6 +16,7 @@ public class Uranus_Idle : IState
     public void Enter()
     {
         Debug.Log("Entering Uranus_Idle.");
+        dur = uranus.idleDuration;
         timer = 0f;
         animator.SetBool("Idle", true);
         uranus.FaceTarget();
@@ -23,7 +25,7 @@ public class Uranus_Idle : IState
     public void Execute()
     {
         timer += Time.deltaTime;
-        if (timer > 3f) uranus.ChooseNextState();
+        if (timer > dur) uranus.ChooseNextState();
     }
 
     public void Exit()

@@ -49,8 +49,8 @@ public class Spear : MonoBehaviour
         attack_Animation.SetBool("Attack_Up", false);
         attack_Animation.SetBool("Attack_Down", false);
         attack_Effect_Animation.SetBool("Press_Attack", false);
-        attack_Up_Effect_Animation.SetBool("Press_Up_Attack", false);
-        attack_Down_Effect_Animation.SetBool("Press_Down_Attack", false);
+        //attack_Up_Effect_Animation.SetBool("Press_Up_Attack", false);
+        //attack_Down_Effect_Animation.SetBool("Press_Down_Attack", false);
 
         // Keep both hitbox objects active always � just start with visuals/hitboxes off
         attackArea.SetActive(true);

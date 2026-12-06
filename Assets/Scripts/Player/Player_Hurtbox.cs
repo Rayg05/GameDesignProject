@@ -7,7 +7,7 @@ public class Player_Hurtbox : MonoBehaviour
     private float itimer = 0.0f;
     private float imax = 1.5f;
     private bool invincible = false;
-    [SerializeField] private float defaultDamage = 5f; // used when whatever hit us has no BossDamage
+    //[SerializeField] private float defaultDamage = 5f; // used when whatever hit us has no BossDamage
 
     Basic_Movement2 player;
     public AudioClip sfx_hurt;

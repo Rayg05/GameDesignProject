@@ -24,7 +24,7 @@ public class PlanetSelection : MonoBehaviour
     private string[] bossScenes = { "LarissaBoss", "UranusBoss", "", "", "" };
     private int numPlanets;
     private int targetX = 0;
-    private int targetY = 0;
+    //private int targetY = 0;
     Vector3 targetPos;
 
     private void OnEnable() {
