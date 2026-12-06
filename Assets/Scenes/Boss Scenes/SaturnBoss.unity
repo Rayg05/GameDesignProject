@@ -260,6 +260,18 @@ MonoBehaviour:
   - {fileID: 11400000, guid: fce75ea871050be4ebf6c5717f42936f, type: 2}
   - {fileID: 11400000, guid: ddff4c7e1d4c0a34098364163ae89fe4, type: 2}
   - {fileID: 11400000, guid: 5bf82a30c4ec3734599b9e64b8f5d52c, type: 2}
+  bossHealth: {fileID: 660296581}
+--- !u!114 &660296581 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8436547265689454977, guid: 2731e3f023b10824ba20385cd9ae6875, type: 3}
+  m_PrefabInstance: {fileID: 660296578}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 660296579}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7afad2071a6a4304abeea64d12673f59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossHealth
 --- !u!1 &668294635
 GameObject:
   m_ObjectHideFlags: 0

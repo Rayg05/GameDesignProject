@@ -16,3 +16,5 @@ MonoBehaviour:
   description: Double passive health regeneration.
   icon: {fileID: 1475863190240918629, guid: 34cdc7f3b2503ec47a661682ead86472, type: 3}
   slotType: 2
+  keybind: 
+  unlockedByDefault: 1

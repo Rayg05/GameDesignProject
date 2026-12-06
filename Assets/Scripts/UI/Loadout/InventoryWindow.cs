@@ -116,4 +116,11 @@ public class InventoryWindow : MonoBehaviour
     {
         if (isOpen) Refresh();
     }
+    [ContextMenu("Reset Unlocks")]
+    void ResetUnlocks()
+    {
+        foreach (EquipmentData data in ownedEquipment) Unlock.Lock(data);
+        for (int s = 0; s < 3; s++) Loadout.Equip((SlotType)s, null);
+        if (isOpen) Refresh();
+    }
 }
