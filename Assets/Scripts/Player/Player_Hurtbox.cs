@@ -3,10 +3,13 @@ using UnityEngine;
 public class Player_Hurtbox : MonoBehaviour
 {
     Basic_Movement2 player;
+    public AudioClip sfx_hurt;
+    private AudioSource audiosource;
 
     void Start()
     {
         player = GetComponentInParent<Basic_Movement2>();
+        audiosource = GetComponent<AudioSource>();
     }
 
     void OnTriggerEnter2D(Collider2D other)
@@ -37,6 +40,13 @@ public class Player_Hurtbox : MonoBehaviour
 
         // pass the attacker's position so knockback pushes away from it
         player.HurtPlayer(source.damage, other.bounds.center);
+
+        if (audiosource != null && sfx_hurt != null)
+        {
+            audiosource.pitch = Random.Range(0.9f, 1.2f);
+            audiosource.PlayOneShot(sfx_hurt); // Play hurt sound effects
+        }
+
         CameraFollow.Instance?.Shake();
     }
 }

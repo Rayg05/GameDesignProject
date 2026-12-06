@@ -1,0 +1,639 @@
+fileFormatVersion: 2
+guid: b0351d706fe7e124fb700169640306d7
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1163367734350097390
+    second: Jupiter Hand First_0
+  - first:
+      213: -8710007565603591742
+    second: Jupiter Hand First_1
+  - first:
+      213: 5249310242535765834
+    second: Jupiter Hand First_2
+  - first:
+      213: 3012893283555974832
+    second: Jupiter Hand First_3
+  - first:
+      213: 6150072586552404523
+    second: Jupiter Hand First_4
+  - first:
+      213: -7290705877398325775
+    second: Jupiter Hand First_5
+  - first:
+      213: 6454212712739727706
+    second: Jupiter Hand First_6
+  - first:
+      213: -5368048730338539403
+    second: Jupiter Hand First_7
+  - first:
+      213: 2158027859965436892
+    second: Jupiter Hand First_8
+  - first:
+      213: 4466099980748280428
+    second: Jupiter Hand First_9
+  - first:
+      213: -7213938792185991858
+    second: Jupiter Hand First_10
+  - first:
+      213: 8714298330982317860
+    second: Jupiter Hand First_11
+  - first:
+      213: -860661726397979351
+    second: Jupiter Hand First_12
+  - first:
+      213: 4980622327192750591
+    second: Jupiter Hand First_13
+  - first:
+      213: 2806774720984015365
+    second: Jupiter Hand First_14
+  - first:
+      213: 8749615615510016297
+    second: Jupiter Hand First_15
+  - first:
+      213: 7738267161181010333
+    second: Jupiter Hand First_16
+  - first:
+      213: 2176183536027944995
+    second: Jupiter Hand First_17
+  - first:
+      213: 4915902208289956322
+    second: Jupiter Hand First_18
+  - first:
+      213: -1215463106592417158
+    second: Jupiter Hand First_19
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Jupiter Hand First_0
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 3492
+        width: 650
+        height: 264
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21459ea9533eadfe0800000000000000
+      internalID: -1163367734350097390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jupiter Hand First_1
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 3404
+        width: 184
+        height: 133
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c9ab354446df1780800000000000000
+      internalID: -8710007565603591742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jupiter Hand First_2
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 3394
+        width: 401
+        height: 225
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a47f9228adb49d840800000000000000
+      internalID: 5249310242535765834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jupiter Hand First_3
+      rect:
+        serializedVersion: 2
+        x: 1114
+        y: 3438
+        width: 609
+        height: 321
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0be93887a72ffc920800000000000000
+      internalID: 3012893283555974832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jupiter Hand First_4
+      rect:
+        serializedVersion: 2
+        x: 1293
+        y: 3436
+        width: 57
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2ae258de62795550800000000000000
+      internalID: 6150072586552404523
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jupiter Hand First_5
+      rect:
+        serializedVersion: 2
+        x: 2161
+        y: 3413
+        width: 543
+        height: 341
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f5f1dfd1a532da90800000000000000
+      internalID: -7290705877398325775
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jupiter Hand First_6
+      rect:
+        serializedVersion: 2
+        x: 3186
+        y: 3403
+        width: 504
+        height: 424
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5969af2448f19950800000000000000
+      internalID: 6454212712739727706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jupiter Hand First_7
+      rect:
+        serializedVersion: 2
+        x: 1182
+        y: 3427
+        width: 86
+        height: 57
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5784f23fe1cd085b0800000000000000
+      internalID: -5368048730338539403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jupiter Hand First_8
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 2418
+        width: 460
+        height: 381
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd3e2a8a7ead2fd10800000000000000
+      internalID: 2158027859965436892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jupiter Hand First_9
+      rect:
+        serializedVersion: 2
+        x: 1129
+        y: 2483
+        width: 542
+        height: 349
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6251e32546cafd30800000000000000
+      internalID: 4466099980748280428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jupiter Hand First_10
+      rect:
+        serializedVersion: 2
+        x: 2145
+        y: 2452
+        width: 514
+        height: 375
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4de75cb3e0f2eb90800000000000000
+      internalID: -7213938792185991858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jupiter Hand First_11
+      rect:
+        serializedVersion: 2
+        x: 3135
+        y: 2450
+        width: 514
+        height: 375
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42ffaf469286fe870800000000000000
+      internalID: 8714298330982317860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jupiter Hand First_12
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 1454
+        width: 514
+        height: 375
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 925264648b05e04f0800000000000000
+      internalID: -860661726397979351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jupiter Hand First_13
+      rect:
+        serializedVersion: 2
+        x: 1147
+        y: 1440
+        width: 514
+        height: 375
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff904bc3e99be1540800000000000000
+      internalID: 4980622327192750591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jupiter Hand First_14
+      rect:
+        serializedVersion: 2
+        x: 2135
+        y: 1450
+        width: 514
+        height: 375
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5026cc0ecbaa3f620800000000000000
+      internalID: 2806774720984015365
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jupiter Hand First_15
+      rect:
+        serializedVersion: 2
+        x: 3145
+        y: 1454
+        width: 514
+        height: 375
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9217fab7b01ec6970800000000000000
+      internalID: 8749615615510016297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jupiter Hand First_16
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 440
+        width: 514
+        height: 375
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d99b347ebf8d36b60800000000000000
+      internalID: 7738267161181010333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jupiter Hand First_17
+      rect:
+        serializedVersion: 2
+        x: 1135
+        y: 450
+        width: 514
+        height: 375
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 328cff6656b533e10800000000000000
+      internalID: 2176183536027944995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jupiter Hand First_18
+      rect:
+        serializedVersion: 2
+        x: 2145
+        y: 454
+        width: 514
+        height: 375
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e16eab430bc83440800000000000000
+      internalID: 4915902208289956322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jupiter Hand First_19
+      rect:
+        serializedVersion: 2
+        x: 3147
+        y: 440
+        width: 514
+        height: 375
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7a57fd8ebec12fe0800000000000000
+      internalID: -1215463106592417158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Jupiter Hand First_0: -1163367734350097390
+      Jupiter Hand First_1: -8710007565603591742
+      Jupiter Hand First_10: -7213938792185991858
+      Jupiter Hand First_11: 8714298330982317860
+      Jupiter Hand First_12: -860661726397979351
+      Jupiter Hand First_13: 4980622327192750591
+      Jupiter Hand First_14: 2806774720984015365
+      Jupiter Hand First_15: 8749615615510016297
+      Jupiter Hand First_16: 7738267161181010333
+      Jupiter Hand First_17: 2176183536027944995
+      Jupiter Hand First_18: 4915902208289956322
+      Jupiter Hand First_19: -1215463106592417158
+      Jupiter Hand First_2: 5249310242535765834
+      Jupiter Hand First_3: 3012893283555974832
+      Jupiter Hand First_4: 6150072586552404523
+      Jupiter Hand First_5: -7290705877398325775
+      Jupiter Hand First_6: 6454212712739727706
+      Jupiter Hand First_7: -5368048730338539403
+      Jupiter Hand First_8: 2158027859965436892
+      Jupiter Hand First_9: 4466099980748280428
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,587 @@
+fileFormatVersion: 2
+guid: 08c6911fc10dd074ea47ddfd1a5519f1
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7349335007755365330
+    second: JupiterHand Idle_0
+  - first:
+      213: -5688766849270207808
+    second: JupiterHand Idle_1
+  - first:
+      213: 8797335879100732139
+    second: JupiterHand Idle_2
+  - first:
+      213: -8129302172067053936
+    second: JupiterHand Idle_3
+  - first:
+      213: 1178514626117283270
+    second: JupiterHand Idle_4
+  - first:
+      213: 2664452072788606257
+    second: JupiterHand Idle_5
+  - first:
+      213: 2445003862619929708
+    second: JupiterHand Idle_6
+  - first:
+      213: 3725546510943551261
+    second: JupiterHand Idle_7
+  - first:
+      213: 5939877208227522810
+    second: JupiterHand Idle_8
+  - first:
+      213: -3343227636823169020
+    second: JupiterHand Idle_9
+  - first:
+      213: -6959487790537038770
+    second: JupiterHand Idle_10
+  - first:
+      213: 6259904527800384268
+    second: JupiterHand Idle_11
+  - first:
+      213: -1255845262349224425
+    second: JupiterHand Idle_12
+  - first:
+      213: -2276172213098493640
+    second: JupiterHand Idle_13
+  - first:
+      213: -4837727886120024889
+    second: JupiterHand Idle_14
+  - first:
+      213: -8157186207337938948
+    second: JupiterHand Idle_15
+  - first:
+      213: -7237960159429506179
+    second: JupiterHand Idle_16
+  - first:
+      213: 289021146541602058
+    second: JupiterHand Idle_17
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: JupiterHand Idle_0
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 2492
+        width: 650
+        height: 264
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2dbe99840451ef560800000000000000
+      internalID: 7349335007755365330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JupiterHand Idle_1
+      rect:
+        serializedVersion: 2
+        x: 213
+        y: 2404
+        width: 184
+        height: 133
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ca2b33e0b07d01b0800000000000000
+      internalID: -5688766849270207808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JupiterHand Idle_2
+      rect:
+        serializedVersion: 2
+        x: 298
+        y: 2405
+        width: 118
+        height: 129
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be2199b2f5a661a70800000000000000
+      internalID: 8797335879100732139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JupiterHand Idle_3
+      rect:
+        serializedVersion: 2
+        x: 377
+        y: 2436
+        width: 64
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09eb122debaee2f80800000000000000
+      internalID: -8129302172067053936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JupiterHand Idle_4
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 2394
+        width: 297
+        height: 225
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cda254feccea5010800000000000000
+      internalID: 1178514626117283270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JupiterHand Idle_5
+      rect:
+        serializedVersion: 2
+        x: 1127
+        y: 2459
+        width: 606
+        height: 294
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13d3e971b090af420800000000000000
+      internalID: 2664452072788606257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JupiterHand Idle_6
+      rect:
+        serializedVersion: 2
+        x: 1232
+        y: 2404
+        width: 105
+        height: 123
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6c3be11f066ee120800000000000000
+      internalID: 2445003862619929708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JupiterHand Idle_7
+      rect:
+        serializedVersion: 2
+        x: 1294
+        y: 2419
+        width: 96
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1f7cfa10dcc3b330800000000000000
+      internalID: 3725546510943551261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JupiterHand Idle_8
+      rect:
+        serializedVersion: 2
+        x: 1406
+        y: 2437
+        width: 290
+        height: 181
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af827dd99deae6250800000000000000
+      internalID: 5939877208227522810
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JupiterHand Idle_9
+      rect:
+        serializedVersion: 2
+        x: 2170
+        y: 2423
+        width: 564
+        height: 329
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 408e2ef6d287a91d0800000000000000
+      internalID: -3343227636823169020
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JupiterHand Idle_10
+      rect:
+        serializedVersion: 2
+        x: 2252
+        y: 2392
+        width: 79
+        height: 133
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e442f5a3abeea6f90800000000000000
+      internalID: -6959487790537038770
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JupiterHand Idle_11
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 1392
+        width: 538
+        height: 364
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c0bb66b6006afd650800000000000000
+      internalID: 6259904527800384268
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JupiterHand Idle_12
+      rect:
+        serializedVersion: 2
+        x: 1223
+        y: 1445
+        width: 510
+        height: 312
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71631dc3367529ee0800000000000000
+      internalID: -1255845262349224425
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JupiterHand Idle_13
+      rect:
+        serializedVersion: 2
+        x: 1389
+        y: 1436
+        width: 312
+        height: 179
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83946ae8e696960e0800000000000000
+      internalID: -2276172213098493640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JupiterHand Idle_14
+      rect:
+        serializedVersion: 2
+        x: 2171
+        y: 1472
+        width: 558
+        height: 285
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c480d37e10fcdcb0800000000000000
+      internalID: -4837727886120024889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JupiterHand Idle_15
+      rect:
+        serializedVersion: 2
+        x: 2236
+        y: 1451
+        width: 65
+        height: 109
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cfff7e0fc5adbce80800000000000000
+      internalID: -8157186207337938948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JupiterHand Idle_16
+      rect:
+        serializedVersion: 2
+        x: 2385
+        y: 1436
+        width: 312
+        height: 182
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7b46c655999d8b90800000000000000
+      internalID: -7237960159429506179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: JupiterHand Idle_17
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 431
+        width: 620
+        height: 308
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a053034933fc20400800000000000000
+      internalID: 289021146541602058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      JupiterHand Idle_0: 7349335007755365330
+      JupiterHand Idle_1: -5688766849270207808
+      JupiterHand Idle_10: -6959487790537038770
+      JupiterHand Idle_11: 6259904527800384268
+      JupiterHand Idle_12: -1255845262349224425
+      JupiterHand Idle_13: -2276172213098493640
+      JupiterHand Idle_14: -4837727886120024889
+      JupiterHand Idle_15: -8157186207337938948
+      JupiterHand Idle_16: -7237960159429506179
+      JupiterHand Idle_17: 289021146541602058
+      JupiterHand Idle_2: 8797335879100732139
+      JupiterHand Idle_3: -8129302172067053936
+      JupiterHand Idle_4: 1178514626117283270
+      JupiterHand Idle_5: 2664452072788606257
+      JupiterHand Idle_6: 2445003862619929708
+      JupiterHand Idle_7: 3725546510943551261
+      JupiterHand Idle_8: 5939877208227522810
+      JupiterHand Idle_9: -3343227636823169020
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

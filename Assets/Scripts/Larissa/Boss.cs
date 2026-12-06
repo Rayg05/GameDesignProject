@@ -7,6 +7,7 @@ public abstract class Boss : MonoBehaviour {
     public FSM state_machine { get; private set; }
     public GameObject projectile;
     public Transform target;
+    public AudioSource audiosource;
     public float leftEdgeX;
     public float rightEdgeX;
     public float contactDamage = 5f; // touching the boss itself
@@ -30,6 +31,7 @@ public abstract class Boss : MonoBehaviour {
     }
 
     protected virtual void Awake() {
+        audiosource = GetComponentInChildren<AudioSource>();
         BossDamage.Apply(gameObject, contactDamage);
         BuildStates();
         state_machine = new FSM(this);
@@ -70,5 +72,20 @@ public abstract class Boss : MonoBehaviour {
         } else {
             transform.localScale = new Vector2(-1, transform.localScale.y);
         }
+    }
+
+    public int PickWeight(float[] weights, float total) {
+        // Pick random weight.
+        float val = Random.value * total;
+        for (int i = 0; i < weights.Length; i++) {
+            val -= weights[i];
+            if (val <= 0 && weights[i] > 0f) {
+                // Return chosen position.
+                return i;
+            }
+        }
+
+        // If failed, return idle.
+        return 0;
     }
 }

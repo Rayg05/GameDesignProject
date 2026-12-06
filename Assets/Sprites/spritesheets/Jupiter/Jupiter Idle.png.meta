@@ -1,0 +1,502 @@
+fileFormatVersion: 2
+guid: 3c384fd393eb5cf4294afe2c81d9f384
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8456559724213979078
+    second: Jupiter Idle_0
+  - first:
+      213: 3581374151795393250
+    second: Jupiter Idle_1
+  - first:
+      213: 7371546174541821809
+    second: Jupiter Idle_2
+  - first:
+      213: -1676495992569498641
+    second: Jupiter Idle_3
+  - first:
+      213: 1136515955266678486
+    second: Jupiter Idle_4
+  - first:
+      213: 47104351488012130
+    second: Jupiter Idle_5
+  - first:
+      213: -3038624582158954476
+    second: Jupiter Idle_6
+  - first:
+      213: 4694188965522043517
+    second: Jupiter Idle_7
+  - first:
+      213: 7438507307077791594
+    second: Jupiter Idle_8
+  - first:
+      213: 9140095882229397786
+    second: Jupiter Idle_9
+  - first:
+      213: 3159570449530867242
+    second: Jupiter Idle_10
+  - first:
+      213: -5968288226605075066
+    second: Jupiter Idle_11
+  - first:
+      213: -6534642640308215371
+    second: Jupiter Idle_12
+  - first:
+      213: -6527625853377497786
+    second: Jupiter Idle_13
+  - first:
+      213: -33551138640190852
+    second: Jupiter Idle_14
+  - first:
+      213: -4628083631915277273
+    second: Jupiter Idle_15
+  - first:
+      213: 71983894641986726
+    second: Jupiter Idle_16
+  - first:
+      213: 6707235150621962292
+    second: Jupiter Idle_17
+  - first:
+      213: 7042633212589485386
+    second: Jupiter Idle_18
+  - first:
+      213: 1585566039471762485
+    second: Jupiter Idle_19
+  - first:
+      213: -7069615202240517637
+    second: Jupiter Idle_20
+  - first:
+      213: 753258835460753291
+    second: Jupiter Idle_21
+  - first:
+      213: -3570144829361609403
+    second: Jupiter Idle_22
+  - first:
+      213: -8826815116593726133
+    second: Jupiter Idle_23
+  - first:
+      213: -4492414032803872355
+    second: Jupiter Idle_24
+  - first:
+      213: -968046329650080307
+    second: Jupiter Idle_25
+  - first:
+      213: 2396711683838743387
+    second: Jupiter Idle_26
+  - first:
+      213: 6832866278836152843
+    second: Jupiter Idle_27
+  - first:
+      213: -1330011730041916127
+    second: Jupiter Idle_28
+  - first:
+      213: 5265961786748530524
+    second: Jupiter Idle_29
+  - first:
+      213: -8068337087401645334
+    second: Jupiter Idle_30
+  - first:
+      213: 4245927621774781923
+    second: Jupiter Idle_31
+  - first:
+      213: 1727169891581699763
+    second: Jupiter Idle_32
+  - first:
+      213: 1722405242305456380
+    second: Jupiter Idle_33
+  - first:
+      213: 1826226597353481709
+    second: Jupiter Idle_34
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Jupiter Idle_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 7600
+        width: 2000
+        height: 3800
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a38b9505cb344aa80800000000000000
+      internalID: -8456559724213979078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jupiter Idle_1
+      rect:
+        serializedVersion: 2
+        x: 2000
+        y: 7600
+        width: 2000
+        height: 3800
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e2c78de0d893b130800000000000000
+      internalID: 3581374151795393250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jupiter Idle_2
+      rect:
+        serializedVersion: 2
+        x: 4000
+        y: 7600
+        width: 2000
+        height: 3800
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17774fa803efc4660800000000000000
+      internalID: 7371546174541821809
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jupiter Idle_3
+      rect:
+        serializedVersion: 2
+        x: 6000
+        y: 7600
+        width: 2000
+        height: 3800
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe37787f6c3ebb8e0800000000000000
+      internalID: -1676495992569498641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jupiter Idle_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 3800
+        width: 2000
+        height: 3800
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6deeb336d37b5cf00800000000000000
+      internalID: 1136515955266678486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jupiter Idle_5
+      rect:
+        serializedVersion: 2
+        x: 2000
+        y: 3800
+        width: 2000
+        height: 3800
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26f61d9782957a000800000000000000
+      internalID: 47104351488012130
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jupiter Idle_6
+      rect:
+        serializedVersion: 2
+        x: 4000
+        y: 3800
+        width: 2000
+        height: 3800
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41055a6ba03a4d5d0800000000000000
+      internalID: -3038624582158954476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jupiter Idle_7
+      rect:
+        serializedVersion: 2
+        x: 6000
+        y: 3800
+        width: 2000
+        height: 3800
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d72ff764efb152140800000000000000
+      internalID: 4694188965522043517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jupiter Idle_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 2000
+        height: 3800
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6fe4812cf2ea3760800000000000000
+      internalID: 7438507307077791594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jupiter Idle_9
+      rect:
+        serializedVersion: 2
+        x: 2000
+        y: 0
+        width: 2000
+        height: 3800
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a193b4157c428de70800000000000000
+      internalID: 9140095882229397786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jupiter Idle_10
+      rect:
+        serializedVersion: 2
+        x: 4000
+        y: 0
+        width: 2000
+        height: 3800
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2ecb1f659c09db20800000000000000
+      internalID: 3159570449530867242
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Jupiter Idle_11
+      rect:
+        serializedVersion: 2
+        x: 6000
+        y: 0
+        width: 2000
+        height: 3800
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 685fe00ba716c2da0800000000000000
+      internalID: -5968288226605075066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: a70e2c3e4149c1241a07b470bbf6fbb3
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":4.0,"y":3.0},"gridSpriteSize":{"x":2000.0,"y":3800.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.5},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":0,"pivotUnitMode":0,"slicingType":2,"keepEmptyRects":false,"isAlternate":false}'
+    nameFileIdTable:
+      Jupiter Idle_0: -8456559724213979078
+      Jupiter Idle_1: 3581374151795393250
+      Jupiter Idle_10: 3159570449530867242
+      Jupiter Idle_11: -5968288226605075066
+      Jupiter Idle_2: 7371546174541821809
+      Jupiter Idle_3: -1676495992569498641
+      Jupiter Idle_4: 1136515955266678486
+      Jupiter Idle_5: 47104351488012130
+      Jupiter Idle_6: -3038624582158954476
+      Jupiter Idle_7: 4694188965522043517
+      Jupiter Idle_8: 7438507307077791594
+      Jupiter Idle_9: 9140095882229397786
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

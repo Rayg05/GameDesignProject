@@ -194,7 +194,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c6dbb8f1709e2a4c828d9c9f366c579, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StrengthItem
-  jabAttack: {fileID: 3630420663830396852}
   strengthBonus: 3
   buffDuration: 10
   cooldownDuration: 10
@@ -220,9 +219,10 @@ GameObject:
   - component: {fileID: 8114197379014431100}
   - component: {fileID: 3491805461983420359}
   - component: {fileID: 4565855807403500498}
+  - component: {fileID: 6514881405588099417}
   m_Layer: 0
   m_Name: Player
-  m_TagString: Untagged
+  m_TagString: Player
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
@@ -327,13 +327,25 @@ MonoBehaviour:
   jumpHeight: 18
   timeToApex: 0.35
   fallGravityMultiplier: 2.5
+  jumpCutMultiplier: 0.4
   maxFallSpeed: 100
+  coyoteTime: 0.1
+  jumpBufferTime: 0.12
+  doubleJump: {fileID: 11400000, guid: a65180b267275c44cb5b0e9b79ba4373, type: 2}
+  knockbackHeight: 20
+  knockbackSideSpeed: 4
+  knockbackLockTime: 0.15
+  knockbackCooldown: 1
   groundCheck: {fileID: 7574830798867039685}
   groundLayer:
     serializedVersion: 2
     m_Bits: 64
   groundCheckRadius: 0.1
-  doubleJump: {fileID: 11400000, guid: a65180b267275c44cb5b0e9b79ba4373, type: 2}
+  platformDropTime: 0.3
+  dash: {fileID: 0}
+  dashSpeed: 140
+  dashDuration: 0.2
+  dashCooldown: 4
 --- !u!50 &1148066068047337554
 Rigidbody2D:
   serializedVersion: 5
@@ -442,6 +454,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JabAttack
   jabWeapon: {fileID: 11400000, guid: 02fa3ec703aba52478452b2ade516dca, type: 2}
+  attackSpeed: 0.2
 --- !u!114 &421166142908128660
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -459,6 +472,13 @@ MonoBehaviour:
   regen: 1
   regenDelay: 5
   damageMult: 1
+  shakeCameraOnDamage: 0
+  shakeDuration: 0.2
+  shakeMagnitude: 0.3
+  returnToHubOnDeath: 1
+  returnSceneName: HubWorld
+  returnDelay: 2
+  deathAnimTime: 30
 --- !u!114 &3616376306847432278
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -486,6 +506,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Spear
   spear: {fileID: 11400000, guid: 2a2c4ddd268f7d94f8b0d8cf9bfee0c3, type: 2}
+  attackSpeed: 1.75
 --- !u!114 &3491805461983420359
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -515,12 +536,108 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c6dbb8f1709e2a4c828d9c9f366c579, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StrengthItem
-  jabAttack: {fileID: 3630420663830396852}
   strengthBonus: 3
   buffDuration: 10
   cooldownDuration: 10
   usages: 3
   strengthItem: {fileID: 11400000, guid: 1d45c29cade6536498696b802ff8497e, type: 2}
+--- !u!82 &6514881405588099417
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2399115592720631176}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1 &3005894947386625987
 GameObject:
   m_ObjectHideFlags: 0
@@ -645,6 +762,7 @@ GameObject:
   - component: {fileID: 3895830846714209331}
   - component: {fileID: 6775426666559114888}
   - component: {fileID: 9078120400993311896}
+  - component: {fileID: 4288459883669001479}
   m_Layer: 0
   m_Name: Hurtbox
   m_TagString: Untagged
@@ -725,6 +843,105 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f499f55dc8f7615448a3370396ef7b49, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Player_Hurtbox
+  defaultDamage: 5
+  sfx_hurt: {fileID: 8300000, guid: 6b5772b15667d7c48b4b940e77d6cc9b, type: 3}
+--- !u!82 &4288459883669001479
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8572157149565040815}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 0
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!1001 &49380346125883356
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -814,23 +1031,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c6dbb8f1709e2a4c828d9c9f366c579, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StrengthItem
-  jabAttack: {fileID: 7373210055751371515}
   strengthBonus: 3
   buffDuration: 10
   cooldownDuration: 10
   usages: 3
   strengthItem: {fileID: 11400000, guid: 1d45c29cade6536498696b802ff8497e, type: 2}
---- !u!114 &7373210055751371515 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7421237650350021927, guid: f6956f6437a4a784f8d303eed4fb5ff1, type: 3}
-  m_PrefabInstance: {fileID: 49380346125883356}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3316011517534208402}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ad9e558600e978a4e8484e938b7e4dbc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::JabAttackArea
 --- !u!4 &8854139903420496033 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 8813358092592181117, guid: f6956f6437a4a784f8d303eed4fb5ff1, type: 3}
@@ -941,7 +1146,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c6dbb8f1709e2a4c828d9c9f366c579, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StrengthItem
-  jabAttack: {fileID: 9141476713574451260}
   strengthBonus: 3
   buffDuration: 10
   cooldownDuration: 10
@@ -952,17 +1156,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8813358092592181117, guid: f6956f6437a4a784f8d303eed4fb5ff1, type: 3}
   m_PrefabInstance: {fileID: 1738535631044367643}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &9141476713574451260 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7421237650350021927, guid: f6956f6437a4a784f8d303eed4fb5ff1, type: 3}
-  m_PrefabInstance: {fileID: 1738535631044367643}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3930302443920900949}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ad9e558600e978a4e8484e938b7e4dbc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::JabAttackArea
 --- !u!1001 &3701155044220607915
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1048,7 +1241,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c6dbb8f1709e2a4c828d9c9f366c579, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StrengthItem
-  jabAttack: {fileID: 6170121386706862220}
   strengthBonus: 3
   buffDuration: 10
   cooldownDuration: 10
@@ -1059,17 +1251,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8813358092592181117, guid: f6956f6437a4a784f8d303eed4fb5ff1, type: 3}
   m_PrefabInstance: {fileID: 3701155044220607915}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &6170121386706862220 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7421237650350021927, guid: f6956f6437a4a784f8d303eed4fb5ff1, type: 3}
-  m_PrefabInstance: {fileID: 3701155044220607915}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2159085871014939621}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ad9e558600e978a4e8484e938b7e4dbc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::JabAttackArea
 --- !u!1001 &4033339877520112202
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1147,7 +1328,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c6dbb8f1709e2a4c828d9c9f366c579, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StrengthItem
-  jabAttack: {fileID: 2778729328031917305}
   strengthBonus: 3
   buffDuration: 10
   cooldownDuration: 10
@@ -1158,17 +1338,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 2915959572208161449, guid: e40efc124c086634ebc0fc2d50be45dd, type: 3}
   m_PrefabInstance: {fileID: 4033339877520112202}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &2778729328031917305 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 1254616049069694643, guid: e40efc124c086634ebc0fc2d50be45dd, type: 3}
-  m_PrefabInstance: {fileID: 4033339877520112202}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 187375524909926852}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ad9e558600e978a4e8484e938b7e4dbc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::JabAttackArea
 --- !u!1001 &6422982538916456484
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1246,17 +1415,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 8813358092592181117, guid: f6956f6437a4a784f8d303eed4fb5ff1, type: 3}
   m_PrefabInstance: {fileID: 6422982538916456484}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &4602270644279244035 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 7421237650350021927, guid: f6956f6437a4a784f8d303eed4fb5ff1, type: 3}
-  m_PrefabInstance: {fileID: 6422982538916456484}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 8613342475394088554}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ad9e558600e978a4e8484e938b7e4dbc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::JabAttackArea
 --- !u!1 &8613342475394088554 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 3362985842116335182, guid: f6956f6437a4a784f8d303eed4fb5ff1, type: 3}
@@ -1274,7 +1432,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 7c6dbb8f1709e2a4c828d9c9f366c579, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::StrengthItem
-  jabAttack: {fileID: 4602270644279244035}
   strengthBonus: 3
   buffDuration: 10
   cooldownDuration: 10

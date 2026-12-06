@@ -1842,6 +1842,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9165787610278261776, guid: dca2db0a5e2fbdf4ba8764525773fcf5, type: 3}
+      propertyPath: jumpHeight
+      value: 23
+      objectReference: {fileID: 0}
+    - target: {fileID: 9165787610278261776, guid: dca2db0a5e2fbdf4ba8764525773fcf5, type: 3}
+      propertyPath: hitBounceHeight
+      value: 8
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []

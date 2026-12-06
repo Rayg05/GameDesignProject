@@ -67,6 +67,8 @@ public class Basic_Movement2 : MonoBehaviour
 
     public static EquipmentData DashData { get; private set; }
 
+    private AudioSource source;
+
     // state
     private float moveInput;
     private bool isGrounded;
@@ -96,7 +98,10 @@ public class Basic_Movement2 : MonoBehaviour
     void Awake()
     {
         if (dash != null) DashData = dash;
+        source = GetComponent<AudioSource>();
     }
+
+
 
     void Start()
     {
@@ -131,6 +136,7 @@ public class Basic_Movement2 : MonoBehaviour
         HandleJump();
         UpdateAnimations();
     }
+
 
     void FixedUpdate()
     {
