@@ -22,6 +22,7 @@ public class Saturn_Boss : Boss
     public float whipDist = 40.0f;
 
     public GameObject whipHitbox;
+    BoxCollider2D selfHitbox;
 
     public float hatDamage= 5f;
     float[] weights;
@@ -32,6 +33,11 @@ public class Saturn_Boss : Boss
 
     // Index of previous state.
     int prevIndex = 0;
+
+    protected override void Awake() {
+        base.Awake();
+        selfHitbox = GetComponent<BoxCollider2D>();
+    }
 
     protected override void BuildStates() {
         // IDLE SHOULD BE FIRST ON THE LIST!
@@ -49,7 +55,6 @@ public class Saturn_Boss : Boss
         return states[0];
     }
 
-    // == IN PROGRESS ==
     public override void ChooseNextState() {
         IState prev = GetCurrentState();
         float total = 0f;
@@ -57,13 +62,15 @@ public class Saturn_Boss : Boss
         // If the previous state wasn't idle, just go to idling.
         if (prev != states[0]) {
             state_machine.ChangeState(states[0]);
-            prevIndex = 0;
             return;
         }
 
         // Distance between Saturn and player.
         float dist = Mathf.Abs(target.position.x - transform.position.x);
-        if(dist < whipDist) { distMod = 3f; } else { distMod = 0.2f; }
+        if(dist < whipDist) { distMod = 3f; } else { distMod = 0.3f; }
+
+        // Number of hats in the scene.
+        int numhats = GameObject.FindGameObjectsWithTag("SaturnHat").Length;
 
         // Initialize weights.
         for (int i = 0; i < weights.Length; i++) {
@@ -72,29 +79,18 @@ public class Saturn_Boss : Boss
             // Weight modifiers.
             if(i == 0) { curWeight = 0f; } // Idle should not be possible.
             if(i == 1) { curWeight *= distMod; } // Whip is affected by distance.
-            if(i == 3) { curWeight *= (1/distMod); } // Hat is inversely affected by distance.
-            if (i == prevIndex) { curWeight *= 0.2f; } // Heavily reduce previous attack weight.
+            if (i == 3) { curWeight *= (numhats > 1) ? 0f : (1/distMod); } // Hat is inversely affected by distance and whether there is already two hats out.
+            if (i == prevIndex) { curWeight *= 0.1f; } // Heavily reduce previous attack weight.
             // Assign to total weight.
             weights[i] = curWeight;
             total += weights[i];
+            Debug.Log("Weight " + i + ": " + weights[i]);
         }
 
         // Call random function.
-        float val = Random.value * total;
-        Debug.Log("Val was " + val);
-        for(int i = 0; i < weights.Length; i++) {
-            Debug.Log("Weight: " + weights[i]);
-            val -= weights[i];
-            if(val <= 0 && weights[i] > 0f) {
-                prevIndex = i;
-                state_machine.ChangeState(states[i]);
-                return;
-            }
-        }
-
-        // If somehow failed, default to drill.
-        prevIndex = 2;
-        state_machine.ChangeState(states[2]);
+        int picked = PickWeight(weights, total);
+        prevIndex = picked;
+        state_machine.ChangeState(states[picked]);
         return;
     }
 
@@ -102,5 +98,15 @@ public class Saturn_Boss : Boss
     public void WhipHitboxActivation(int activate) {
         // Activate and deactivate whip at given keyframes.
         whipHitbox.SetActive(activate != 0);
+    }
+
+    public void ShortenHitbox() {
+        selfHitbox.size = new Vector2(selfHitbox.size.x, 10f);
+        selfHitbox.offset = new Vector2(selfHitbox.offset.x, 5f);
+    }
+
+    public void LengthenHitbox() {
+        selfHitbox.size = new Vector2(selfHitbox.size.x, 20f);
+        selfHitbox.offset = new Vector2(selfHitbox.offset.x, 0f);
     }
 }
