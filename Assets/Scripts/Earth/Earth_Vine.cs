@@ -1,21 +1,32 @@
 using System.Collections;
 using UnityEngine;
 
-// A ground vine for the eruption attack: a pulsing glow on the floor shows where it will spawn,
-// then it shoots up, holds, retracts, and destroys itself.
-// Built entirely in code (placeholder art), so no prefab is needed.
-public class Earth_Vine : MonoBehaviour {
+public class Earth_Vine : MonoBehaviour
+{
     static readonly Color glowColor = new Color(0.6f, 1f, 0.3f);
-    static readonly Color vineColor = new Color(0.2f, 0.75f, 0.25f);
+
+    const float SpriteNativeHeight = 13f;
+    const float SpawnYOffset = 0.5f;
+    const float ColliderHeightTrim = 4f;
+    static float ColliderHeight { get { return Mathf.Max(0.05f, SpriteNativeHeight - ColliderHeightTrim); } }
 
     float width, height, warnTime, growTime, holdTime;
+    float localWidth;      // collider width in sprite-local units (so it's `width` in the world)
+    Vector2 groundPos;     // where the glow sits (unshifted)
     SpriteRenderer sr;
     BoxCollider2D col;
+    Animator anim;
+    static RuntimeAnimatorController controller;
 
     public static Earth_Vine Spawn(Vector2 basePosition, float width, float height, float damage,
-                                   float warnTime, float growTime, float holdTime) {
+                                   float warnTime, float growTime, float holdTime)
+    {
         GameObject go = new GameObject("EarthVine");
-        go.transform.position = basePosition;
+        go.transform.position = basePosition + Vector2.up * SpawnYOffset;
+
+        // Uniform scale so the pixel art isn't stretched. `height` is the vine's height in the world.
+        float s = height / SpriteNativeHeight;
+        go.transform.localScale = new Vector3(s, s, 1f);
 
         Earth_Vine vine = go.AddComponent<Earth_Vine>();
         vine.width = width;
@@ -23,37 +34,47 @@ public class Earth_Vine : MonoBehaviour {
         vine.warnTime = warnTime;
         vine.growTime = growTime;
         vine.holdTime = holdTime;
+        vine.groundPos = basePosition;
+        vine.localWidth = width / s;
 
-        // Sprite pivot is at the bottom, so scaling Y grows the vine upward from the floor.
+        // Sprite pivot is at the bottom, so the vine grows upward from the spawn point.
         vine.sr = go.AddComponent<SpriteRenderer>();
-        vine.sr.sprite = Earth_Placeholders.SquareBottomPivot;
-        vine.sr.color = vineColor;
+        vine.sr.sprite = Earth_Placeholders.SquareBottomPivot; // shown only until the animation takes over
+        vine.sr.color = Color.white;
         vine.sr.sortingOrder = 2;
         vine.sr.enabled = false;
 
         vine.col = go.AddComponent<BoxCollider2D>();
         vine.col.isTrigger = true;
-        vine.col.size = Vector2.one;
-        vine.col.offset = new Vector2(0f, 0.5f);
+        vine.SetColliderHeight(ColliderHeight);
         vine.col.enabled = false;
 
         BossDamage.Apply(go, damage); // Player_Hurtbox reads this on contact
+
+        if (controller == null)
+            controller = Resources.Load<RuntimeAnimatorController>("Vines");
+        if (controller == null)
+            Debug.LogError("Vines controller not found at Resources/Vines");
+
+        vine.anim = go.AddComponent<Animator>();
+        vine.anim.runtimeAnimatorController = controller;
+        vine.anim.enabled = false; // don't start until the warning is over
         return vine;
     }
 
-    IEnumerator Start() {
-        // Telegraph: a pulsing glow on the ground where the vine will come out. Its own object, so the
-        // vine's scaling doesn't stretch it.
+    IEnumerator Start()
+    {
         GameObject glow = new GameObject("EarthVineGlow");
-        glow.transform.position = transform.position;
+        glow.transform.position = groundPos;
         glow.transform.localScale = new Vector3(width * 2f, 2.5f, 1f);
         SpriteRenderer glowSr = glow.AddComponent<SpriteRenderer>();
         glowSr.sprite = Earth_Placeholders.Glow;
         glowSr.sortingOrder = 3;
 
-        for (float t = 0f; t < warnTime; t += Time.deltaTime) {
+        for (float t = 0f; t < warnTime; t += Time.deltaTime)
+        {
             float pulse = 0.5f + 0.5f * Mathf.Sin(t * 18f);
-            float build = t / warnTime; // gets brighter as the spawn gets closer
+            float build = t / warnTime;
             Color c = glowColor;
             c.a = Mathf.Lerp(0.25f, 0.9f, build) * (0.7f + 0.3f * pulse);
             glowSr.color = c;
@@ -61,26 +82,30 @@ public class Earth_Vine : MonoBehaviour {
         }
         Destroy(glow);
 
-        // Shoot up
+        // Grow (animation plays, hitbox is active at its trimmed size)
         sr.enabled = true;
         col.enabled = true;
-        for (float t = 0f; t < growTime; t += Time.deltaTime) {
-            SetHeight(Mathf.Lerp(0.05f, height, t / growTime));
-            yield return null;
-        }
-        SetHeight(height);
+        anim.enabled = true;
+        anim.speed = 1f;
+        anim.Play("Grow", 0, 0f);
+        SetColliderHeight(ColliderHeight);
+        yield return new WaitForSeconds(growTime);
 
+        // Hold: a non-looping clip stays on its last frame
         yield return new WaitForSeconds(holdTime);
 
-        // Retract
-        for (float t = 0f; t < growTime; t += Time.deltaTime) {
-            SetHeight(Mathf.Lerp(height, 0.05f, t / growTime));
-            yield return null;
-        }
+        // Retract: play Grow backwards
+        anim.speed = -1f;
+        anim.Play("Grow", 0, 1f);
+        yield return new WaitForSeconds(growTime);
+
         Destroy(gameObject);
     }
 
-    void SetHeight(float h) {
-        transform.localScale = new Vector3(width, h, 1f);
+    // Size/offset are in sprite-local units (the transform scale is applied on top).
+    void SetColliderHeight(float h)
+    {
+        col.size = new Vector2(localWidth, h);
+        col.offset = new Vector2(0f, h * 0.5f);
     }
 }

@@ -15,7 +15,7 @@ public class Earth_TeleportVines : IState {
 
     public void Enter() {
         Debug.Log("Entering Earth_TeleportVines." + (earth.IsEnhanced ? " (ENHANCED)" : ""));
-        earth.SetAnim("Teleport", true);
+        //earth.SetAnim("Teleport", true);
         routine = earth.StartCoroutine(Run());
     }
 
@@ -27,25 +27,32 @@ public class Earth_TeleportVines : IState {
         if (routine != null) earth.StopCoroutine(routine);
         routine = null;
         earth.ResetToFloor(); // in case the attack was cut short
-        earth.SetAnim("Teleport", false);
+        //earth.SetAnim("Teleport", false);
         Debug.Log("Exiting Earth_TeleportVines.");
     }
 
-    IEnumerator Run() {
+    IEnumerator Run()
+    {
         bool enhanced = earth.IsEnhanced;
         int count = earth.teleportCount + (enhanced ? 1 : 0);
         float speed = enhanced ? earth.enhancedSpeedMultiplier : 1f;
         float fade = earth.teleportFadeTime * speed;
         float pause = earth.teleportPauseTime * speed;
 
-        for (int i = 0; i < count; i++) {
-            // Somewhere in the ring around the player, on the floor or in the air (she has no gravity, so she hovers).
+        for (int i = 0; i < count; i++)
+        {
+            //earth.PlayAnim("TPStart");   // vanish clip plays while she fades out/moves
             yield return earth.TeleportTo(earth.PickTeleportPosition(), fade);
 
-            // Shoot vines in evenly spaced directions from her center.
+            earth.PlayAnim("TPAttack");
+            yield return earth.WaitForAnim("TPAttack", 0.95f, .5f);
+
+            //Vector2 origin = earth.Center;
+
             Vector2 origin = earth.Center;
             float step = 360f / earth.radialVineCount;
-            for (int v = 0; v < earth.radialVineCount; v++) {
+            for (int v = 0; v < earth.radialVineCount; v++)
+            {
                 Earth_RadialVine.Spawn(origin, v * step, earth.radialVineLength, earth.radialVineWidth,
                                        earth.radialVineDamage, earth.radialWarnTime, earth.radialExtendTime,
                                        earth.radialHoldTime);
@@ -56,9 +63,10 @@ public class Earth_TeleportVines : IState {
             yield return new WaitForSeconds(pause);
         }
 
-        yield return earth.ReturnToFloor(fade);
+        yield return earth.ReturnToFloor(fade, playAnim: true);
 
         routine = null;
         earth.ChooseNextState();
     }
+
 }

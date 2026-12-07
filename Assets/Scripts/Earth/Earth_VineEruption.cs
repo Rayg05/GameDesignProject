@@ -20,7 +20,8 @@ public class Earth_VineEruption : IState {
 
     public void Enter() {
         Debug.Log("Entering Earth_VineEruption." + (earth.IsEnhanced ? " (ENHANCED)" : ""));
-        earth.SetAnim("Vines", true);
+        earth.PlayAnim("Vines");
+        //earth.SetAnim("Vines", true);
         routine = earth.StartCoroutine(Run());
     }
 
@@ -33,7 +34,7 @@ public class Earth_VineEruption : IState {
         if (waveRoutine != null) earth.StopCoroutine(waveRoutine);
         routine = null;
         waveRoutine = null;
-        earth.SetAnim("Vines", false);
+        //earth.SetAnim("Vines", false);
         Debug.Log("Exiting Earth_VineEruption.");
     }
 
