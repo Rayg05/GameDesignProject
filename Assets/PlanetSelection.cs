@@ -21,7 +21,7 @@ public class PlanetSelection : MonoBehaviour
 
     private string[] planetNames = { "Neptune", "Uranus", "Saturn", "Jupiter", "Other" };
     // boss scene for each planet above, in the same order; empty = no boss scene yet
-    private string[] bossScenes = { "LarissaBoss", "UranusBoss", "", "", "" };
+    private string[] bossScenes = { "LarissaBoss", "UranusBoss", "SaturnBoss", "JupiterBoss", "EarthBoss" };
     private int numPlanets;
     private int targetX = 0;
     private int targetY = 0;

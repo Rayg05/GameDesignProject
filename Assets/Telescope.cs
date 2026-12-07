@@ -20,8 +20,10 @@ public class Telescope : MonoBehaviour
         if(Input.GetKeyDown(KeyCode.E) && inRange && player.activeSelf && Time.frameCount != lastToggleFrame) {
             lastToggleFrame = Time.frameCount;
             player.SetActive(false);
-            selectionScreen.SetActive(true);
-            selectionObj.SetActive(true);
+            if (!SceneFader.IsTransitioning)
+                SceneFader.LoadScene("Boss Select");
+            //selectionScreen.SetActive(true);
+            //selectionObj.SetActive(true);
         }
 
         prompt.SetVisible(inRange && player.activeSelf);
