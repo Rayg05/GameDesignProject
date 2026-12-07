@@ -30,4 +30,15 @@ public static class Loadout
         Changed?.Invoke(type, data);
     }
 
+    //empties every slot (used when starting a new game)
+    public static void Clear()
+    {
+        for (int i = 0; i < equipped.Length; i++)
+        {
+            if (equipped[i] == null) continue;
+            equipped[i] = null;
+            Changed?.Invoke((SlotType)i, null);
+        }
+    }
+
 }

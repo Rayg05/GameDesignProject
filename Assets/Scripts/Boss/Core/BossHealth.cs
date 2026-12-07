@@ -25,6 +25,8 @@ public class BossHealth : MonoBehaviour, IDamageable
     [Header("After Defeat")]
     [SerializeField] private string returnSceneName = "HubWorld";
     [SerializeField] private float returnDelay = 5f;
+    [Tooltip("Final boss: show the win screen instead of returning to the hub. Earth turns this on itself.")]
+    public bool winGameOnDefeat = false;
 
     // Sound effects to be played when boss is hit.
     private AudioClip[] sfx_hits;
@@ -100,6 +102,13 @@ public class BossHealth : MonoBehaviour, IDamageable
         }
 
         yield return new WaitForSecondsRealtime(returnDelay);
+
+        if (winGameOnDefeat)
+        {
+            // Game stays frozen behind the win screen; Replay unfreezes it.
+            WinScreen.Show();
+            yield break;
+        }
 
         Time.timeScale = 1f;
         SceneFader.LoadScene(returnSceneName, 0f);
