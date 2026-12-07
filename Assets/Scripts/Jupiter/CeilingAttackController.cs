@@ -1,6 +1,5 @@
 using System.Collections;
 using System.Collections.Generic;
-using System.Linq;
 using UnityEngine;
 
 public class CeilingAttackController : MonoBehaviour
@@ -17,31 +16,24 @@ public class CeilingAttackController : MonoBehaviour
 
     public bool IsRunning { get; private set; }
 
+    bool enhancedThisAttack;
+
     public void StartAttack(bool enhanced)
     {
-        Rigidbody2D rb = tearPrefab.GetComponent<Rigidbody2D>();
-        Debug.Log("here");
         if (IsRunning) return;
         if (anchors == null || anchors.Length <= 0)
         {
             Debug.LogError("no anchors assigned");
             return;
         }
-        if (enhanced)
+        if (tearPrefab == null)
         {
-            tearPrefab.transform.localScale *= enhancedAttackMult;
-            if (rb != null)
-            {
-                rb.gravityScale *= enhancedAttackMult;
-            }
-            enhancedAttackMult = 1f;
+            Debug.LogError("no tear prefab assigned");
+            return;
         }
-        else
-        {
-            tearPrefab.transform.localScale = new Vector3(1, 1, 1);
-            rb.gravityScale = 1.5f;
-        }
-            StartCoroutine(RunAttack());
+
+        enhancedThisAttack = enhanced;
+        StartCoroutine(RunAttack());
     }
 
     IEnumerator RunAttack()
@@ -51,12 +43,20 @@ public class CeilingAttackController : MonoBehaviour
         int count = Random.Range(minPieces, maxPieces + 1);
         foreach (var anchor in PickAnchors(count))
         {
-            Instantiate(tearPrefab, anchor.position, Quaternion.Euler(0f, 0f, 180f));
+            GameObject tear = Instantiate(tearPrefab, anchor.position, Quaternion.Euler(0f, 0f, 180f));
+
+            if (enhancedThisAttack)
+            {
+                tear.transform.localScale = tearPrefab.transform.localScale * enhancedAttackMult;
+
+                Rigidbody2D rb = tear.GetComponent<Rigidbody2D>();
+                if (rb != null)
+                    rb.gravityScale = rb.gravityScale * enhancedAttackMult;
+            }
+
             yield return new WaitForSeconds(Random.Range(delayBetweenDrops.x, delayBetweenDrops.y));
         }
 
-        // give the last piece time to fall before handing control back
-        //yield return new WaitForSeconds(recoveryTime);
         IsRunning = false;
     }
 
@@ -65,8 +65,6 @@ public class CeilingAttackController : MonoBehaviour
         var candidates = new List<Transform>();
         foreach (Transform anchor in anchors)
         {
-            //bool playerMissing = player == null;
-
             float distanceToPlayer = Mathf.Abs(anchor.position.x - player.position.x);
 
             if (distanceToPlayer <= maxDistanceFromPlayer)
