@@ -14,12 +14,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   tracks:
   - sceneName: MainMenu
-    clip: {fileID: 8300000, guid: 65a981a963d222e4ca3bf5223c01bec6, type: 3}
+    clip: {fileID: 8300000, guid: 42e9a5ae6bd2c299c81489e00376cc72, type: 3}
   - sceneName: HubWorld
-    clip: {fileID: 8300000, guid: f72b5e66b7c681349baf0abc24cb5211, type: 3}
+    clip: {fileID: 8300000, guid: c93c0532cdbbbb38d3f33c849fd5778c, type: 3}
   - sceneName: LarissaBoss
-    clip: {fileID: 8300000, guid: 4f5f091b2e882194284abd27c6f990dd, type: 3}
+    clip: {fileID: 8300000, guid: e6da188d584eded1bcbec6299aaaf1b5, type: 3}
   - sceneName: UranusBoss
-    clip: {fileID: 8300000, guid: c83ed01eed473574991b6029152c92fa, type: 3}
+    clip: {fileID: 8300000, guid: e6da188d584eded1bcbec6299aaaf1b5, type: 3}
+  - sceneName: SaturnBoss
+    clip: {fileID: 8300000, guid: e6da188d584eded1bcbec6299aaaf1b5, type: 3}
+  - sceneName: JupiterBoss
+    clip: {fileID: 8300000, guid: e6da188d584eded1bcbec6299aaaf1b5, type: 3}
+  - sceneName: EarthBoss
+    clip: {fileID: 8300000, guid: 08fa4340ffc0f8557b9c4fce6aa98661, type: 3}
   volume: 0.188
   fadeTime: 1

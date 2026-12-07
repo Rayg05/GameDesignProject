@@ -96,6 +96,7 @@ public class Earth_Boss : Boss
         Sprite = GetComponent<SpriteRenderer>();
         Body = GetComponent<BoxCollider2D>();
         animator = GetComponent<Animator>();
+        Health.winGameOnDefeat = true; // Earth is the final boss: beating her ends the game
         StandY = transform.position.y;
         GroundY = StandY + Body.offset.y - Body.size.y * 0.5f;
 
