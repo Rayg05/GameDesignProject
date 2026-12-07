@@ -695,6 +695,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1817018761}
     - target: {fileID: 7567656797137158369, guid: 2731e3f023b10824ba20385cd9ae6875, type: 3}
+      propertyPath: diveSpeed
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 7567656797137158369, guid: 2731e3f023b10824ba20385cd9ae6875, type: 3}
       propertyPath: projectile
       value: 
       objectReference: {fileID: 1037330153263352308, guid: 48170c495e2273f46aadcf3eb939032b, type: 3}
@@ -703,6 +707,10 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1909139600}
     - target: {fileID: 7567656797137158369, guid: 2731e3f023b10824ba20385cd9ae6875, type: 3}
+      propertyPath: diveHangTime
+      value: 0.2
+      objectReference: {fileID: 0}
+    - target: {fileID: 7567656797137158369, guid: 2731e3f023b10824ba20385cd9ae6875, type: 3}
       propertyPath: sfx_whipCrack
       value: 
       objectReference: {fileID: 8300000, guid: 4bd6eeb5cf0adaa4782579a10dc9ea4f, type: 3}
@@ -710,6 +718,22 @@ PrefabInstance:
       propertyPath: sfx_whipStart
       value: 
       objectReference: {fileID: 8300000, guid: 6c6f849be34fe3e4e8b7f9b7d60b1b83, type: 3}
+    - target: {fileID: 7567656797137158369, guid: 2731e3f023b10824ba20385cd9ae6875, type: 3}
+      propertyPath: diveGroundedTime
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7567656797137158369, guid: 2731e3f023b10824ba20385cd9ae6875, type: 3}
+      propertyPath: diveUndergroundTime
+      value: 0.4
+      objectReference: {fileID: 0}
+    - target: {fileID: 7567656797137158369, guid: 2731e3f023b10824ba20385cd9ae6875, type: 3}
+      propertyPath: diveUndergroundDepth
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 7567656797137158369, guid: 2731e3f023b10824ba20385cd9ae6875, type: 3}
+      propertyPath: diveResurfaceDuration
+      value: 0.2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -2186,14 +2210,17 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CameraFollow
   target: {fileID: 1817018761}
-  offset: {x: 0, y: 20, z: -50}
+  offset: {x: 0, y: -5, z: -50}
   smoothSpeed: 3
   minX: -20
   maxX: 20
   maxY: 22
-  minY: -10
+  minY: 10
   hitShakeDuration: 1
   hitShakeMagnitude: 0.5
+  clampViewToBounds: 0
+  viewBoundsMin: {x: -50, y: -30}
+  viewBoundsMax: {x: 50, y: 30}
 --- !u!81 &2074683447
 AudioListener:
   m_ObjectHideFlags: 0
