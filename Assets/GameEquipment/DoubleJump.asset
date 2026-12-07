@@ -17,3 +17,4 @@ MonoBehaviour:
   icon: {fileID: -371184054500711404, guid: 7557daa3aa6e83648b3b9187ebd6c501, type: 3}
   slotType: 2
   keybind: Space
+  unlockedByDefault: 1

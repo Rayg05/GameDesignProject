@@ -1521,6 +1521,23 @@ MonoBehaviour:
   returnSceneName: HubWorld
   returnDelay: 2
   deathAnimTime: 2
+--- !u!114 &2027382803
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2027382792}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7d27d5b1198a229498a8c0e263decd4f, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossReward
+  rewards:
+  - {fileID: 11400000, guid: 2a2c4ddd268f7d94f8b0d8cf9bfee0c3, type: 2}
+  - {fileID: 11400000, guid: a65180b267275c44cb5b0e9b79ba4373, type: 2}
+  - {fileID: 11400000, guid: 8669902dbe98191458b5f78d86ca63a0, type: 2}
+  bossHealth: {fileID: 0}
 --- !u!1001 &2036356756
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1773,6 +1790,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 5218416619105352696, guid: 60e23b9982af8d841bd58683e418b47f, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 5267623956379167574, guid: 60e23b9982af8d841bd58683e418b47f, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -1978,7 +1999,7 @@ MonoBehaviour:
   maxY: 30
   minY: -10
   hitShakeDuration: 1
-  hitShakeMagnitude: 5
+  hitShakeMagnitude: 0
 --- !u!81 &2074683447
 AudioListener:
   m_ObjectHideFlags: 0
@@ -2103,8 +2124,16 @@ PrefabInstance:
       value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5663766634154847838, guid: e595c33099aa704488a015dfae950cb3, type: 3}
-      propertyPath: knockbackHeight
-      value: 10
+      propertyPath: hurtSpeedY
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 5663766634154847838, guid: e595c33099aa704488a015dfae950cb3, type: 3}
+      propertyPath: jumpHeight
+      value: 23
+      objectReference: {fileID: 0}
+    - target: {fileID: 5663766634154847838, guid: e595c33099aa704488a015dfae950cb3, type: 3}
+      propertyPath: hitBounceHeight
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 8988230479173707971, guid: e595c33099aa704488a015dfae950cb3, type: 3}
       propertyPath: m_LocalPosition.x
@@ -2169,19 +2198,19 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7176578589272541424, guid: 0e46c532aaa52e54f880af7dc7d5b0db, type: 3}
       propertyPath: m_LocalScale.x
-      value: 1
+      value: 0.86526364
       objectReference: {fileID: 0}
     - target: {fileID: 7176578589272541424, guid: 0e46c532aaa52e54f880af7dc7d5b0db, type: 3}
       propertyPath: m_LocalScale.y
-      value: 1
+      value: 0.84502625
       objectReference: {fileID: 0}
     - target: {fileID: 7176578589272541424, guid: 0e46c532aaa52e54f880af7dc7d5b0db, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 14.95
+      value: 14.2757
       objectReference: {fileID: 0}
     - target: {fileID: 7176578589272541424, guid: 0e46c532aaa52e54f880af7dc7d5b0db, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 11.78
+      value: 9.9208
       objectReference: {fileID: 0}
     - target: {fileID: 7176578589272541424, guid: 0e46c532aaa52e54f880af7dc7d5b0db, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2215,6 +2244,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8026818287504522656, guid: 0e46c532aaa52e54f880af7dc7d5b0db, type: 3}
+      propertyPath: m_Enabled
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8336132183604343561, guid: 0e46c532aaa52e54f880af7dc7d5b0db, type: 3}
       propertyPath: target
       value: 
@@ -2238,6 +2271,9 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3803703699655012891, guid: 0e46c532aaa52e54f880af7dc7d5b0db, type: 3}
       insertIndex: -1
       addedObject: {fileID: 2027382802}
+    - targetCorrespondingSourceObject: {fileID: 3803703699655012891, guid: 0e46c532aaa52e54f880af7dc7d5b0db, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 2027382803}
   m_SourcePrefab: {fileID: 100100000, guid: 0e46c532aaa52e54f880af7dc7d5b0db, type: 3}
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
