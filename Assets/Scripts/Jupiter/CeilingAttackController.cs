@@ -38,7 +38,7 @@ public class CeilingAttackController : MonoBehaviour
         }
         else
         {
-            tearPrefab.transform.localScale = new Vector3(3, 3, 3);
+            tearPrefab.transform.localScale = new Vector3(1, 1, 1);
             rb.gravityScale = 1.5f;
         }
             StartCoroutine(RunAttack());

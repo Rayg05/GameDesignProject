@@ -131,7 +131,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 16384
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
@@ -162,12 +162,12 @@ TextureImporter:
       name: Jupiter Hand First_0
       rect:
         serializedVersion: 2
-        x: 88
-        y: 3492
-        width: 650
-        height: 264
+        x: 0
+        y: 3200
+        width: 1000
+        height: 800
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -184,56 +184,12 @@ TextureImporter:
       name: Jupiter Hand First_1
       rect:
         serializedVersion: 2
-        x: 213
-        y: 3404
-        width: 184
-        height: 133
+        x: 1000
+        y: 3200
+        width: 1000
+        height: 800
       alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 2c9ab354446df1780800000000000000
-      internalID: -8710007565603591742
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Jupiter Hand First_2
-      rect:
-        serializedVersion: 2
-        x: 298
-        y: 3394
-        width: 401
-        height: 225
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: a47f9228adb49d840800000000000000
-      internalID: 5249310242535765834
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Jupiter Hand First_3
-      rect:
-        serializedVersion: 2
-        x: 1114
-        y: 3438
-        width: 609
-        height: 321
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -247,37 +203,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jupiter Hand First_4
+      name: Jupiter Hand First_2
       rect:
         serializedVersion: 2
-        x: 1293
-        y: 3436
-        width: 57
-        height: 73
+        x: 2000
+        y: 3200
+        width: 1000
+        height: 800
       alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: b2ae258de62795550800000000000000
-      internalID: 6150072586552404523
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Jupiter Hand First_5
-      rect:
-        serializedVersion: 2
-        x: 2161
-        y: 3413
-        width: 543
-        height: 341
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -291,15 +225,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jupiter Hand First_6
+      name: Jupiter Hand First_3
       rect:
         serializedVersion: 2
-        x: 3186
-        y: 3403
-        width: 504
-        height: 424
+        x: 3000
+        y: 3200
+        width: 1000
+        height: 800
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -313,37 +247,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jupiter Hand First_7
+      name: Jupiter Hand First_4
       rect:
         serializedVersion: 2
-        x: 1182
-        y: 3427
-        width: 86
-        height: 57
+        x: 0
+        y: 2200
+        width: 1000
+        height: 800
       alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: -1
-      bones: []
-      spriteID: 5784f23fe1cd085b0800000000000000
-      internalID: -5368048730338539403
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: Jupiter Hand First_8
-      rect:
-        serializedVersion: 2
-        x: 192
-        y: 2418
-        width: 460
-        height: 381
-      alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -357,15 +269,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jupiter Hand First_9
+      name: Jupiter Hand First_5
       rect:
         serializedVersion: 2
-        x: 1129
-        y: 2483
-        width: 542
-        height: 349
+        x: 1000
+        y: 2200
+        width: 1000
+        height: 800
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -379,15 +291,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jupiter Hand First_10
+      name: Jupiter Hand First_6
       rect:
         serializedVersion: 2
-        x: 2145
-        y: 2452
-        width: 514
-        height: 375
+        x: 2000
+        y: 2200
+        width: 1000
+        height: 800
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -401,15 +313,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jupiter Hand First_11
+      name: Jupiter Hand First_7
       rect:
         serializedVersion: 2
-        x: 3135
-        y: 2450
-        width: 514
-        height: 375
+        x: 3000
+        y: 2200
+        width: 1000
+        height: 800
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -423,15 +335,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jupiter Hand First_12
+      name: Jupiter Hand First_8
       rect:
         serializedVersion: 2
-        x: 145
-        y: 1454
-        width: 514
-        height: 375
+        x: 0
+        y: 1200
+        width: 1000
+        height: 800
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -445,15 +357,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jupiter Hand First_13
+      name: Jupiter Hand First_9
       rect:
         serializedVersion: 2
-        x: 1147
-        y: 1440
-        width: 514
-        height: 375
+        x: 1000
+        y: 1200
+        width: 1000
+        height: 800
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -467,15 +379,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jupiter Hand First_14
+      name: Jupiter Hand First_10
       rect:
         serializedVersion: 2
-        x: 2135
-        y: 1450
-        width: 514
-        height: 375
+        x: 2000
+        y: 1200
+        width: 1000
+        height: 800
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -489,15 +401,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jupiter Hand First_15
+      name: Jupiter Hand First_11
       rect:
         serializedVersion: 2
-        x: 3145
-        y: 1454
-        width: 514
-        height: 375
+        x: 3000
+        y: 1200
+        width: 1000
+        height: 800
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -511,15 +423,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jupiter Hand First_16
+      name: Jupiter Hand First_12
       rect:
         serializedVersion: 2
-        x: 147
-        y: 440
-        width: 514
-        height: 375
+        x: 0
+        y: 200
+        width: 1000
+        height: 800
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -533,15 +445,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jupiter Hand First_17
+      name: Jupiter Hand First_13
       rect:
         serializedVersion: 2
-        x: 1135
-        y: 450
-        width: 514
-        height: 375
+        x: 1000
+        y: 200
+        width: 1000
+        height: 800
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -555,15 +467,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jupiter Hand First_18
+      name: Jupiter Hand First_14
       rect:
         serializedVersion: 2
-        x: 2145
-        y: 454
-        width: 514
-        height: 375
+        x: 2000
+        y: 200
+        width: 1000
+        height: 800
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -577,15 +489,15 @@ TextureImporter:
       edges: []
       weights: []
     - serializedVersion: 2
-      name: Jupiter Hand First_19
+      name: Jupiter Hand First_15
       rect:
         serializedVersion: 2
-        x: 3147
-        y: 440
-        width: 514
-        height: 375
+        x: 3000
+        y: 200
+        width: 1000
+        height: 800
       alignment: 0
-      pivot: {x: 0, y: 0}
+      pivot: {x: 0.5, y: 0.5}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -602,7 +514,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: 2d79403ae434d864c8d4c7e605e95c46
     internalID: 0
     vertices: []
     indices: 
@@ -613,25 +525,21 @@ TextureImporter:
       entries: []
     nameFileIdTable:
       Jupiter Hand First_0: -1163367734350097390
-      Jupiter Hand First_1: -8710007565603591742
-      Jupiter Hand First_10: -7213938792185991858
-      Jupiter Hand First_11: 8714298330982317860
-      Jupiter Hand First_12: -860661726397979351
-      Jupiter Hand First_13: 4980622327192750591
-      Jupiter Hand First_14: 2806774720984015365
-      Jupiter Hand First_15: 8749615615510016297
-      Jupiter Hand First_16: 7738267161181010333
-      Jupiter Hand First_17: 2176183536027944995
-      Jupiter Hand First_18: 4915902208289956322
-      Jupiter Hand First_19: -1215463106592417158
-      Jupiter Hand First_2: 5249310242535765834
-      Jupiter Hand First_3: 3012893283555974832
-      Jupiter Hand First_4: 6150072586552404523
-      Jupiter Hand First_5: -7290705877398325775
-      Jupiter Hand First_6: 6454212712739727706
-      Jupiter Hand First_7: -5368048730338539403
-      Jupiter Hand First_8: 2158027859965436892
-      Jupiter Hand First_9: 4466099980748280428
+      Jupiter Hand First_1: 3012893283555974832
+      Jupiter Hand First_10: 2806774720984015365
+      Jupiter Hand First_11: 8749615615510016297
+      Jupiter Hand First_12: 7738267161181010333
+      Jupiter Hand First_13: 2176183536027944995
+      Jupiter Hand First_14: 4915902208289956322
+      Jupiter Hand First_15: -1215463106592417158
+      Jupiter Hand First_2: -7290705877398325775
+      Jupiter Hand First_3: 6454212712739727706
+      Jupiter Hand First_4: 2158027859965436892
+      Jupiter Hand First_5: 4466099980748280428
+      Jupiter Hand First_6: -7213938792185991858
+      Jupiter Hand First_7: 8714298330982317860
+      Jupiter Hand First_8: -860661726397979351
+      Jupiter Hand First_9: 4980622327192750591
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

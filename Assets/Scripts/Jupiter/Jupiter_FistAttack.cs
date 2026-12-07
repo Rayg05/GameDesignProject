@@ -8,12 +8,14 @@ public class Jupiter_FistAttack : IState {
     Jupiter_Fist fist;
     float timer;
 
+
     public Jupiter_FistAttack(Jupiter_Boss boss) {
         jupiter = boss;
         animator = jupiter.GetComponent<Animator>();
     }
 
     public void Enter() {
+        animator.SetBool("Fist_Out", true);
         Debug.Log("Entering Jupiter_FistAttack.");
         timer = 0f;
         jupiter.FaceTarget();
@@ -27,7 +29,7 @@ public class Jupiter_FistAttack : IState {
         float side = jupiter.target != null ? Mathf.Sign(jupiter.target.position.x - jupiter.transform.position.x) : -1f;
         Vector3 spawn = jupiter.transform.position + new Vector3(side * jupiter.fistSpawnOffset.x, jupiter.fistSpawnOffset.y, 0f);
 
-        GameObject go = Object.Instantiate(jupiter.fistPrefab, spawn, Quaternion.identity);
+        GameObject go = Object.Instantiate(jupiter.fistPrefab, spawn, Quaternion.Euler(0f, 180f, 0f));
         fist = go.GetComponent<Jupiter_Fist>();
         if (fist != null) fist.Launch(jupiter.target, jupiter.fistDamage);
     }
@@ -42,6 +44,7 @@ public class Jupiter_FistAttack : IState {
         // If the state is cut short, don't leave a fist flying around.
         if (fist != null) Object.Destroy(fist.gameObject);
         fist = null;
+        animator.SetBool("Fist_Out", false);
         Debug.Log("Exiting Jupiter_FistAttack.");
     }
 }

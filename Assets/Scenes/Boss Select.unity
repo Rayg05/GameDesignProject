@@ -702,23 +702,27 @@ MonoBehaviour:
   - displayName: Larissa
     planet: {fileID: 446085672}
     sceneName: LarissaBoss
+    viewDistance: 200
   - displayName: Uranus
     planet: {fileID: 446085671}
     sceneName: UranusBoss
+    viewDistance: 175
   - displayName: Saturn
     planet: {fileID: 446085670}
     sceneName: SaturnBoss
+    viewDistance: 100
   - displayName: Jupiter
     planet: {fileID: 446085669}
     sceneName: JupiterBoss
+    viewDistance: 200
   - displayName: Earth
     planet: {fileID: 446085668}
     sceneName: EarthBoss
+    viewDistance: 275
   cam: {fileID: 51893988}
-  sun: {fileID: 0}
+  sun: {fileID: 1616897840}
   nameLabel: {fileID: 1314135567}
-  sizeMultiplier: 4
-  transitionTime: 1
+  glideSpeed: 15
 --- !u!4 &635695602
 Transform:
   m_ObjectHideFlags: 0
