@@ -9,7 +9,7 @@ public class Saturn_Boss : Boss
 
     [Header("Dive Attack")]
     public int diveCount = 3;                  // how many dives per attack
-    public float diveJumpHeight = 8f;          // apex height above the floor
+    public float diveJumpHeight = 8f;          // how far above the player's feet her feet get at the apex
     public float diveJumpDuration = 0.8f;      // time to reach the apex
     public float diveHangTime = 0.3f;          // pause above the player before diving
     public float diveSpeed = 30f;              // downward speed of the dive

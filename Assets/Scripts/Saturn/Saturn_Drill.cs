@@ -1,6 +1,7 @@
 using UnityEngine;
 
-// Saturn leaps in an arc until she's above where the player was when she jumped, hangs for a moment,
+// Saturn leaps in an arc until she's diveJumpHeight above where the player was standing when she jumped
+// (floor or platform), hangs for a moment,
 // then dives straight down through the floor. She resurfaces somewhere else and
 // repeats, for a total of `diveCount` dives, then rises back to the ground.
 // While the attack runs, touching her deals diveDamage instead of her normal contact damage.
@@ -17,6 +18,11 @@ public class Saturn_Drill : IState {
     float groundY;        // Y she stands at on the floor (captured on Enter)
     Vector3 jumpStart;
     float jumpTargetX;    // player's X when the jump started (locked for the whole arc)
+    float jumpApexY;      // her Y at the top of the arc (locked when the jump starts)
+    float floorFeetY;     // world Y of her feet when standing on the floor
+    float pivotAboveFeet; // distance from her feet up to her transform position
+    Collider2D body;
+    Basic_Movement2 player;
     AudioSource source;
     AudioClip sfx_drill;
     bool audioplayed;
@@ -26,11 +32,14 @@ public class Saturn_Drill : IState {
         animator = saturn.GetComponent<Animator>();
         source = saturn.GetComponent<AudioSource>();
         sfx_drill = Resources.Load<AudioClip>("Sounds/drill");
+        body = saturn.GetComponent<Collider2D>();
     }
 
     public void Enter() {
         audioplayed = false;
         groundY = saturn.transform.position.y;
+        floorFeetY = body != null ? body.bounds.min.y : groundY;
+        pivotAboveFeet = groundY - floorFeetY;
         divesDone = 0;
         BossDamage.Apply(saturn.gameObject, saturn.diveDamage);
         animator.SetBool("Drill", true);
@@ -47,9 +56,8 @@ public class Saturn_Drill : IState {
                 // to the apex. That traces the rising half of a parabola along a fixed path:
                 // she commits to the spot and doesn't track the player mid-air.
                 float p = Mathf.Clamp01(timer / saturn.diveJumpDuration);
-                float apexY = groundY + saturn.diveJumpHeight;
                 float x = Mathf.Lerp(jumpStart.x, jumpTargetX, p);
-                float y = Mathf.Lerp(jumpStart.y, apexY, 1f - (1f - p) * (1f - p));
+                float y = Mathf.Lerp(jumpStart.y, jumpApexY, 1f - (1f - p) * (1f - p));
                 t.position = new Vector3(x, y, t.position.z);
 
                 if (p >= 1f) SetPhase(Phase.Hang);
@@ -137,8 +145,22 @@ public class Saturn_Drill : IState {
     void StartJump() {
         jumpStart = saturn.transform.position;
         jumpTargetX = saturn.target != null ? saturn.target.position.x : jumpStart.x;
+
+        // Apex: her feet end up diveJumpHeight above the player's feet at takeoff, so she always
+        // clears them whether they're on the floor or up on a platform. Never lower than a floor jump.
+        float playerFeetY = FindPlayer() ? player.FeetY : floorFeetY;
+        jumpApexY = Mathf.Max(playerFeetY, floorFeetY) + saturn.diveJumpHeight + pivotAboveFeet;
+
         saturn.FaceTarget(); // face the landing spot once; don't flip mid-air
         SetPhase(Phase.Jump);
+    }
+
+    bool FindPlayer() {
+        if (player == null) {
+            if (saturn.target != null) player = saturn.target.GetComponentInParent<Basic_Movement2>();
+            if (player == null) player = Object.FindFirstObjectByType<Basic_Movement2>();
+        }
+        return player != null;
     }
 
     void SetPhase(Phase next) {
