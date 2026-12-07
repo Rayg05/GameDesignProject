@@ -1721,7 +1721,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 2a2c4ddd268f7d94f8b0d8cf9bfee0c3, type: 2}
   - {fileID: 11400000, guid: a65180b267275c44cb5b0e9b79ba4373, type: 2}
   - {fileID: 11400000, guid: 8669902dbe98191458b5f78d86ca63a0, type: 2}
-  bossHealth: {fileID: 0}
+  bossHealth: {fileID: 5792595391559486564}
 --- !u!1001 &2036356756
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -2184,6 +2184,9 @@ MonoBehaviour:
   minY: -10
   hitShakeDuration: 1
   hitShakeMagnitude: 0
+  clampViewToBounds: 0
+  viewBoundsMin: {x: -50, y: -30}
+  viewBoundsMax: {x: 50, y: 30}
 --- !u!81 &2074683447
 AudioListener:
   m_ObjectHideFlags: 0
@@ -2634,7 +2637,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8336132183604343561, guid: 0e46c532aaa52e54f880af7dc7d5b0db, type: 3}
       propertyPath: slashDamage
-      value: 20
+      value: 40
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -2647,6 +2650,17 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 2027382803}
   m_SourcePrefab: {fileID: 100100000, guid: 0e46c532aaa52e54f880af7dc7d5b0db, type: 3}
+--- !u!114 &5792595391559486564 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8436547265689454977, guid: 0e46c532aaa52e54f880af7dc7d5b0db, type: 3}
+  m_PrefabInstance: {fileID: 5792595391559486563}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2027382792}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7afad2071a6a4304abeea64d12673f59, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::BossHealth
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

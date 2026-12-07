@@ -2575,6 +2575,18 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 8569775284991598}
     - target: {fileID: 936926694514789066, guid: 355aca43911a4fa68aa526365c8437a9, type: 3}
+      propertyPath: groundVineDamage
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 936926694514789066, guid: 355aca43911a4fa68aa526365c8437a9, type: 3}
+      propertyPath: radialVineDamage
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 936926694514789066, guid: 355aca43911a4fa68aa526365c8437a9, type: 3}
+      propertyPath: waterDropletDamage
+      value: 15
+      objectReference: {fileID: 0}
+    - target: {fileID: 936926694514789066, guid: 355aca43911a4fa68aa526365c8437a9, type: 3}
       propertyPath: ceilingAttackController
       value: 
       objectReference: {fileID: 441535712}

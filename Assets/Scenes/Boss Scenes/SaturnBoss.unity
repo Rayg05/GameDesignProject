@@ -695,9 +695,21 @@ PrefabInstance:
       value: 
       objectReference: {fileID: 1817018761}
     - target: {fileID: 7567656797137158369, guid: 2731e3f023b10824ba20385cd9ae6875, type: 3}
+      propertyPath: hatDamage
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 7567656797137158369, guid: 2731e3f023b10824ba20385cd9ae6875, type: 3}
+      propertyPath: diveDamage
+      value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 7567656797137158369, guid: 2731e3f023b10824ba20385cd9ae6875, type: 3}
       propertyPath: projectile
       value: 
       objectReference: {fileID: 1037330153263352308, guid: 48170c495e2273f46aadcf3eb939032b, type: 3}
+    - target: {fileID: 7567656797137158369, guid: 2731e3f023b10824ba20385cd9ae6875, type: 3}
+      propertyPath: whipDamage
+      value: 30
+      objectReference: {fileID: 0}
     - target: {fileID: 7567656797137158369, guid: 2731e3f023b10824ba20385cd9ae6875, type: 3}
       propertyPath: whipHitbox
       value: 
@@ -2378,6 +2390,9 @@ MonoBehaviour:
   minY: -10
   hitShakeDuration: 1
   hitShakeMagnitude: 0.5
+  clampViewToBounds: 0
+  viewBoundsMin: {x: -50, y: -30}
+  viewBoundsMax: {x: 50, y: 30}
 --- !u!81 &2074683447
 AudioListener:
   m_ObjectHideFlags: 0
