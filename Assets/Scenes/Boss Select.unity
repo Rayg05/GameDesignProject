@@ -758,7 +758,7 @@ MonoBehaviour:
   cam: {fileID: 51893988}
   sun: {fileID: 1901999100}
   nameLabel: {fileID: 1314135567}
-  glideSpeed: 4
+  glideSpeed: 15
 --- !u!4 &635695602
 Transform:
   m_ObjectHideFlags: 0

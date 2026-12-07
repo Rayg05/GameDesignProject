@@ -153,8 +153,9 @@ public class Earth_Boss : Boss
     }
 
     // Earth has no animator controller yet (placeholder sprite), so only set parameters once one is assigned.
-    public void SetAnim(string parameter, bool value) {
-        if (animator != null && animator.runtimeAnimatorController != null) animator.SetBool(parameter, value);
+    public void PlayAnim(string stateName, float blend = 0.05f)
+    {
+        animator.CrossFade(stateName, blend, 0, 0f);
     }
 
     public void SetAlpha(float a) {
@@ -166,7 +167,13 @@ public class Earth_Boss : Boss
     // ---------------- Teleporting (shared by the teleport and water attacks) ----------------
 
     // Fade out, move to destination, fade back in. She can't hurt or be hit while she's gone.
-    public IEnumerator TeleportTo(Vector3 destination, float fadeTime) {
+    public IEnumerator TeleportTo(Vector3 destination, float fadeTime, bool playAnim = false)
+    {
+        if (playAnim)
+        {
+            PlayAnim("TPStart");
+            yield return WaitForAnim("TPStart", 0.95f, 1f);
+        }
         yield return Fade(1f, 0f, fadeTime);
         Body.enabled = false;
         transform.position = destination;
@@ -175,15 +182,16 @@ public class Earth_Boss : Boss
         yield return Fade(0f, 1f, fadeTime);
     }
 
-    // If she's hovering, teleport straight down onto the floor (used at the end of attacks).
-    public IEnumerator ReturnToFloor(float fadeTime) {
+    public IEnumerator ReturnToFloor(float fadeTime, bool playAnim = false)
+    {
         Vector3 p = transform.position;
         if (Mathf.Approximately(p.y, StandY)) yield break;
-        yield return TeleportTo(new Vector3(p.x, StandY, p.z), fadeTime);
+        yield return TeleportTo(new Vector3(p.x, StandY, p.z), fadeTime, playAnim);
     }
 
-    // Instantly put her back on the floor at full opacity (for attacks that get cut short).
-    public void ResetToFloor() {
+    public void ResetToFloor()
+    {
+        // removed the PlayAnim("TPStart") here
         SetAlpha(1f);
         Body.enabled = true;
         Vector3 p = transform.position;
@@ -204,6 +212,7 @@ public class Earth_Boss : Boss
 
     // Teleport spot for the vine attack: the ring between teleportInnerRadius and teleportOuterRadius.
     public Vector3 PickTeleportPosition() {
+        //this.PlayAnim("TPStart");   // vanish clip plays while she fades out/moves
         return PickTeleportPosition(teleportInnerRadius, teleportOuterRadius);
     }
 
@@ -250,5 +259,27 @@ public class Earth_Boss : Boss
             if (score > bestScore) { bestScore = score; best = pos; }
         }
         return best;
+    }
+
+    public IEnumerator WaitForAnim(string stateName, float threshold = 0.95f, float timeout = .5f)
+    {
+        float t = 0f;
+        yield return null; 
+
+   
+        while (t < timeout &&
+               (animator.IsInTransition(0) || !animator.GetCurrentAnimatorStateInfo(0).IsName(stateName)))
+        {
+            t += Time.deltaTime;
+            yield return null;
+        }
+
+        while (t < timeout &&
+               animator.GetCurrentAnimatorStateInfo(0).IsName(stateName) &&
+               animator.GetCurrentAnimatorStateInfo(0).normalizedTime < threshold)
+        {
+            t += Time.deltaTime;
+            yield return null;
+        }
     }
 }

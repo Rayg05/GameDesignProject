@@ -1,0 +1,717 @@
+fileFormatVersion: 2
+guid: 4608d25b7d0d38742a871ee82e4a791a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 1051177913817600547
+    second: Earth_Blow_Attack_0
+  - first:
+      213: -2915714144126364902
+    second: Earth_Blow_Attack_1
+  - first:
+      213: -9215262243922392181
+    second: Earth_Blow_Attack_2
+  - first:
+      213: 8711783100047446401
+    second: Earth_Blow_Attack_3
+  - first:
+      213: -1657788467120226361
+    second: Earth_Blow_Attack_4
+  - first:
+      213: 7373738514305611371
+    second: Earth_Blow_Attack_5
+  - first:
+      213: -1585823139878711535
+    second: Earth_Blow_Attack_6
+  - first:
+      213: -4760048945725595366
+    second: Earth_Blow_Attack_7
+  - first:
+      213: -2423651521842469486
+    second: Earth_Blow_Attack_8
+  - first:
+      213: -8783679579687943464
+    second: Earth_Blow_Attack_9
+  - first:
+      213: 35823066607699507
+    second: Earth_Blow_Attack_10
+  - first:
+      213: 8137547428243489627
+    second: Earth_Blow_Attack_11
+  - first:
+      213: 1955715431337939075
+    second: Earth_Blow_Attack_12
+  - first:
+      213: 8734458950018806615
+    second: Earth_Blow_Attack_13
+  - first:
+      213: -4663702124484838922
+    second: Earth_Blow_Attack_14
+  - first:
+      213: 474261216090741750
+    second: Earth_Blow_Attack_15
+  - first:
+      213: 4957983238885985896
+    second: Earth_Blow_Attack_16
+  - first:
+      213: 389078204955132323
+    second: Earth_Blow_Attack_17
+  - first:
+      213: -5111342177035655350
+    second: Earth_Blow_Attack_18
+  - first:
+      213: -5649007388827685379
+    second: Earth_Blow_Attack_19
+  - first:
+      213: -7073730240416815197
+    second: Earth_Blow_Attack_20
+  - first:
+      213: 6074924684856160160
+    second: Earth_Blow_Attack_21
+  - first:
+      213: -1467858657192776576
+    second: Earth_Blow_Attack_22
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Earth_Blow_Attack_0
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 8097
+        width: 1076
+        height: 1784
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32295d44eb8869e00800000000000000
+      internalID: 1051177913817600547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Blow_Attack_1
+      rect:
+        serializedVersion: 2
+        x: 1672
+        y: 8097
+        width: 1076
+        height: 1784
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a1314cc1f6d4987d0800000000000000
+      internalID: -2915714144126364902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Blow_Attack_2
+      rect:
+        serializedVersion: 2
+        x: 3198
+        y: 8097
+        width: 1005
+        height: 1751
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8bcfee40dfcc1080800000000000000
+      internalID: -9215262243922392181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Blow_Attack_3
+      rect:
+        serializedVersion: 2
+        x: 4721
+        y: 8096
+        width: 982
+        height: 1752
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 181549e829876e870800000000000000
+      internalID: 8711783100047446401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Blow_Attack_4
+      rect:
+        serializedVersion: 2
+        x: 6202
+        y: 8091
+        width: 1003
+        height: 1741
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cf3f882c2a5ef8e0800000000000000
+      internalID: -1657788467120226361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Blow_Attack_5
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 6094
+        width: 979
+        height: 1738
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b667dcb6c18c45660800000000000000
+      internalID: 7373738514305611371
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Blow_Attack_6
+      rect:
+        serializedVersion: 2
+        x: 1646
+        y: 6095
+        width: 1076
+        height: 1700
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11f4fee91460ef9e0800000000000000
+      internalID: -1585823139878711535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Blow_Attack_7
+      rect:
+        serializedVersion: 2
+        x: 3146
+        y: 6074
+        width: 1076
+        height: 1721
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a11ad8424b8e0fdb0800000000000000
+      internalID: -4760048945725595366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Blow_Attack_8
+      rect:
+        serializedVersion: 2
+        x: 4683
+        y: 6074
+        width: 1054
+        height: 1723
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 295ae3d28c57d5ed0800000000000000
+      internalID: -2423651521842469486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Blow_Attack_9
+      rect:
+        serializedVersion: 2
+        x: 6143
+        y: 6077
+        width: 1094
+        height: 1720
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d209dfc5f91a1680800000000000000
+      internalID: -8783679579687943464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Blow_Attack_10
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 4076
+        width: 1093
+        height: 1721
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 336cae7a3e44f7000800000000000000
+      internalID: 35823066607699507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Blow_Attack_11
+      rect:
+        serializedVersion: 2
+        x: 1644
+        y: 4076
+        width: 1099
+        height: 1770
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b53c85b75406ee070800000000000000
+      internalID: 8137547428243489627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Blow_Attack_12
+      rect:
+        serializedVersion: 2
+        x: 3141
+        y: 4076
+        width: 1102
+        height: 1770
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 380d5aea2d8142b10800000000000000
+      internalID: 1955715431337939075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Blow_Attack_13
+      rect:
+        serializedVersion: 2
+        x: 4643
+        y: 4077
+        width: 1100
+        height: 1769
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7533a1d4328073970800000000000000
+      internalID: 8734458950018806615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Blow_Attack_14
+      rect:
+        serializedVersion: 2
+        x: 6143
+        y: 4077
+        width: 1060
+        height: 1771
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f9b8db80a3374fb0800000000000000
+      internalID: -4663702124484838922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Blow_Attack_15
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 2076
+        width: 1059
+        height: 1772
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fb55d3301ae49600800000000000000
+      internalID: 474261216090741750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Blow_Attack_16
+      rect:
+        serializedVersion: 2
+        x: 1641
+        y: 2076
+        width: 1062
+        height: 1772
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86ec32cbc7b4ec440800000000000000
+      internalID: 4957983238885985896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Blow_Attack_17
+      rect:
+        serializedVersion: 2
+        x: 3141
+        y: 2076
+        width: 1064
+        height: 1756
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a18234e098466500800000000000000
+      internalID: 389078204955132323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Blow_Attack_18
+      rect:
+        serializedVersion: 2
+        x: 4701
+        y: 2071
+        width: 1004
+        height: 1761
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a47615cfe5dd019b0800000000000000
+      internalID: -5111342177035655350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Blow_Attack_19
+      rect:
+        serializedVersion: 2
+        x: 6235
+        y: 2148
+        width: 1137
+        height: 1647
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfd6e57a5b1ba91b0800000000000000
+      internalID: -5649007388827685379
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Blow_Attack_20
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 443
+        width: 1197
+        height: 1352
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a7640713df05dd90800000000000000
+      internalID: -7073730240416815197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Blow_Attack_21
+      rect:
+        serializedVersion: 2
+        x: 1708
+        y: 443
+        width: 1214
+        height: 1354
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0af6a1680d77e4450800000000000000
+      internalID: 6074924684856160160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Blow_Attack_22
+      rect:
+        serializedVersion: 2
+        x: 3208
+        y: 443
+        width: 1214
+        height: 1403
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08cea8d045e11abe0800000000000000
+      internalID: -1467858657192776576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Earth_Blow_Attack_0: 1051177913817600547
+      Earth_Blow_Attack_1: -2915714144126364902
+      Earth_Blow_Attack_10: 35823066607699507
+      Earth_Blow_Attack_11: 8137547428243489627
+      Earth_Blow_Attack_12: 1955715431337939075
+      Earth_Blow_Attack_13: 8734458950018806615
+      Earth_Blow_Attack_14: -4663702124484838922
+      Earth_Blow_Attack_15: 474261216090741750
+      Earth_Blow_Attack_16: 4957983238885985896
+      Earth_Blow_Attack_17: 389078204955132323
+      Earth_Blow_Attack_18: -5111342177035655350
+      Earth_Blow_Attack_19: -5649007388827685379
+      Earth_Blow_Attack_2: -9215262243922392181
+      Earth_Blow_Attack_20: -7073730240416815197
+      Earth_Blow_Attack_21: 6074924684856160160
+      Earth_Blow_Attack_22: -1467858657192776576
+      Earth_Blow_Attack_3: 8711783100047446401
+      Earth_Blow_Attack_4: -1657788467120226361
+      Earth_Blow_Attack_5: 7373738514305611371
+      Earth_Blow_Attack_6: -1585823139878711535
+      Earth_Blow_Attack_7: -4760048945725595366
+      Earth_Blow_Attack_8: -2423651521842469486
+      Earth_Blow_Attack_9: -8783679579687943464
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

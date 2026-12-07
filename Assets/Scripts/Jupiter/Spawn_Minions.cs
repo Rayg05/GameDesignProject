@@ -13,6 +13,7 @@ public class Spawn_Minions : MonoBehaviour
     [SerializeField] float spawnInterval = 1.5f;         // time to wait after each prefab spawns
     [SerializeField] float recoveryTime = 1f;
     [SerializeField] float minDistanceFromPlayer = 8f;   // anchors closer than this (on x) won't be used
+    [SerializeField] private GameObject[] projectilePrefabs;
 
     public bool IsRunning { get; private set; }
 
@@ -30,11 +31,11 @@ public class Spawn_Minions : MonoBehaviour
     IEnumerator RunAttack()
     {
         IsRunning = true;
-
         int count = Random.Range(minMinions, maxMinions + 1);
         foreach (var anchor in PickAnchors(count))
         {
-            Instantiate(minionPrefab, anchor.position, Quaternion.Euler(0f, 0f, 180f));
+            GameObject prefab = projectilePrefabs[Random.Range(0, projectilePrefabs.Length)];
+            Instantiate(prefab, anchor.position, Quaternion.Euler(0f, 0f, 180f));
             yield return new WaitForSeconds(spawnInterval);
         }
 

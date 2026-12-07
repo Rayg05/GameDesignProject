@@ -1,0 +1,707 @@
+fileFormatVersion: 2
+guid: 686c2bf342619ce449aa27d495a81062
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5088098761987216279
+    second: Earth_TP_Attack_0
+  - first:
+      213: 4505611578371207329
+    second: Earth_TP_Attack_1
+  - first:
+      213: 4488414005094465027
+    second: Earth_TP_Attack_2
+  - first:
+      213: -5200813048353910844
+    second: Earth_TP_Attack_3
+  - first:
+      213: 639221693676885253
+    second: Earth_TP_Attack_4
+  - first:
+      213: 8904974598481861171
+    second: Earth_TP_Attack_5
+  - first:
+      213: -6860326460192312953
+    second: Earth_TP_Attack_6
+  - first:
+      213: 7332778361976963292
+    second: Earth_TP_Attack_7
+  - first:
+      213: 4365864051758335
+    second: Earth_TP_Attack_8
+  - first:
+      213: -7157847642093725706
+    second: Earth_TP_Attack_9
+  - first:
+      213: -268474201168366772
+    second: Earth_TP_Attack_10
+  - first:
+      213: -5985267450153158472
+    second: Earth_TP_Attack_11
+  - first:
+      213: -6473156411863760920
+    second: Earth_TP_Attack_12
+  - first:
+      213: 7719921793669687126
+    second: Earth_TP_Attack_13
+  - first:
+      213: 7506668815931297532
+    second: Earth_TP_Attack_14
+  - first:
+      213: -5709909078094132810
+    second: Earth_TP_Attack_15
+  - first:
+      213: -9067288692574355690
+    second: Earth_TP_Attack_16
+  - first:
+      213: 8764710004576461395
+    second: Earth_TP_Attack_17
+  - first:
+      213: 6901337502096027327
+    second: Earth_TP_Attack_18
+  - first:
+      213: 130891778589193088
+    second: Earth_TP_Attack_19
+  - first:
+      213: 396877417979890122
+    second: Earth_TP_Attack_20
+  - first:
+      213: 5189395131645959834
+    second: Earth_TP_Attack_21
+  - first:
+      213: -410628621746430104
+    second: Earth_TP_Attack_22
+  - first:
+      213: -4441197951824101644
+    second: Earth_TP_Attack_23
+  - first:
+      213: 1028083649068035183
+    second: Earth_TP_Attack_24
+  - first:
+      213: 5552556144436043194
+    second: Earth_TP_Attack_25
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Earth_TP_Attack_0
+      rect:
+        serializedVersion: 2
+        x: 2800
+        y: 9600
+        width: 2800
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96ca5a542217369b0800000000000000
+      internalID: -5088098761987216279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_TP_Attack_1
+      rect:
+        serializedVersion: 2
+        x: 5600
+        y: 9600
+        width: 2800
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a0f3b8dbd5278e30800000000000000
+      internalID: 4505611578371207329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_TP_Attack_2
+      rect:
+        serializedVersion: 2
+        x: 8400
+        y: 9600
+        width: 2800
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30e3b8ac1cc0a4e30800000000000000
+      internalID: 4488414005094465027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_TP_Attack_3
+      rect:
+        serializedVersion: 2
+        x: 11200
+        y: 9600
+        width: 2800
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cf06ad661003d7b0800000000000000
+      internalID: -5200813048353910844
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_TP_Attack_4
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 7200
+        width: 2800
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50595506eb8fed800800000000000000
+      internalID: 639221693676885253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_TP_Attack_5
+      rect:
+        serializedVersion: 2
+        x: 2800
+        y: 7200
+        width: 2800
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33a536c7733d49b70800000000000000
+      internalID: 8904974598481861171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_TP_Attack_6
+      rect:
+        serializedVersion: 2
+        x: 5600
+        y: 7200
+        width: 2800
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78136099e693bc0a0800000000000000
+      internalID: -6860326460192312953
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_TP_Attack_7
+      rect:
+        serializedVersion: 2
+        x: 8400
+        y: 7200
+        width: 2800
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd0ce4ac11343c560800000000000000
+      internalID: 7332778361976963292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_TP_Attack_8
+      rect:
+        serializedVersion: 2
+        x: 11200
+        y: 7200
+        width: 2800
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff451ffeab28f0000800000000000000
+      internalID: 4365864051758335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_TP_Attack_9
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4800
+        width: 2800
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f7d2a05e773aac90800000000000000
+      internalID: -7157847642093725706
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_TP_Attack_10
+      rect:
+        serializedVersion: 2
+        x: 2800
+        y: 4800
+        width: 2800
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c43b000f220364cf0800000000000000
+      internalID: -268474201168366772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_TP_Attack_11
+      rect:
+        serializedVersion: 2
+        x: 5600
+        y: 4800
+        width: 2800
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b8b9e327fe00fca0800000000000000
+      internalID: -5985267450153158472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_TP_Attack_12
+      rect:
+        serializedVersion: 2
+        x: 8400
+        y: 4800
+        width: 2800
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8ef71572a8aba26a0800000000000000
+      internalID: -6473156411863760920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_TP_Attack_13
+      rect:
+        serializedVersion: 2
+        x: 11200
+        y: 4800
+        width: 2800
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6576a7d28fba22b60800000000000000
+      internalID: 7719921793669687126
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_TP_Attack_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2400
+        width: 2800
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61f703389f48a2280800000000000000
+      internalID: -9067288692574355690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_TP_Attack_18
+      rect:
+        serializedVersion: 2
+        x: 2800
+        y: 2400
+        width: 2800
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbee38fa4e976cf50800000000000000
+      internalID: 6901337502096027327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_TP_Attack_20
+      rect:
+        serializedVersion: 2
+        x: 5600
+        y: 2400
+        width: 2800
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac9c01ea8edf18500800000000000000
+      internalID: 396877417979890122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_TP_Attack_21
+      rect:
+        serializedVersion: 2
+        x: 8400
+        y: 2400
+        width: 2800
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9e16eca06f640840800000000000000
+      internalID: 5189395131645959834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_TP_Attack_22
+      rect:
+        serializedVersion: 2
+        x: 11200
+        y: 2400
+        width: 2800
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86f1232b1772d4af0800000000000000
+      internalID: -410628621746430104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_TP_Attack_23
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 2800
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fef4584ef1bd52c0800000000000000
+      internalID: -4441197951824101644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_TP_Attack_24
+      rect:
+        serializedVersion: 2
+        x: 2800
+        y: 0
+        width: 2800
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6c661eb1ac744e00800000000000000
+      internalID: 1028083649068035183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_TP_Attack_25
+      rect:
+        serializedVersion: 2
+        x: 5600
+        y: 0
+        width: 2800
+        height: 2400
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abdd5880564ae0d40800000000000000
+      internalID: 5552556144436043194
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: b9ea783180fda884dbb32032504e79b5
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Earth_TP_Attack_0: -5088098761987216279
+      Earth_TP_Attack_1: 4505611578371207329
+      Earth_TP_Attack_10: -268474201168366772
+      Earth_TP_Attack_11: -5985267450153158472
+      Earth_TP_Attack_12: -6473156411863760920
+      Earth_TP_Attack_13: 7719921793669687126
+      Earth_TP_Attack_14: 7506668815931297532
+      Earth_TP_Attack_15: -5709909078094132810
+      Earth_TP_Attack_16: -9067288692574355690
+      Earth_TP_Attack_17: 8764710004576461395
+      Earth_TP_Attack_18: 6901337502096027327
+      Earth_TP_Attack_19: 130891778589193088
+      Earth_TP_Attack_2: 4488414005094465027
+      Earth_TP_Attack_20: 396877417979890122
+      Earth_TP_Attack_21: 5189395131645959834
+      Earth_TP_Attack_22: -410628621746430104
+      Earth_TP_Attack_23: -4441197951824101644
+      Earth_TP_Attack_24: 1028083649068035183
+      Earth_TP_Attack_25: 5552556144436043194
+      Earth_TP_Attack_3: -5200813048353910844
+      Earth_TP_Attack_4: 639221693676885253
+      Earth_TP_Attack_5: 8904974598481861171
+      Earth_TP_Attack_6: -6860326460192312953
+      Earth_TP_Attack_7: 7332778361976963292
+      Earth_TP_Attack_8: 4365864051758335
+      Earth_TP_Attack_9: -7157847642093725706
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

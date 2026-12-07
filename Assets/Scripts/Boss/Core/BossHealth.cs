@@ -10,7 +10,7 @@ public class BossHealth : MonoBehaviour, IDamageable
     [SerializeField] private float regenDelay = 5f;  // delay after damage before regen starts
 
     public bool invincible = false;
-    private float itimer = 0.0f;
+    private float itimer = 1f;
     private float imax = .4f; // Amount of time the boss will be invincible.
     public event Action<float, float> HealthChanged;
     public event Action<float> Damaged; // damage amount
