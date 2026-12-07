@@ -96,6 +96,7 @@ public class Earth_Boss : Boss
         Sprite = GetComponent<SpriteRenderer>();
         Body = GetComponent<BoxCollider2D>();
         animator = GetComponent<Animator>();
+        Health.winGameOnDefeat = true; // Earth is the final boss: beating her ends the game
         StandY = transform.position.y;
         GroundY = StandY + Body.offset.y - Body.size.y * 0.5f;
 
@@ -126,9 +127,9 @@ public class Earth_Boss : Boss
         // IDLE SHOULD BE FIRST ON THE LIST!
         states.Add(new Earth_Idle(this));
         states.Add(new Earth_TeleportVines(this)); // 1
-        //states.Add(new Earth_VineEruption(this));  // 2
-        //states.Add(new Earth_WaterCloud(this));    // 3
-       // states.Add(new Earth_CeilingAttack(this, ceilingAttackController));
+        states.Add(new Earth_VineEruption(this));  // 2
+        states.Add(new Earth_WaterCloud(this));    // 3
+        states.Add(new Earth_CeilingAttack(this, ceilingAttackController));
     }
 
     protected override IState GetStartState() {

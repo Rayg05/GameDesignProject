@@ -231,6 +231,9 @@ public class Basic_Movement2 : MonoBehaviour
     }
 
     // Constant horizontal push applied on top of the player's own movement. Pass 0 to stop it.
+    // World Y of the bottom of the player's body collider (where they're standing).
+    public float FeetY => bodyCollider != null ? bodyCollider.bounds.min.y : transform.position.y;
+
     public void SetExternalPush(float speedX)
     {
         externalPushX = speedX;

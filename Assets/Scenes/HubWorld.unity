@@ -403,6 +403,9 @@ MonoBehaviour:
   minY: -10
   hitShakeDuration: 1
   hitShakeMagnitude: 5
+  clampViewToBounds: 1
+  viewBoundsMin: {x: -36.29, y: -34.37}
+  viewBoundsMax: {x: 131.77, y: 35.11}
 --- !u!1 &172209669
 GameObject:
   m_ObjectHideFlags: 0
