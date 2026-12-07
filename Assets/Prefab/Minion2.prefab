@@ -148,8 +148,7 @@ MonoBehaviour:
   leftX: -75
   rightX: 75
   speed: 35
-  spriteRenderer: {fileID: 0}
-  spriteFacesRight: 1
+  visual: {fileID: 0}
 --- !u!50 &3206703963267324366
 Rigidbody2D:
   serializedVersion: 5
@@ -202,6 +201,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 68654c30004e96f499a64c9cf67f982f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Minion_Health
-  health: 10
-  maxHP: 10
+  health: 9
+  maxHP: 9
   invincible: 0
