@@ -17,14 +17,19 @@ public class Saturn_Drill : IState {
     float groundY;        // Y she stands at on the floor (captured on Enter)
     Vector3 jumpStart;
     float jumpTargetX;    // player's X when the jump started (locked for the whole arc)
+    AudioSource source;
+    AudioClip sfx_drill;
+    bool audioplayed;
 
     public Saturn_Drill(Saturn_Boss boss) {
         saturn = boss;
         animator = saturn.GetComponent<Animator>();
+        source = saturn.GetComponent<AudioSource>();
+        sfx_drill = Resources.Load<AudioClip>("Sounds/drill");
     }
 
     public void Enter() {
-        Debug.Log("Entering Saturn_Drill.");
+        audioplayed = false;
         groundY = saturn.transform.position.y;
         divesDone = 0;
         BossDamage.Apply(saturn.gameObject, saturn.diveDamage);
@@ -57,6 +62,13 @@ public class Saturn_Drill : IState {
                 break;
 
             case Phase.Dive:
+                if(!audioplayed) {
+                    // Play audio
+                    source.loop = false;
+                    source.pitch = 1f;
+                    source.PlayOneShot(sfx_drill);
+                    audioplayed = true;
+                }
                 t.position += Vector3.down * saturn.diveSpeed * Time.deltaTime;
                 if (t.position.y <= groundY - saturn.diveUndergroundDepth) {
                     divesDone++;
@@ -73,6 +85,7 @@ public class Saturn_Drill : IState {
                 break;
 
             case Phase.Resurface: {
+                if(audioplayed) { source.Stop(); audioplayed = false; }
                 // Pop back up onto the floor at the new spot.
                 float p = Mathf.Clamp01(timer / saturn.diveResurfaceDuration);
                 float y = Mathf.Lerp(groundY - saturn.diveUndergroundDepth, groundY, 1f - (1f - p) * (1f - p));

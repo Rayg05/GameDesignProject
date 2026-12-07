@@ -2210,7 +2210,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7176578589272541424, guid: 0e46c532aaa52e54f880af7dc7d5b0db, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 9.9208
+      value: 8.56
       objectReference: {fileID: 0}
     - target: {fileID: 7176578589272541424, guid: 0e46c532aaa52e54f880af7dc7d5b0db, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2256,6 +2256,10 @@ PrefabInstance:
       propertyPath: sfx_blitz
       value: 
       objectReference: {fileID: 8300000, guid: 11a38ca25d1054a43aa31635dfbfc6d7, type: 3}
+    - target: {fileID: 8336132183604343561, guid: 0e46c532aaa52e54f880af7dc7d5b0db, type: 3}
+      propertyPath: sfx_slash
+      value: 
+      objectReference: {fileID: 8300000, guid: 7ff2dab48f179ff47a1d5b7169be8e4e, type: 3}
     - target: {fileID: 8336132183604343561, guid: 0e46c532aaa52e54f880af7dc7d5b0db, type: 3}
       propertyPath: blitzDamage
       value: 40

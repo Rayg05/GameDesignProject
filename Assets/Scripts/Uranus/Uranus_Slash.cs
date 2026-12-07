@@ -25,11 +25,15 @@ public class Uranus_Slash : IState
     Vector3[] endPoints = new Vector3[numOfSlashes];
     float timer;
 
+    AudioSource source;
+
     public Uranus_Slash(Uranus_Boss boss)
     {
         uranus = boss;
         lineMaterial = new Material(Shader.Find("Sprites/Default"));
         animator = uranus.GetComponent<Animator>();
+
+        source = uranus.audiosource;
     }
 
     public void Enter()
@@ -37,6 +41,9 @@ public class Uranus_Slash : IState
         Debug.Log("Entering Uranus_Slash.");
         timer = 0f;
         animator.SetBool("Slash", true);
+        source.loop = false;
+        source.pitch = 1f;
+        source.PlayOneShot(uranus.sfx_slash);
         for (int i = 0; i < numOfSlashes; i++)
         {
             // pick start and end points for each slash
