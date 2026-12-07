@@ -25,6 +25,7 @@ public static class Loadout
     //equipes something to its slot
     public static void Equip(SlotType type, EquipmentData data)
     {
+        if (data != null && !Unlock.IsUnlocked(data)) return;
         equipped[(int)type] = data;
         Changed?.Invoke(type, data);
     }

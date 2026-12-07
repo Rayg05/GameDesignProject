@@ -13,6 +13,15 @@ public class InventoryWindow : MonoBehaviour
     [SerializeField] private Transform[] sectionSlots;   //holds the 3 rows of weapons/abilities/items
     [SerializeField] private List<EquipmentData> ownedEquipment; //holds equipment that can be used to trigger what is active
 
+
+    //DELETE THIS BEFORE FINAL BINARY////////////////////////////////////////////////////////////////
+    [Header("Debug")]
+    [SerializeField] private bool debugOpenAnywhere = true;
+    private bool CanOpenNow => (debugOpenAnywhere && Application.isEditor) || InventoryGate.CanOpen;
+
+    /// ///////////////////////////////////////////////////////////////////////////////////
+
+
     private InventoryEntry[][] entries;
     private bool isOpen;
 
@@ -54,17 +63,23 @@ public class InventoryWindow : MonoBehaviour
 
     private void Update()
     {
-        if (isOpen && Input.GetKeyDown(KeyCode.Escape)) SetOpen(false);
+        // also closes if the Neptune conversation ends while it's open 
+        
+        //if (isOpen && (Input.GetKeyDown(KeyCode.Escape) || !InventoryGate.CanOpen || !CanOpenNow))
+        if (isOpen && (Input.GetKeyDown(KeyCode.Escape) || !CanOpenNow))///////////REPLACE IF STATEMENT WITH THIS COMMENTED OUT ONE ABOVE BEFORE SUBMISSION
+        {  
+            SetOpen(false);
+        }
     }
-
     private void Toggle() => SetOpen(!isOpen);
 
     //shows or doesnt show the inventory and pauses game while its open
     //TODO: change so this can only be opened in the hub not during fights
     private void SetOpen(bool open)
     {
-        // closing the inventory unpauses the game, which would cut into a boss's intro dialogue
-        if (open && BossIntroDialogue.IsPlaying) return;
+
+        //if (open && (!InventoryGate.CanOpen || BossIntroDialogue.IsPlaying)) return; ///////////REPLACE IF STATEMENT BELOW WITH THIS COMMENTED OUT ONE BEFORE SUBMISSION
+        if (open && (!CanOpenNow || BossIntroDialogue.IsPlaying)) return;
         isOpen = open;
         panel.SetActive(open);
         Time.timeScale = open ? 0f : 1f;
@@ -81,7 +96,7 @@ public class InventoryWindow : MonoBehaviour
 
     // fills each row according to what kind of equipment it is and leaves whatever left as blank
     private void Refresh()
-    {
+    { 
         for (int s = 0; s < entries.Length; s++)
         {
             SlotType type = (SlotType)s;
@@ -89,7 +104,7 @@ public class InventoryWindow : MonoBehaviour
 
             var owned = new List<EquipmentData>();
             foreach (EquipmentData data in ownedEquipment)
-                if (data != null && data.slotType == type) owned.Add(data);
+                if (data != null && data.slotType == type && Unlock.IsUnlocked(data)) owned.Add(data);
 
             for (int i = 0; i < SlotsPerSection; i++)
             {
@@ -99,6 +114,7 @@ public class InventoryWindow : MonoBehaviour
                     entries[s][i].SetEmpty();
             }
         }
+
     }
 
     // equips or unequips specific weapons/abilites/items
@@ -112,6 +128,13 @@ public class InventoryWindow : MonoBehaviour
     //updates markers 
     private void OnLoadoutChanged(SlotType type, EquipmentData data)
     {
+        if (isOpen) Refresh();
+    }
+    [ContextMenu("Reset Unlocks")]
+    void ResetUnlocks()
+    {
+        foreach (EquipmentData data in ownedEquipment) Unlock.Lock(data);
+        for (int s = 0; s < 3; s++) Loadout.Equip((SlotType)s, null);
         if (isOpen) Refresh();
     }
 }

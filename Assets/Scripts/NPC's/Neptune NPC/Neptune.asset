@@ -19,3 +19,4 @@ MonoBehaviour:
   - Why hello there Pluto
   - How may I be of assisstance?
   typingSpeed: 0.05
+  allowsInventory: 1

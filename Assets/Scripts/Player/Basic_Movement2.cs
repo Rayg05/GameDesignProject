@@ -1,3 +1,4 @@
+using System.Collections;
 using UnityEngine;
 
 // Player movement, tuned to feel snappy:
@@ -27,15 +28,30 @@ public class Basic_Movement2 : MonoBehaviour
     [SerializeField] private float jumpBufferTime = 0.12f; // a jump pressed this long before landing still happens
     [SerializeField] public EquipmentData doubleJump;
 
-    [Header("Ground Check")]
-    [SerializeField] private float knockbackHeight = 20f;       // how high the bump goes
-    [SerializeField] private float knockbackSideSpeed = 4f;    // sideways push 
-    [SerializeField] private float knockbackLockTime = 0.15f;  // how long horizontal input is overridden
-    [SerializeField] private float knockbackCooldown = 1f;     // minimum seconds between knockbacks
-    private float knockbackTimer;
-    private float knockbackVelocityX;
-    private float nextKnockbackTime = 0f;                      // Time.time when knockback is allowed again
+    [SerializeField] private float hurtSpeedX = 14f;        // horizontal shove away from the source
+    [SerializeField] private float hurtSpeedY = 20f;         // small hop (keep it low, the shove is mostly sideways)
+    [SerializeField] private float recoilTime = 0.2f;       // no control during this
+    [SerializeField] private float hitstopTime = 0.08f;     // freeze frame on hit (0 = off)
+    [SerializeField] private float invincibilityTime = 1.3f;
+    [SerializeField] private float flickerInterval = 0.08f;
+    [SerializeField, Range(0f, 1f)] private float flickerAlpha = 0.35f;
+    [SerializeField] private float hitBounceHeight = 2.5f;
+    [SerializeField] private float hitBounceCooldown = 0.25f; 
+    [SerializeField] private bool requireMovingToward = true;
 
+    private float nextHitBounceTime;
+    private float recoilTimer;
+    private float recoilVelocityX;
+    private float invulnerableUntil;
+    private bool inHitstop;
+    private SpriteRenderer[] sprites;
+    private Coroutine flickerRoutine;
+    private float lastHitBounceTime = -10f;
+
+    bool IsRecoiling => recoilTimer > 0f;
+    public bool IsInvulnerable => Time.time < invulnerableUntil;
+
+    [Header("Ground Check")]
     [SerializeField] private Transform groundCheck;
     [SerializeField] private LayerMask groundLayer;
     [SerializeField] private float groundCheckRadius = 0.1f;
@@ -74,7 +90,7 @@ public class Basic_Movement2 : MonoBehaviour
     // Right after a jump the feet still overlap the ground for a frame or two; ignore that so it doesn't
     // count as landing (which would refill jumps / allow a second ground jump).
     const float postJumpGroundIgnore = 0.1f;
-
+    private bool airKnockbackUsed;
     float RiseGravity => 2f * jumpHeight / (timeToApex * timeToApex); // brings a full jump to a stop at jumpHeight
     float JumpVelocity => 2f * jumpHeight / timeToApex;
     float Facing => transform.localScale.x >= 0f ? 1f : -1f;
@@ -93,6 +109,12 @@ public class Basic_Movement2 : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         bodyCollider = GetComponent<Collider2D>();
         playerHealth = GetComponent<Health>();
+        sprites = GetComponentsInChildren<SpriteRenderer>();
+    }
+
+    void OnDisable()
+    {
+        if (inHitstop) { Time.timeScale = 1f; inHitstop = false; }
     }
 
     void Update()
@@ -102,7 +124,7 @@ public class Basic_Movement2 : MonoBehaviour
         if (Input.GetKey(KeyCode.D) || Input.GetKey(KeyCode.RightArrow)) moveInput = 1f;
         else if (Input.GetKey(KeyCode.A) || Input.GetKey(KeyCode.LeftArrow)) moveInput = -1f;
 
-        if (!dashing && moveInput != 0f)
+        if (!dashing && !IsRecoiling && moveInput != 0f)
             transform.localScale = new Vector3(Mathf.Abs(transform.localScale.x) * moveInput, transform.localScale.y, transform.localScale.z);
 
         // Look up (animation only, starts while standing still)
@@ -127,6 +149,7 @@ public class Basic_Movement2 : MonoBehaviour
         if (isGrounded)
         {
             lastGroundedTime = Time.time;
+            airKnockbackUsed = false; 
             airJumpsLeft = Loadout.IsEquipped(doubleJump) ? 1 : 0;
         }
 
@@ -144,10 +167,10 @@ public class Basic_Movement2 : MonoBehaviour
         rb.gravityScale = gravity / -Physics2D.gravity.y;
 
         float vx;
-        if (knockbackTimer > 0f)
+        if (recoilTimer > 0f)
         {
-            knockbackTimer -= Time.fixedDeltaTime;
-            vx = knockbackVelocityX;
+            recoilTimer -= Time.fixedDeltaTime;
+            vx = recoilVelocityX;
         }
         else
         {
@@ -215,6 +238,8 @@ public class Basic_Movement2 : MonoBehaviour
 
     void HandleJump()
     {
+        if (IsRecoiling) return; // no jumping out of a hit
+
         if (Input.GetKeyDown(KeyCode.Space)) lastJumpPressedTime = Time.time;
 
         bool jumpBuffered = Time.time - lastJumpPressedTime <= jumpBufferTime;
@@ -252,43 +277,118 @@ public class Basic_Movement2 : MonoBehaviour
         isGrounded = false;
     }
 
-    // Damage + knockback away from the source (boss attack, debris, etc.)
+    public void OnHitEnemy(Vector2 enemyPosition)
+    {
+        if (isGrounded || dashing) return;
+        if (Time.time < nextHitBounceTime) return;
+
+        if (requireMovingToward)
+        {
+            float toward = Mathf.Sign(enemyPosition.x - transform.position.x);
+            if (moveInput == 0f || moveInput != toward) return; 
+        }
+
+        nextHitBounceTime = Time.time + hitBounceCooldown;
+        lastHitBounceTime = Time.time;
+
+        float v = Mathf.Sqrt(2f * RiseGravity * hitBounceHeight); 
+        rising = true;                                            
+        rb.linearVelocity = new Vector2(rb.linearVelocity.x, v);
+    }
+
+    // damage with no direction
+    public void HurtPlayer(float amt)
+    {
+        if (IsInvulnerable) return;
+        Debug.Log("Player has taken damage!");
+        playerHealth.Damage(amt);
+        StartInvulnerability();
+    }
+
+    // damage + knockback away from the source
     public void HurtPlayer(float amt, Vector2 sourcePosition)
     {
+        if (IsInvulnerable) return;
         HurtPlayer(amt);
-        Debug.Log("Knockback is being attempted");
         ApplyKnockback(sourcePosition);
     }
 
-    // Call with the world position of whatever hit the player / got hit by the player.
     public void ApplyKnockback(Vector2 sourcePosition)
     {
-        if (isGrounded)
+        // In the air, only one knockback is allowed until the player touches the ground again.
+        if (!isGrounded)
         {
-            return; // air only
+            if (airKnockbackUsed) return; // damage and i-frames already happened, just no shove
+            airKnockbackUsed = true;
         }
-        if (Time.time < nextKnockbackTime)
+
+        float dir = transform.position.x >= sourcePosition.x ? 1f : -1f; // away from the source
+        recoilVelocityX = dir * hurtSpeedX;
+        recoilTimer = recoilTime;
+
+        // a hit cancels a dash 
+        if (dashing)
         {
-            return; 
+            dashing = false;
+            dashReadyTime = Time.time + dashCooldown;
+            if (Loadout.IsEquipped(dash)) ItemTimers.StartCooldown(dash, dashCooldown);
         }
-        nextKnockbackTime = Time.time + knockbackCooldown;
 
-        float dir = transform.position.x >= sourcePosition.x ? 1f : -1f; // push away from the source
-        knockbackVelocityX = dir * knockbackSideSpeed;
-        knockbackTimer = knockbackLockTime;
+        // keep light gravity and upward momentum
+        bool justBounced = Time.time - lastHitBounceTime < 0.15f;
+        rising = justBounced;
 
-        // use the falling gravity so the bump height is predictable
-        rising = false;
-        float gravity = 2f * jumpHeight / (timeToApex * timeToApex) * fallGravityMultiplier;
-        float vy = Mathf.Sqrt(2f * gravity * knockbackHeight);
-        rb.linearVelocity = new Vector2(knockbackVelocityX, vy);
+        float hopY = justBounced ? Mathf.Max(hurtSpeedY, rb.linearVelocity.y) : hurtSpeedY;
+        rb.linearVelocity = new Vector2(recoilVelocityX, hopY);
+
+        if (hitstopTime > 0f) StartCoroutine(Hitstop());
+    }
+
+    void StartInvulnerability()
+    {
+        invulnerableUntil = Time.time + invincibilityTime;
+        if (flickerRoutine != null) StopCoroutine(flickerRoutine);
+        flickerRoutine = StartCoroutine(Flicker());
+    }
+
+    IEnumerator Hitstop()
+    {
+        if (Time.timeScale == 0f) yield break; // already paused (inventory, etc.)
+        inHitstop = true;
+        Time.timeScale = 0f;
+        yield return new WaitForSecondsRealtime(hitstopTime);
+        Time.timeScale = 1f;
+        inHitstop = false;
+    }
+
+    IEnumerator Flicker()
+    {
+        bool dim = false;
+        while (Time.time < invulnerableUntil)
+        {
+            dim = !dim;
+            SetSpriteAlpha(dim ? flickerAlpha : 1f);
+            yield return new WaitForSeconds(flickerInterval);
+        }
+        SetSpriteAlpha(1f);
+        flickerRoutine = null;
+    }
+
+    void SetSpriteAlpha(float a)
+    {
+        foreach (SpriteRenderer sr in sprites)
+        {
+            Color c = sr.color;
+            c.a = a;
+            sr.color = c;
+        }
     }
 
     private void HandleDash()
     {
         bool equipped = Loadout.IsEquipped(dash);
 
-        if (!dashing && equipped && Input.GetKeyDown(KeyCode.LeftShift) && Time.time >= dashReadyTime)
+        if (!dashing && equipped && !IsRecoiling && Input.GetKeyDown(KeyCode.LeftShift) && Time.time >= dashReadyTime)
         {
             dashing = true;
             dashEndTime = Time.time + dashDuration;
@@ -308,7 +408,7 @@ public class Basic_Movement2 : MonoBehaviour
 
     void UpdateAnimations()
     {
-        animator.SetFloat("Speed", dashing ? 0f : Mathf.Abs(moveInput));
+        animator.SetFloat("Speed", (dashing || IsRecoiling) ? 0f : Mathf.Abs(moveInput));
         animator.SetBool("Dash", dashing);
 
         // Driven by what the player is actually doing, so short hops and long falls look right.
@@ -316,11 +416,5 @@ public class Basic_Movement2 : MonoBehaviour
         float vy = rb.linearVelocity.y;
         animator.SetBool("Jump", airborne && vy > 0.01f);
         animator.SetBool("Falling", airborne && vy <= 0.01f);
-    }
-
-    public void HurtPlayer(float amt)
-    {
-        Debug.Log("Player has taken damage!");
-        playerHealth.Damage(amt);
     }
 }

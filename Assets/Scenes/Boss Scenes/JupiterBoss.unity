@@ -944,30 +944,6 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
-    - target: {fileID: 6032324020005517499, guid: 41ee5f2b8fcc4ba286ebc6218787cf70, type: 3}
-      propertyPath: m_Sprite
-      value: 
-      objectReference: {fileID: 4694188965522043517, guid: 3c384fd393eb5cf4294afe2c81d9f384, type: 3}
-    - target: {fileID: 7567656797137158369, guid: 41ee5f2b8fcc4ba286ebc6218787cf70, type: 3}
-      propertyPath: target
-      value: 
-      objectReference: {fileID: 1602606931}
-    - target: {fileID: 7567656797137158369, guid: 41ee5f2b8fcc4ba286ebc6218787cf70, type: 3}
-      propertyPath: windDuration
-      value: 5
-      objectReference: {fileID: 0}
-    - target: {fileID: 7567656797137158369, guid: 41ee5f2b8fcc4ba286ebc6218787cf70, type: 3}
-      propertyPath: windStrength
-      value: 10
-      objectReference: {fileID: 0}
-    - target: {fileID: 7567656797137158369, guid: 41ee5f2b8fcc4ba286ebc6218787cf70, type: 3}
-      propertyPath: minion_spawner
-      value: 
-      objectReference: {fileID: 1670721973}
-    - target: {fileID: 7567656797137158369, guid: 41ee5f2b8fcc4ba286ebc6218787cf70, type: 3}
-      propertyPath: ceilingAttackController
-      value: 
-      objectReference: {fileID: 43601540}
     - target: {fileID: 3519318308694336074, guid: dca2db0a5e2fbdf4ba8764525773fcf5, type: 3}
       propertyPath: m_Name
       value: 'Pluto '
@@ -1024,6 +1000,30 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6032324020005517499, guid: 41ee5f2b8fcc4ba286ebc6218787cf70, type: 3}
+      propertyPath: m_Sprite
+      value: 
+      objectReference: {fileID: 4694188965522043517, guid: 3c384fd393eb5cf4294afe2c81d9f384, type: 3}
+    - target: {fileID: 7567656797137158369, guid: 41ee5f2b8fcc4ba286ebc6218787cf70, type: 3}
+      propertyPath: target
+      value: 
+      objectReference: {fileID: 1602606931}
+    - target: {fileID: 7567656797137158369, guid: 41ee5f2b8fcc4ba286ebc6218787cf70, type: 3}
+      propertyPath: windDuration
+      value: 5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7567656797137158369, guid: 41ee5f2b8fcc4ba286ebc6218787cf70, type: 3}
+      propertyPath: windStrength
+      value: 10
+      objectReference: {fileID: 0}
+    - target: {fileID: 7567656797137158369, guid: 41ee5f2b8fcc4ba286ebc6218787cf70, type: 3}
+      propertyPath: minion_spawner
+      value: 
+      objectReference: {fileID: 1670721973}
+    - target: {fileID: 7567656797137158369, guid: 41ee5f2b8fcc4ba286ebc6218787cf70, type: 3}
+      propertyPath: ceilingAttackController
+      value: 
+      objectReference: {fileID: 43601540}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1892,7 +1892,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 9165787610278261776, guid: dca2db0a5e2fbdf4ba8764525773fcf5, type: 3}
       propertyPath: jumpHeight
-      value: 20
+      value: 23
       objectReference: {fileID: 0}
     - target: {fileID: 9165787610278261776, guid: dca2db0a5e2fbdf4ba8764525773fcf5, type: 3}
       propertyPath: timeToApex
@@ -1901,6 +1901,10 @@ PrefabInstance:
     - target: {fileID: 9165787610278261776, guid: dca2db0a5e2fbdf4ba8764525773fcf5, type: 3}
       propertyPath: maxFallSpeed
       value: 40
+      objectReference: {fileID: 0}
+    - target: {fileID: 9165787610278261776, guid: dca2db0a5e2fbdf4ba8764525773fcf5, type: 3}
+      propertyPath: hitBounceHeight
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 9165787610278261776, guid: dca2db0a5e2fbdf4ba8764525773fcf5, type: 3}
       propertyPath: jumpCutMultiplier
@@ -2722,6 +2726,10 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5065902149407471087, guid: 60e23b9982af8d841bd58683e418b47f, type: 3}
       propertyPath: m_AnchoredPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5218416619105352696, guid: 60e23b9982af8d841bd58683e418b47f, type: 3}
+      propertyPath: m_IsActive
       value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 5267623956379167574, guid: 60e23b9982af8d841bd58683e418b47f, type: 3}

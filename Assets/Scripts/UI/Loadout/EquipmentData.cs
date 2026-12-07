@@ -10,4 +10,5 @@ public class EquipmentData : ScriptableObject
     public Sprite icon;
     public SlotType slotType;
     public string keybind; // shown on the HUD slot, e.g. "Q" or "L-Click"; leave empty for passive gear
+    public bool unlockedByDefault;
 }

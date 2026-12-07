@@ -8,9 +8,9 @@ public class InventoryEntry : MonoBehaviour, IPointerEnterHandler, IPointerExitH
 {
     [SerializeField] private Button button;
     [SerializeField] private Image icon;
-    [SerializeField] private GameObject equippedMarker; // shown when this item is equipped
+    [SerializeField] private GameObject equippedMarker; 
 
-    private EquipmentData current; // null while the slot is empty
+    private EquipmentData current;
 
     // fills slot with an item so it can be equipped
     public void Setup(EquipmentData data, bool isEquipped, Action<EquipmentData> onClick)
