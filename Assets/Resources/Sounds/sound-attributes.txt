@@ -3,3 +3,7 @@
 [whip-woosh and whip-crack] Whip Crack 01.wav by CGEffex -- https://freesound.org/s/93100/ -- License: Attribution 4.0
 [player-hit] Large Swede Stab with Whoosh.wav by minituffy -- https://freesound.org/s/385966/ -- License: Creative Commons 0
 [pop] Pop11 by lbrady240 -- https://freesound.org/s/850097/ -- License: Creative Commons 0
+[uranus-slice] Sword draw unsheathe by SamsterBirdies -- https://freesound.org/s/581594/ -- License: Creative Commons 0
+[drill] JBF Broken Drill 3.aif by cmusounddesign -- https://freesound.org/s/96159/ -- License: Attribution 4.0
+
+Hit1, Hit2, Hit3, and FinalHit were made with BXFR (https://www.bfxr.net/), an open source SFX tool. 
