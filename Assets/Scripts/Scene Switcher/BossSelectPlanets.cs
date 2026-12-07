@@ -31,7 +31,7 @@ public class BossSelectPlanets : MonoBehaviour
         GameObject hint = KeyHintBar.Create("Boss Select Controls", ("A / D", "Choose Planet"), ("E", "Start"), ("ESC", "Exit"));
         hint.SetActive(true);
 
-        nameLabel.rectTransform.anchoredPosition += new Vector2(0f, -50f);
+        nameLabel.rectTransform.anchoredPosition += new Vector2(0f, -150f);
     }
 
     void Update()
@@ -58,7 +58,7 @@ public class BossSelectPlanets : MonoBehaviour
         Transform planet = planets[index].planet;
 
         Vector3 towardSun = (sun.position - planet.position).normalized;
-        Vector3 goal = planet.position + towardSun * planets[index].viewDistance;
+        Vector3 goal = planet.position+ towardSun * planets[index].viewDistance;
 
         if (gliding)
         {
@@ -68,7 +68,7 @@ public class BossSelectPlanets : MonoBehaviour
         }
         else
         {
-            // arrived: stay glued to the planet as it orbits
+            // arrived
             cam.transform.position = goal;
         }
 
