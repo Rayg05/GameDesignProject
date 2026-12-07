@@ -589,7 +589,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Projectile_Weapon
   numOfShots: 15
   reloadCooldown: 10
-  bulletSpeed: 50
+  bulletSpeed: 80
   fireRate: 0.5
   bulletLifetime: 2
   projectilePrefabs:
