@@ -26,8 +26,14 @@ public class Spear : MonoBehaviour
     private float timeToAttack => baseAttackDuration / attackSpeed;
     private float timer = 0f;
 
+    AudioSource source;
+    AudioClip sfx_swing;
+
     void Start()
     {
+        source = GetComponent<AudioSource>();
+        sfx_swing = Resources.Load<AudioClip>("Sounds/pluto-swing");
+
         attack_Animation = GetComponent<Animator>();
 
         attackArea = transform.GetChild(4).gameObject;
@@ -102,6 +108,8 @@ public class Spear : MonoBehaviour
 
     private void Attack()
     {
+        source.pitch = Random.Range(0.4f, 0.8f);
+        source.PlayOneShot(sfx_swing);
         if (Input.GetKey(KeyCode.W))
         {
             //Debug.Log("Up attack branch hit");

@@ -27,8 +27,14 @@ public class JabAttack : MonoBehaviour
     private float timeToAttack => baseAttackDuration / attackSpeed;
     private float timer = 0f;
 
+    private AudioSource source;
+    private AudioClip sfx_swing;
+
     void Start()
     {
+        source = GetComponent<AudioSource>();
+        sfx_swing = Resources.Load<AudioClip>("Sounds/pluto-swing");
+
         attack_Animation = GetComponent<Animator>();
 
         attackArea = transform.GetChild(1).gameObject;
@@ -103,6 +109,8 @@ public class JabAttack : MonoBehaviour
 
     private void Attack()
     {
+        source.pitch = Random.Range(0.8f, 1.2f);
+        source.PlayOneShot(sfx_swing);
         if (Input.GetKey(KeyCode.W))
         {
             //Debug.Log("Up attack branch hit");

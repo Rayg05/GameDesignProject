@@ -38,7 +38,10 @@ public class BossHealth : MonoBehaviour, IDamageable
         if (GetComponent<BossHitFeedback>() == null) gameObject.AddComponent<BossHitFeedback>();
 
         // Sound effects
-        source = GetComponent<AudioSource>();
+        GameObject child = new GameObject("hitsoundeffects");
+        child.transform.SetParent(transform);
+        source = child.AddComponent<AudioSource>();
+
         sfx_hits = new AudioClip[numHitSounds];
         sfx_hits[0] = Resources.Load<AudioClip>("Sounds/hit1");
         sfx_hits[1] = Resources.Load<AudioClip>("Sounds/hit2");
