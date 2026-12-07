@@ -12,9 +12,14 @@ public abstract class Boss : MonoBehaviour {
     public float rightEdgeX;
     public float contactDamage = 5f; // touching the boss itself
 
-    [Header("Intro Dialogue (first fight only)")]
-    public NPCDialogue introDialogue;   // what the boss says before the first fight; leave empty for no intro
-    public bool alwaysPlayIntro = false; // testing: play the intro every time, not just the first
+    [Header("Dialogue")]
+    [Tooltip("Said before each fight, in order: [0] first meeting, [1] second, [2] third... Add as many as you like. " +
+             "Once they run out, the fight starts with no intro. Meetings are counted per game launch.")]
+    public NPCDialogue[] introDialogues;
+    [Tooltip("Said after the boss is beaten, once the screen has faded to black. Leave empty for none.")]
+    public NPCDialogue defeatDialogue;
+    [Tooltip("Testing: play this intro every fight (0 = first meeting). -1 = normal order.")]
+    public int testIntroIndex = -1;
 
     // The boss does nothing until this is true (it stays false while the intro dialogue plays).
     public bool FightStarted { get; private set; }
@@ -38,12 +43,13 @@ public abstract class Boss : MonoBehaviour {
     }
 
     void Start() {
-        // First time fighting this boss: talk first, and start the fight when the dialogue is done.
-        if (introDialogue != null && (alwaysPlayIntro || !BossIntroDialogue.HasSeen(IntroId))) {
-            BossIntroDialogue.Play(introDialogue, () => {
-                BossIntroDialogue.MarkSeen(IntroId);
-                BeginFight();
-            });
+        // Pick the intro for this meeting (first, second, ...), then count this meeting.
+        int meeting = testIntroIndex >= 0 ? testIntroIndex : BossIntroDialogue.RecordMeeting(IntroId);
+        NPCDialogue intro = introDialogues != null && meeting < introDialogues.Length ? introDialogues[meeting] : null;
+
+        // Talk first, and start the fight when the dialogue is done.
+        if (intro != null) {
+            BossIntroDialogue.Play(intro, BeginFight);
         } else {
             BeginFight();
         }
@@ -54,7 +60,7 @@ public abstract class Boss : MonoBehaviour {
         state_machine.ChangeState(GetStartState());
     }
 
-    // Each boss's intro is remembered separately (scene + boss name).
+    // Each boss's meetings are counted separately (scene + boss name).
     string IntroId => SceneManager.GetActiveScene().name + "/" + gameObject.name;
 
     void Update() {

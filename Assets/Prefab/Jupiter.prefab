@@ -230,8 +230,11 @@ MonoBehaviour:
   leftEdgeX: 0
   rightEdgeX: 0
   contactDamage: 5
-  introDialogue: {fileID: 0}
-  alwaysPlayIntro: 0
+  introDialogues:
+  - {fileID: 11400000, guid: 5193aeaad1044b8a8fb2374cba4d030c, type: 2}
+  - {fileID: 11400000, guid: ad17301de882467585609a7f4cfe0b55, type: 2}
+  defeatDialogue: {fileID: 11400000, guid: de2a90a8fc4f4cb79604c287888d7a0a, type: 2}
+  testIntroIndex: -1
   fistPrefab: {fileID: 1100000000000000001, guid: 8fde52eae7de47678bd36b2b1e3006f1, type: 3}
   fistDamage: 5
   fistSpawnOffset: {x: 9, y: 0}

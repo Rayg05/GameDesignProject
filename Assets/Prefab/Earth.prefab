@@ -230,8 +230,11 @@ MonoBehaviour:
   leftEdgeX: -76
   rightEdgeX: 76
   contactDamage: 5
-  introDialogue: {fileID: 11400000, guid: 8924171070604bec947c2b81d44ea881, type: 2}
-  alwaysPlayIntro: 0
+  introDialogues:
+  - {fileID: 11400000, guid: 8924171070604bec947c2b81d44ea881, type: 2}
+  - {fileID: 11400000, guid: 6cf982d09ffe4d2f8da4c17ce60bd6e1, type: 2}
+  defeatDialogue: {fileID: 11400000, guid: 73b0e2286b8e4a23a881fb090b4b33db, type: 2}
+  testIntroIndex: -1
   idleTime: 1.2
   radialVineDamage: 8
   groundVineDamage: 12

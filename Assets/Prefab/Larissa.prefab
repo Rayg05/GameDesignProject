@@ -246,8 +246,11 @@ MonoBehaviour:
   leftEdgeX: -40
   rightEdgeX: 40
   contactDamage: 5
-  introDialogue: {fileID: 11400000, guid: 8932ba6c40fa4cebaf096b1a8b7f5def, type: 2}
-  alwaysPlayIntro: 0
+  introDialogues:
+  - {fileID: 11400000, guid: 8932ba6c40fa4cebaf096b1a8b7f5def, type: 2}
+  - {fileID: 11400000, guid: 3c41517f170146ef84b365260ac4acf9, type: 2}
+  defeatDialogue: {fileID: 11400000, guid: 705fe065cac1496d83285efbadc04219, type: 2}
+  testIntroIndex: -1
   lprojectile: {fileID: 0}
   projectileDamage: 15
   dashDamage: 35

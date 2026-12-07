@@ -1,6 +1,7 @@
 using System;
 using System.Collections;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class BossHealth : MonoBehaviour, IDamageable
 {
@@ -24,7 +25,8 @@ public class BossHealth : MonoBehaviour, IDamageable
 
     [Header("After Defeat")]
     [SerializeField] private string returnSceneName = "HubWorld";
-    [SerializeField] private float returnDelay = 5f;
+    [SerializeField] private float returnDelay = 5f;        // how long the red screen holds
+    [SerializeField] private float fadeToBlackTime = 1f;    // red screen -> black, before the defeat dialogue
     [Tooltip("Final boss: show the win screen instead of returning to the hub. Earth turns this on itself.")]
     public bool winGameOnDefeat = false;
 
@@ -83,7 +85,8 @@ public class BossHealth : MonoBehaviour, IDamageable
         invincible = true;
     }
 
-    //on boss death freeze and then return to lobby after a big
+    // On boss death: freeze on a red screen, fade to black, play the boss's defeat dialogue (if any),
+    // then return to the hub (or show the win screen for the final boss).
     private IEnumerator Death()
     {
         defeated = true;
@@ -105,6 +108,18 @@ public class BossHealth : MonoBehaviour, IDamageable
         }
 
         yield return new WaitForSecondsRealtime(returnDelay);
+
+        yield return FadeToBlack();
+
+        // Defeat dialogue over the black screen. Wait until the last line is dismissed.
+        Boss boss = GetComponent<Boss>();
+        if (boss != null && boss.defeatDialogue != null)
+        {
+            bool done = false;
+            BossIntroDialogue.Play(boss.defeatDialogue, () => done = true);
+            while (!done) yield return null;
+            Time.timeScale = 0f; // the dialogue unpauses when it ends; stay frozen until we leave
+        }
 
         if (winGameOnDefeat)
         {
@@ -131,6 +146,33 @@ public class BossHealth : MonoBehaviour, IDamageable
             anim.enabled = false;
         } 
     }
+    // Fades a black screen in over everything (below the dialogue box, the win screen and the scene fader).
+    // It stays up until the scene changes.
+    private IEnumerator FadeToBlack()
+    {
+        GameObject go = new GameObject("DefeatBlackout");
+        Canvas canvas = go.AddComponent<Canvas>();
+        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
+        canvas.sortingOrder = 400; // BossIntroDialogue's box is 500
+
+        GameObject imageObject = new GameObject("Black");
+        imageObject.transform.SetParent(go.transform, false);
+        Image black = imageObject.AddComponent<Image>();
+        black.color = new Color(0f, 0f, 0f, 0f);
+        RectTransform rect = black.rectTransform;
+        rect.anchorMin = Vector2.zero;
+        rect.anchorMax = Vector2.one;
+        rect.offsetMin = Vector2.zero;
+        rect.offsetMax = Vector2.zero;
+
+        for (float t = 0f; t < fadeToBlackTime; t += Time.unscaledDeltaTime)
+        {
+            black.color = new Color(0f, 0f, 0f, t / fadeToBlackTime);
+            yield return null;
+        }
+        black.color = Color.black;
+    }
+
     //creates red screen
     private void RedOut()
     {

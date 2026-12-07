@@ -1,43 +1,52 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// The dialogue a boss says before the first fight. Boss.cs starts it; when the last line is dismissed
-// the fight begins. The game is paused while it plays (same as the inventory), and it builds its own
+// Boss dialogue: the intro before a fight (Boss.cs starts it; when the last line is dismissed the fight
+// begins) and the defeat dialogue after the boss is beaten (BossHealth plays it over a black screen). The game is paused while it plays (same as the inventory), and it builds its own
 // dialogue box, so boss scenes don't need any UI set up.
 //
 // Uses the same NPCDialogue assets as NPCs: name, portrait, dialogue box art, lines, typing speed.
 // Advance with E (like NPC dialogue) or Enter. Pressing while a line is typing shows the whole line.
 //
-// "Seen" is saved in PlayerPrefs per boss, so it only plays the first time. To see intros again while
-// testing: Tools > Reset Boss Intro Dialogue, or tick "Always Play Intro" on the boss.
+// Meetings are counted per boss only while the game is running: the first fight after launch plays intro
+// [0], the next [1], and so on. Restarting the game (or entering Play Mode again in the editor) starts the
+// count over. To restart it mid-session while testing: Tools > Reset Boss Intro Dialogue, or set
+// "Test Intro Index" on the boss.
 public class BossIntroDialogue : MonoBehaviour
 {
     public static bool IsPlaying { get; private set; }
 
-    // ---------------- Seen / not seen (saved between play sessions) ----------------
+    // ---------------- Meetings (this launch only) ----------------
 
-    const string SeenPrefix = "BossIntroSeen_";
-    const string SeenListKey = "BossIntroSeen__list"; // PlayerPrefs can't list keys, so remember which ones we set
+    static readonly Dictionary<string, int> meetings = new Dictionary<string, int>();
 
-    public static bool HasSeen(string bossId) => PlayerPrefs.GetInt(SeenPrefix + bossId, 0) == 1;
+    // Static fields can survive between Play Mode sessions in the editor (when domain reload is off),
+    // so clear the counts every time the game starts.
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ClearOnLaunch() => meetings.Clear();
 
-    public static void MarkSeen(string bossId)
+    // Counts a new meeting with this boss and returns its index: 0 the first time, 1 the second, ...
+    public static int RecordMeeting(string bossId)
     {
-        PlayerPrefs.SetInt(SeenPrefix + bossId, 1);
-        string list = PlayerPrefs.GetString(SeenListKey, "");
-        if (!("|" + list + "|").Contains("|" + bossId + "|"))
-            PlayerPrefs.SetString(SeenListKey, list.Length == 0 ? bossId : list + "|" + bossId);
-        PlayerPrefs.Save();
+        meetings.TryGetValue(bossId, out int count);
+        meetings[bossId] = count + 1;
+        return count;
     }
 
     public static void ResetAll()
     {
-        foreach (string id in PlayerPrefs.GetString(SeenListKey, "").Split('|'))
-            if (id.Length > 0) PlayerPrefs.DeleteKey(SeenPrefix + id);
-        PlayerPrefs.DeleteKey(SeenListKey);
+        meetings.Clear();
+
+        // Older versions saved "seen" in PlayerPrefs; clear those leftovers too.
+        const string legacyPrefix = "BossIntroSeen_";
+        const string legacyListKey = "BossIntroSeen__list";
+        foreach (string id in PlayerPrefs.GetString(legacyListKey, "").Split('|'))
+            if (id.Length > 0) PlayerPrefs.DeleteKey(legacyPrefix + id);
+        PlayerPrefs.DeleteKey(legacyListKey);
         PlayerPrefs.Save();
     }
 
