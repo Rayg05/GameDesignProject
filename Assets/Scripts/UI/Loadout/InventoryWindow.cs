@@ -15,11 +15,11 @@ public class InventoryWindow : MonoBehaviour
 
 
     //DELETE THIS BEFORE FINAL BINARY////////////////////////////////////////////////////////////////
-    [Header("Debug")]
-    [SerializeField] private bool debugOpenAnywhere = true;
-    private bool CanOpenNow => (debugOpenAnywhere && Application.isEditor) || InventoryGate.CanOpen;
+    //[Header("Debug")]
+    //[SerializeField] private bool debugOpenAnywhere = true;
+    //private bool CanOpenNow => (debugOpenAnywhere && Application.isEditor) || InventoryGate.CanOpen;
 
-    /// ///////////////////////////////////////////////////////////////////////////////////
+    ///// ///////////////////////////////////////////////////////////////////////////////////
 
 
     private InventoryEntry[][] entries;
@@ -65,8 +65,8 @@ public class InventoryWindow : MonoBehaviour
     {
         // also closes if the Neptune conversation ends while it's open 
         
-        //if (isOpen && (Input.GetKeyDown(KeyCode.Escape) || !InventoryGate.CanOpen || !CanOpenNow))
-        if (isOpen && (Input.GetKeyDown(KeyCode.Escape) || !CanOpenNow))///////////REPLACE IF STATEMENT WITH THIS COMMENTED OUT ONE ABOVE BEFORE SUBMISSION
+        if (isOpen && (Input.GetKeyDown(KeyCode.Escape) || !InventoryGate.CanOpen))
+        //if (isOpen && (Input.GetKeyDown(KeyCode.Escape) || !CanOpenNow))///////////REPLACE IF STATEMENT WITH THIS COMMENTED OUT ONE ABOVE BEFORE SUBMISSION
         {  
             SetOpen(false);
         }
@@ -78,8 +78,8 @@ public class InventoryWindow : MonoBehaviour
     private void SetOpen(bool open)
     {
 
-        //if (open && (!InventoryGate.CanOpen || BossIntroDialogue.IsPlaying)) return; ///////////REPLACE IF STATEMENT BELOW WITH THIS COMMENTED OUT ONE BEFORE SUBMISSION
-        if (open && (!CanOpenNow || BossIntroDialogue.IsPlaying)) return;
+        if (open && (!InventoryGate.CanOpen || BossIntroDialogue.IsPlaying)) return; ///////////REPLACE IF STATEMENT BELOW WITH THIS COMMENTED OUT ONE BEFORE SUBMISSION
+        //if (open && (!CanOpenNow || BossIntroDialogue.IsPlaying)) return;
         isOpen = open;
         panel.SetActive(open);
         Time.timeScale = open ? 0f : 1f;

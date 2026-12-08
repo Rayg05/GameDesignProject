@@ -18,7 +18,7 @@ public class Earth_WaterCloud : IState {
 
     public void Enter() {
         Debug.Log("Entering Earth_WaterCloud." + (earth.IsEnhanced ? " (ENHANCED)" : ""));
-        earth.SetAnim("Water", true);
+        earth.PlayAnim("Water");
         routine = earth.StartCoroutine(Run());
     }
 
@@ -31,7 +31,6 @@ public class Earth_WaterCloud : IState {
         routine = null;
         earth.Sprite.color = Color.white;
         earth.ResetToFloor(); // in case the attack was cut short mid-teleport
-        earth.SetAnim("Water", false);
         Debug.Log("Exiting Earth_WaterCloud.");
     }
 
@@ -42,28 +41,27 @@ public class Earth_WaterCloud : IState {
         float cloudLifetime = earth.cloudLifetime * (enhanced ? earth.enhancedCloudLifetimeMultiplier : 1f);
 
         float lastSprayDone = 0f; // flight time of the slowest droplet in the last wave
-        for (int wave = 0; wave < earth.waterWaves; wave++) {
-            if (wave > 0) {
+        for (int wave = 0; wave < earth.waterWaves; wave++)
+        {
+            if (wave > 0)
+            {
                 yield return new WaitForSeconds(earth.waterWavePause);
-                // Farther out than the vine attack's teleport, so the player can see the spray coming.
                 yield return earth.TeleportTo(earth.PickTeleportPosition(earth.waterTeleportInnerRadius,
                                                                          earth.waterTeleportOuterRadius),
-                                              earth.teleportFadeTime);
+                                              earth.teleportFadeTime, true);
             }
 
             earth.FaceTarget();
-
-            // Wind-up: tint blue so the player knows water is coming (placeholder for an animation).
-            earth.Sprite.color = new Color(0.55f, 0.75f, 1f);
-            yield return new WaitForSeconds(earth.waterWindupTime);
-            earth.Sprite.color = Color.white;
+            earth.PlayAnim("Water");
+            yield return earth.WaitForAnim("Water", 0.6f, 1f);   // spray at the blow frame
 
             lastSprayDone = Spray(cloudScale, cloudLifetime);
+
+            yield return earth.WaitForAnim("Water", 0.95f, 3f);  // let the blow finish
         }
 
-        // Stay in the attack until the last droplets have become clouds; the clouds keep going on their own.
         yield return new WaitForSeconds(lastSprayDone + earth.condenseTime + 0.3f);
-        yield return earth.ReturnToFloor(earth.teleportFadeTime);
+        yield return earth.ReturnToFloor(earth.teleportFadeTime, true);
 
         routine = null;
         earth.ChooseNextState();

@@ -16,6 +16,7 @@ GameObject:
   - component: {fileID: 8436547265689454977}
   - component: {fileID: 7567656797137158369}
   - component: {fileID: 3523384304262821960}
+  - component: {fileID: 6740990149715062351}
   m_Layer: 0
   m_Name: Jupiter
   m_TagString: Untagged
@@ -340,3 +341,20 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
+--- !u!114 &6740990149715062351
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3803703699655012891}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 37a2994ddf755ec4f8be01f84d4fd852, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::JupiterMovement
+  speed: 20
+  minX: -50
+  maxX: 50
+  minY: -10
+  maxY: 50

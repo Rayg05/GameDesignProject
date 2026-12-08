@@ -7,7 +7,7 @@ public class Minion_Health : MonoBehaviour, IDamageable
     [SerializeField] private float maxHP = 10f;
 
     public bool invincible = false;
-    private float itimer = 0.0f;
+    private float itimer = 1f;
     private float imax = .1f; 
     public event Action<float, float> HealthChanged;
     public event Action<float> Damaged;

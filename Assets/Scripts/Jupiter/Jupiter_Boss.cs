@@ -13,12 +13,12 @@ public class Jupiter_Boss : Boss
     public float windStrength = 5f;   // speed added to the player in the wind's direction (player moves at 10)
     public CeilingAttackController ceilingAttackController;
     public Spawn_Minions minion_spawner;
+    private Animator animator;
 
     protected override void BuildStates() {
         // IDLE SHOULD BE FIRST ON THE LIST!
         states.Add(new Jupiter_Idle(this));        // 0
         states.Add(new Jupiter_FistAttack(this));  // 1
-        //states.Add(new Jupiter_Wind(this));        // 2
         states.Add(new Jupiter_CeilingAttack(this, ceilingAttackController));
         states.Add(new Jupiter_Minions(this, minion_spawner));
     }
@@ -32,7 +32,8 @@ public class Jupiter_Boss : Boss
     // TODO: wind should only be picked at half HP.
     public override void ChooseNextState() {
         IState prev = GetCurrentState();
-
+        animator = GetComponent<Animator>();
+        animator.SetBool("Idle", true);
         // If the previous state wasn't idle, just go to idling.
         if (prev != states[0]) {
             state_machine.ChangeState(states[0]);
