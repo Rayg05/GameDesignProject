@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a284c70bf993d5499dcf5b46f52d2d5, type: 3}
+  m_Name: NeptuneAfterUranus
+  m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
+  npcName: Neptune
+  npcPortrait: {fileID: 4587741999509736294, guid: 065d65947974955498604115560042d2, type: 3}
+  dialogueBox: {fileID: 7495714598454710264, guid: 528e32851561d724c942ada76bfa6840, type: 3}
+  dialogueLines:
+  - My brother says you've bested him.
+  - That oaf had it coming, I hope he grows from this.
+  - 'I have yet new wares for you:'
+  - A projectile launching device, shoots very fast.
+  - Grenades forged from the outermost comets.
+  - And a cloak that grants the wearer great velocity.
+  - Please try them out!
+  typingSpeed: 0.05
+  allowsInventory: 1

@@ -1,0 +1,32 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7a284c70bf993d5499dcf5b46f52d2d5, type: 3}
+  m_Name: EarthDefeat
+  m_EditorClassIdentifier: Assembly-CSharp::NPCDialogue
+  npcName: Earth
+  npcPortrait: {fileID: 0}
+  dialogueBox: {fileID: 0}
+  dialogueLines:
+  - Pluto...
+  - ...
+  - Pluto.
+  - I am sorry I made you go through all of that.
+  - Luna made me act irrationally, but that's inexcusable.
+  - I'll talk with my humans, and they'll for sure see you to your old status again.
+  - You arer enough for us.
+  - Me.
+  - Luna.
+  - My humans.
+  - The planets.
+  - And even to Sol.
+  typingSpeed: 0.04
+  allowsInventory: 0

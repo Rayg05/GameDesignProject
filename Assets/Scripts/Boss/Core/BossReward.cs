@@ -28,5 +28,6 @@ public class BossReward : MonoBehaviour
         if (granted) return;
         granted = true;
         foreach (EquipmentData reward in rewards) Unlock.Unlocks(reward);
+        // Neptune's news about the win (and the new items) is posted by BossHealth for every boss.
     }
 }

@@ -11,11 +11,9 @@ public class Earth_Idle : IState {
 
     public void Enter() {
         animator = earth.GetComponent<Animator>();
-        //animator.SetBool("Idle", true);
         Debug.Log("Entering Earth_Idle.");
         timer = 0f;
-        earth.PlayAnim("Idle");
-        //earth.SetAnim("Idle", true);
+        earth.SetAnim(null); // all animation bools off = Idle
         earth.FaceTarget();
     }
 
@@ -25,8 +23,6 @@ public class Earth_Idle : IState {
     }
 
     public void Exit() {
-        //animator.SetBool("Idle", false);
-        //earth.SetAnim("Idle", false);
         Debug.Log("Exiting Earth_Idle.");
     }
 }

@@ -405,7 +405,11 @@ MonoBehaviour:
   hitShakeMagnitude: 5
   clampViewToBounds: 1
   viewBoundsMin: {x: -36.29, y: -34.37}
-  viewBoundsMax: {x: 131.77, y: 35.11}
+  viewBoundsMax: {x: 110.3, y: 35.11}
+  boundsFromFloors: 0
+  floorNamePrefix: Floor
+  introScreenY: 0.64
+  introPadding: 6
 --- !u!1 &172209669
 GameObject:
   m_ObjectHideFlags: 0
@@ -1502,14 +1506,6 @@ PrefabInstance:
       propertyPath: dash
       value: 
       objectReference: {fileID: 11400000, guid: ddff4c7e1d4c0a34098364163ae89fe4, type: 2}
-    - target: {fileID: 3665634787247887953, guid: ad4af34d8d483a745bf3290c52f7b6be, type: 3}
-      propertyPath: hurtSpeedY
-      value: 20
-      objectReference: {fileID: 0}
-    - target: {fileID: 3665634787247887953, guid: ad4af34d8d483a745bf3290c52f7b6be, type: 3}
-      propertyPath: hitBounceHeight
-      value: 5
-      objectReference: {fileID: 0}
     - target: {fileID: 4565855807403500498, guid: ad4af34d8d483a745bf3290c52f7b6be, type: 3}
       propertyPath: m_Enabled
       value: 1
@@ -2178,7 +2174,7 @@ BoxCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -1.8687325, y: -0.3251536}
+  m_Offset: {x: -1.8687325, y: -0.17879212}
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
@@ -2188,7 +2184,7 @@ BoxCollider2D:
     drawMode: 0
     adaptiveTiling: 0
   m_AutoTiling: 0
-  m_Size: {x: 33.044434, y: 7.992534}
+  m_Size: {x: 33.044434, y: 8.285257}
   m_EdgeRadius: 0
 --- !u!212 &828128567
 SpriteRenderer:

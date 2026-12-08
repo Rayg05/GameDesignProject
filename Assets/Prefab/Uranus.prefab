@@ -383,8 +383,11 @@ MonoBehaviour:
   leftEdgeX: -55
   rightEdgeX: 55
   contactDamage: 5
-  introDialogue: {fileID: 11400000, guid: 7c167d0380eb4e2f84ef1c4d809ed090, type: 2}
-  alwaysPlayIntro: 0
+  introDialogues:
+  - {fileID: 11400000, guid: 7c167d0380eb4e2f84ef1c4d809ed090, type: 2}
+  - {fileID: 11400000, guid: 9cc72e3ce63f47e89f46ecfbbda728c7, type: 2}
+  defeatDialogue: {fileID: 11400000, guid: 418bcdbd2d0c48bd979c7575bbc90069, type: 2}
+  testIntroIndex: -1
   blitzDamage: 5
   slashDamage: 5
   sfx_blitz: {fileID: 0}

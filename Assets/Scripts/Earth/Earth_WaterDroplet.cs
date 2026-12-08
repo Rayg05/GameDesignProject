@@ -3,14 +3,22 @@ using UnityEngine;
 
 // A water droplet from Earth's water attack: flies to its target, condenses into a cloud
 // (cloudScale times the droplet's size), lingers, then fades away and destroys itself.
-// Built entirely in code (placeholder art), so no prefab is needed.
+// Built in code, so no prefab is needed. Art: Resources/Earth/Earth_Teardrop and Earth_Cloud
+// (falls back to a plain dot if they're missing).
 public class Earth_WaterDroplet : MonoBehaviour {
-    static readonly Color dropletColor = new Color(0.3f, 0.6f, 1f);
+    static readonly Color dropletColor = new Color(0.3f, 0.6f, 1f); // only used for the fallback dot
     static readonly Color cloudColor = Color.white;
+
+    // How big the art is drawn compared to the hitbox (1 = the hitbox circle's diameter).
+    const float DropletArtHeight = 1.1f; // teardrop, tip to bottom
+    const float CloudArtWidth = 1.25f;   // cloud, side to side (a little wider than its hitbox)
+
+    static Sprite teardropSprite, cloudSprite;
+    static bool spritesLoaded;
 
     Vector2 start, target;
     float travelTime, dropletSize, cloudScale, condenseTime, lifetime, dissipateTime, cloudDamage;
-    SpriteRenderer sr;
+    SpriteRenderer dropletArt, cloudArt;
 
     // Every droplet/cloud currently in the arena, so new ones can be placed without overlapping.
     static readonly System.Collections.Generic.List<Earth_WaterDroplet> active =
@@ -58,11 +66,26 @@ public class Earth_WaterDroplet : MonoBehaviour {
         d.cloudDamage = cloudDamage;
         active.Add(d);
 
-        // Placeholder art: a blue dot that turns into a white dot when it becomes a cloud.
-        d.sr = go.AddComponent<SpriteRenderer>();
-        d.sr.sprite = Earth_Placeholders.Circle;
-        d.sr.color = dropletColor;
-        d.sr.sortingOrder = 2;
+        LoadSprites();
+        Vector2 dir = target - origin;
+        if (dir.sqrMagnitude < 0.0001f) dir = Vector2.left;
+
+        if (teardropSprite != null) {
+            // Teardrop flies tip-last (its tip points back the way it came).
+            d.dropletArt = NewArt(go.transform, "Droplet", teardropSprite, DropletArtHeight / ArtBounds(teardropSprite).size.y);
+            float angle = Mathf.Atan2(-dir.y, -dir.x) * Mathf.Rad2Deg - 90f;
+            d.dropletArt.transform.localRotation = Quaternion.Euler(0f, 0f, angle);
+        } else {
+            d.dropletArt = NewArt(go.transform, "Droplet", Earth_Placeholders.Circle, 1f);
+            d.dropletArt.color = dropletColor;
+        }
+
+        if (cloudSprite != null) {
+            d.cloudArt = NewArt(go.transform, "Cloud", cloudSprite, CloudArtWidth / ArtBounds(cloudSprite).size.x);
+        } else {
+            d.cloudArt = NewArt(go.transform, "Cloud", Earth_Placeholders.Circle, 1f);
+        }
+        d.cloudArt.color = new Color(1f, 1f, 1f, 0f); // fades in as the droplet condenses
 
         CircleCollider2D col = go.AddComponent<CircleCollider2D>();
         col.isTrigger = true;
@@ -70,6 +93,60 @@ public class Earth_WaterDroplet : MonoBehaviour {
 
         BossDamage.Apply(go, dropletDamage); // Player_Hurtbox reads this on contact
         return d;
+    }
+
+    static void LoadSprites() {
+        if (spritesLoaded) return;
+        spritesLoaded = true;
+        teardropSprite = Resources.Load<Sprite>("Earth/Earth_Teardrop");
+        cloudSprite = Resources.Load<Sprite>("Earth/Earth_Cloud");
+    }
+
+    // Area the sprite's visible pixels cover (its mesh hugs the art; bounds can include empty margins).
+    static Bounds ArtBounds(Sprite sprite) {
+        Vector2[] v = sprite.vertices;
+        if (v == null || v.Length == 0) return sprite.bounds;
+        Vector2 min = v[0], max = v[0];
+        foreach (Vector2 p in v) { min = Vector2.Min(min, p); max = Vector2.Max(max, p); }
+        return new Bounds((min + max) * 0.5f, max - min);
+    }
+
+    // A child sprite scaled by `scale` and shifted so the visible art (not the image's empty margins)
+    // is centered on the droplet.
+    static SpriteRenderer NewArt(Transform parent, string name, Sprite sprite, float scale) {
+        GameObject go = new GameObject(name);
+        go.transform.SetParent(parent, false);
+        go.transform.localScale = Vector3.one * scale;
+        go.transform.localPosition = -(Vector3)ArtBounds(sprite).center * scale;
+        SpriteRenderer sr = go.AddComponent<SpriteRenderer>();
+        sr.sprite = sprite;
+        sr.sortingOrder = 2;
+        return sr;
+    }
+
+    bool popped;
+
+    // Burst by the player's bullets or a grenade: stops hurting at once and puffs away.
+    public void Pop() {
+        if (popped) return;
+        popped = true;
+        StopAllCoroutines(); // ends the fly/condense/linger routine
+        GetComponent<Collider2D>().enabled = false;
+        StartCoroutine(Burst());
+    }
+
+    IEnumerator Burst() {
+        const float time = 0.2f;
+        Vector3 startScale = transform.localScale;
+        Color drop = dropletArt.color, cloud = cloudArt.color;
+        for (float t = 0f; t < time; t += Time.deltaTime) {
+            float k = t / time;
+            transform.localScale = startScale * (1f + 0.3f * k);
+            dropletArt.color = new Color(drop.r, drop.g, drop.b, drop.a * (1f - k));
+            cloudArt.color = new Color(cloud.r, cloud.g, cloud.b, cloud.a * (1f - k));
+            yield return null;
+        }
+        Destroy(gameObject);
     }
 
     IEnumerator Start() {
@@ -84,14 +161,17 @@ public class Earth_WaterDroplet : MonoBehaviour {
         // Condense into a cloud: grow to cloudScale and turn white.
         BossDamage.Apply(gameObject, cloudDamage);
         float cloudSize = dropletSize * cloudScale;
+        Color dropletStart = dropletArt.color;
         for (float t = 0f; t < condenseTime; t += Time.deltaTime) {
             float k = t / condenseTime;
             transform.localScale = Vector3.one * Mathf.Lerp(dropletSize, cloudSize, k);
-            sr.color = Color.Lerp(dropletColor, cloudColor, k);
+            dropletArt.color = new Color(dropletStart.r, dropletStart.g, dropletStart.b, 1f - k); // teardrop fades out...
+            cloudArt.color = new Color(1f, 1f, 1f, k);                                            // ...as the cloud fades in
             yield return null;
         }
         transform.localScale = Vector3.one * cloudSize;
-        sr.color = cloudColor;
+        dropletArt.enabled = false;
+        cloudArt.color = cloudColor;
 
         // Linger, bobbing gently.
         Vector2 home = transform.position;
@@ -106,7 +186,7 @@ public class Earth_WaterDroplet : MonoBehaviour {
         for (float t = 0f; t < dissipateTime; t += Time.deltaTime) {
             Color c = cloudColor;
             c.a *= 1f - t / dissipateTime;
-            sr.color = c;
+            cloudArt.color = c;
             yield return null;
         }
         Destroy(gameObject);

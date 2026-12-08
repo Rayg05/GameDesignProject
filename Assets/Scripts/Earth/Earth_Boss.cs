@@ -16,6 +16,8 @@ public class Earth_Boss : Boss
 
     [Header("Attack Damage")]
     public float radialVineDamage = 8f;
+    [Tooltip("Testing only: K drops Earth to half health.")]
+    public bool debugKeys = false;
     public float groundVineDamage = 12f;
 
     [Header("Enhanced Mode")]
@@ -35,10 +37,12 @@ public class Earth_Boss : Boss
     public float airMaxHeight = 14f;              // highest her feet can be above the floor
 
     [Header("Radial Vines (after each teleport)")]
+    [Range(0f, 1f)] public float cryTearsFrame = 0.27f;   // how far into the Cry clip the teardrops start (when she bursts into tears, frame 15 of 55)
+    [Range(0f, 1f)] public float radialSpikeFrame = 0.45f; // how far into the TPAttack clip the vines fire (when the spikes burst out)
     public int radialVineCount = 8;               // evenly spaced directions
-    public float radialVineLength = 16f;
+    public float radialVineLength = 12.5f;        // how far the spikes reach in the TPAttack art
     public float radialVineWidth = 1.5f;
-    public float radialWarnTime = 0.35f;          // faint lines show where the vines will shoot
+    public float radialWarnTime = 0f;             // delay before the hitboxes grow (the clip's wind-up is the warning)
     public float radialExtendTime = 0.15f;        // time to shoot out (and to retract)
     public float radialHoldTime = 0.3f;           // time fully extended
 
@@ -108,7 +112,7 @@ public class Earth_Boss : Boss
             }
         };
 
-        gameObject.AddComponent<Earth_DebugKeys>();
+        if (debugKeys) gameObject.AddComponent<Earth_DebugKeys>();
         base.Awake();
     }
 
@@ -152,10 +156,37 @@ public class Earth_Boss : Boss
         state_machine.ChangeState(options[Random.Range(0, options.Count)]);
     }
 
-    // Earth has no animator controller yet (placeholder sprite), so only set parameters once one is assigned.
-    public void PlayAnim(string stateName, float blend = 0.05f)
+    // ---------------- Animation (EarthAnims.controller) ----------------
+    // Same setup as the other bosses: one animator bool per animation. Idle is the default state and
+    // plays whenever every bool is off; turning a bool on switches to that animation.
+    public const string AnimTeleport = "Teleport"; // EarthTPStart: curls into her hair and flies off
+    public const string AnimTPAttack = "TPAttack"; // EarthTPAttack: pops in from a puff, bursts spikes, flies off
+    public const string AnimBlow = "Blow";         // EarthBlow: the water spray
+    public const string AnimCry = "Cry";           // EarthCry: she sobs while teardrops fall from the ceiling
+    static readonly string[] animBools = { AnimTeleport, AnimTPAttack, AnimBlow, AnimCry };
+
+    // Turns on exactly one animation bool (null = all off = Idle).
+    public void SetAnim(string anim)
     {
-        animator.CrossFade(stateName, blend, 0, 0f);
+        if (animator == null || animator.runtimeAnimatorController == null) return;
+        foreach (string b in animBools) animator.SetBool(b, b == anim);
+
+        // Asking for the animation that's already showing (e.g. a second water spray) starts it over.
+        if (anim != null && animator.GetCurrentAnimatorStateInfo(0).IsName(StateFor(anim)))
+            animator.Play(StateFor(anim), 0, 0f);
+    }
+
+    // Animator state name for each bool, for WaitForAnim.
+    static string StateFor(string anim)
+    {
+        switch (anim)
+        {
+            case AnimTeleport: return "EarthTPStart";
+            case AnimTPAttack: return "EarthTPAttack";
+            case AnimBlow: return "EarthBlow";
+            case AnimCry: return "EarthCry";
+            default: return "EarthIdle";
+        }
     }
 
     public void SetAlpha(float a) {
@@ -167,31 +198,50 @@ public class Earth_Boss : Boss
     // ---------------- Teleporting (shared by the teleport and water attacks) ----------------
 
     // Fade out, move to destination, fade back in. She can't hurt or be hit while she's gone.
+    // playAnim: play the teleport-out clip (she curls up and flies off) first, then fade back in idling.
     public IEnumerator TeleportTo(Vector3 destination, float fadeTime, bool playAnim = false)
     {
         if (playAnim)
         {
-            PlayAnim("TPStart");
-            yield return WaitForAnim("TPStart", 0.95f, 1f);
+            SetAnim(AnimTeleport);
+            yield return WaitForAnim(AnimTeleport, 0.98f, 3f);
         }
-        yield return Fade(1f, 0f, fadeTime);
+        yield return Fade(Sprite.color.a, 0f, fadeTime);
+        MoveTo(destination);
+        if (playAnim) SetAnim(null); // reappear idling, not on the last (flown-off) frame
+        yield return Fade(0f, 1f, fadeTime);
+    }
+
+    // Instantly move (while hidden or mid-teleport) and face the player.
+    public void MoveTo(Vector3 destination)
+    {
         Body.enabled = false;
         transform.position = destination;
         FaceTarget();
         Body.enabled = true;
-        yield return Fade(0f, 1f, fadeTime);
     }
 
-    public IEnumerator ReturnToFloor(float fadeTime, bool playAnim = false)
+    // Back onto the floor where she is. alreadyGone: she just flew off-screen (end of the teleport
+    // attack clip), so skip the teleport-out clip and just fade back in idling on the floor.
+    public IEnumerator ReturnToFloor(float fadeTime, bool playAnim = false, bool alreadyGone = false)
     {
         Vector3 p = transform.position;
+        Vector3 floor = new Vector3(p.x, StandY, p.z);
+        if (alreadyGone)
+        {
+            SetAlpha(0f);
+            MoveTo(floor);
+            SetAnim(null);
+            yield return Fade(0f, 1f, fadeTime);
+            yield break;
+        }
         if (Mathf.Approximately(p.y, StandY)) yield break;
-        yield return TeleportTo(new Vector3(p.x, StandY, p.z), fadeTime, playAnim);
+        yield return TeleportTo(floor, fadeTime, playAnim);
     }
 
     public void ResetToFloor()
     {
-        // removed the PlayAnim("TPStart") here
+        SetAnim(null);
         SetAlpha(1f);
         Body.enabled = true;
         Vector3 p = transform.position;
@@ -212,7 +262,6 @@ public class Earth_Boss : Boss
 
     // Teleport spot for the vine attack: the ring between teleportInnerRadius and teleportOuterRadius.
     public Vector3 PickTeleportPosition() {
-        //this.PlayAnim("TPStart");   // vanish clip plays while she fades out/moves
         return PickTeleportPosition(teleportInnerRadius, teleportOuterRadius);
     }
 
@@ -261,8 +310,12 @@ public class Earth_Boss : Boss
         return best;
     }
 
-    public IEnumerator WaitForAnim(string stateName, float threshold = 0.95f, float timeout = .5f)
+    // Waits until the animation for this bool has played past `threshold` (0-1 of the clip), or `timeout`
+    // seconds pass (so a missing controller can never stall an attack).
+    public IEnumerator WaitForAnim(string anim, float threshold = 0.95f, float timeout = 3f)
     {
+        string stateName = StateFor(anim);
+        if (animator == null || animator.runtimeAnimatorController == null) yield break;
         float t = 0f;
         yield return null; 
 

@@ -1,34 +1,51 @@
+using System.Collections;
 using UnityEngine;
 
+// Earth's crying attack: she plays her Cry clip, and teardrops start falling from the ceiling when she
+// bursts into tears (cryTearsFrame). The attack ends once the drops are done and the clip has finished.
 public class Earth_CeilingAttack : IState
 {
     readonly Earth_Boss earth;
     readonly CeilingAttackController attack;
-    readonly Animator animator;
-    
+    Coroutine routine;
+    bool done;
 
     public Earth_CeilingAttack(Earth_Boss boss, CeilingAttackController attackController)
     {
         earth = boss;
         attack = attackController;
-        animator = earth.GetComponent<Animator>();
     }
 
     public void Enter()
     {
-        bool enhanced = earth.IsEnhanced;
+        done = false;
         earth.FaceTarget();
-        attack.StartAttack(enhanced);
+        earth.SetAnim(Earth_Boss.AnimCry);
+        routine = earth.StartCoroutine(Run(earth.IsEnhanced));
     }
 
     public void Execute()
     {
-        // stay in this state until the controller reports it's finished
-        if (!attack.IsRunning) earth.ChooseNextState();
+        if (done) earth.ChooseNextState();
     }
 
     public void Exit()
     {
-        Debug.Log("Exiting Jupiter_CeilingAttack.");
+        if (routine != null) earth.StopCoroutine(routine);
+        routine = null;
+        earth.SetAnim(null);
+        Debug.Log("Exiting Earth_CeilingAttack.");
+    }
+
+    IEnumerator Run(bool enhanced)
+    {
+        yield return earth.WaitForAnim(Earth_Boss.AnimCry, earth.cryTearsFrame, 6f);
+        attack.StartAttack(enhanced);
+
+        while (attack.IsRunning) yield return null;
+        yield return earth.WaitForAnim(Earth_Boss.AnimCry, 0.98f, 6f); // let her finish crying
+
+        routine = null;
+        done = true;
     }
 }

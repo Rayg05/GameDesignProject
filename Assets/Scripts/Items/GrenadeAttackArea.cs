@@ -29,6 +29,10 @@ public class GrenadeAttackArea : MonoBehaviour
 
         foreach (Collider2D hit in Physics2D.OverlapCircleAll(transform.position, radius, hitLayers))
         {
+            // Earth's water clouds in the blast burst.
+            Earth_WaterDroplet cloud = hit.GetComponentInParent<Earth_WaterDroplet>();
+            if (cloud != null) { cloud.Pop(); continue; }
+
             BossHealth boss = hit.GetComponentInParent<BossHealth>();
             if (boss == null) continue;
 

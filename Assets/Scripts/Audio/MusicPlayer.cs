@@ -9,6 +9,7 @@ public class MusicPlayer : MonoBehaviour
     private MusicLibrary library;
     private AudioSource source;
     private Coroutine fade;
+    private static MusicPlayer instance;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.BeforeSceneLoad)]
     private static void Init()
@@ -19,6 +20,7 @@ public class MusicPlayer : MonoBehaviour
         GameObject go = new GameObject("MusicPlayer");
         DontDestroyOnLoad(go);
         MusicPlayer player = go.AddComponent<MusicPlayer>();
+        instance = player;
         player.library = library;
 
         player.source = go.AddComponent<AudioSource>();
@@ -26,6 +28,21 @@ public class MusicPlayer : MonoBehaviour
         player.source.playOnAwake = false;
         player.source.spatialBlend = 0f; // 2D, same volume wherever the camera is
         player.source.volume = 0f;
+    }
+
+    // One-off tracks: cut the scene music and play this once (no loop). The next scene's track takes over as usual.
+    public static void PlayBossDefeat() { if (instance != null) instance.PlayOnce(instance.library.bossDefeatClip); }
+    public static void PlayWin() { if (instance != null) instance.PlayOnce(instance.library.winClip); }
+
+    private void PlayOnce(AudioClip clip)
+    {
+        if (clip == null) return;
+        if (fade != null) { StopCoroutine(fade); fade = null; }
+        source.Stop();
+        source.clip = clip;
+        source.loop = false;
+        source.volume = library.volume;
+        source.Play();
     }
 
     private void OnEnable() => SceneManager.sceneLoaded += OnSceneLoaded;
@@ -60,6 +77,7 @@ public class MusicPlayer : MonoBehaviour
         }
 
         source.clip = clip;
+        source.loop = true; // scene tracks loop (one-off tracks turn this off)
         source.volume = 0f;
         if (clip == null)
         {

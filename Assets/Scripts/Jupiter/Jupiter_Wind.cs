@@ -26,6 +26,7 @@ public class Jupiter_Wind : IState {
         }
 
         direction = Random.value < 0.5f ? -1f : 1f;
+        WindScreenEffect.Play(direction);
         Debug.Log("Wind blowing " + (direction > 0 ? "right" : "left") + " for " + jupiter.windDuration + "s.");
     }
 
@@ -38,6 +39,7 @@ public class Jupiter_Wind : IState {
     public void Exit() {
         // Always stop the wind, even if the state is interrupted.
         if (player != null) player.SetExternalPush(0f);
+        WindScreenEffect.Stop();
         Debug.Log("Exiting Jupiter_Wind.");
     }
 }

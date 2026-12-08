@@ -1,15 +1,11 @@
 using System.Collections;
 using UnityEngine;
 
-// A vine shot straight out from Earth in one direction (teleport attack): a faint line shows its path,
-// then it extends, holds, retracts, and destroys itself.
-// Built entirely in code (placeholder art), so no prefab is needed.
+// The hitbox of one spike from Earth's teleport burst. It has no art of its own: the spikes are drawn
+// by her TPAttack animation, and this invisible box grows, holds and shrinks in time with them.
+// warnTime is an optional delay before it grows (0 = right away; the clip's wind-up is the warning).
 public class Earth_RadialVine : MonoBehaviour {
-    static readonly Color warnColor = new Color(0.6f, 1f, 0.3f);
-    static readonly Color vineColor = new Color(0.2f, 0.75f, 0.25f);
-
     float length, width, warnTime, extendTime, holdTime;
-    SpriteRenderer sr;
     BoxCollider2D col;
 
     public static Earth_RadialVine Spawn(Vector2 origin, float angleDegrees, float length, float width, float damage,
@@ -25,11 +21,7 @@ public class Earth_RadialVine : MonoBehaviour {
         vine.extendTime = extendTime;
         vine.holdTime = holdTime;
 
-        // Sprite pivot is at the left edge, so scaling X extends the vine outward from Earth.
-        vine.sr = go.AddComponent<SpriteRenderer>();
-        vine.sr.sprite = Earth_Placeholders.SquareLeftPivot;
-        vine.sr.sortingOrder = 2;
-
+        // The box starts at Earth and reaches outward, so scaling X extends it.
         vine.col = go.AddComponent<BoxCollider2D>();
         vine.col.isTrigger = true;
         vine.col.size = Vector2.one;
@@ -41,17 +33,9 @@ public class Earth_RadialVine : MonoBehaviour {
     }
 
     IEnumerator Start() {
-        // Telegraph: a thin, faint, flickering line along the full path.
-        for (float t = 0f; t < warnTime; t += Time.deltaTime) {
-            Color c = warnColor;
-            c.a = 0.25f + 0.2f * Mathf.Sin(t * 30f);
-            sr.color = c;
-            SetSize(length, width * 0.25f);
-            yield return null;
-        }
+        if (warnTime > 0f) yield return new WaitForSeconds(warnTime);
 
         // Extend
-        sr.color = vineColor;
         col.enabled = true;
         for (float t = 0f; t < extendTime; t += Time.deltaTime) {
             SetSize(Mathf.Lerp(0.05f, length, t / extendTime), width);

@@ -18,7 +18,6 @@ public class Earth_WaterCloud : IState {
 
     public void Enter() {
         Debug.Log("Entering Earth_WaterCloud." + (earth.IsEnhanced ? " (ENHANCED)" : ""));
-        earth.PlayAnim("Water");
         routine = earth.StartCoroutine(Run());
     }
 
@@ -52,12 +51,12 @@ public class Earth_WaterCloud : IState {
             }
 
             earth.FaceTarget();
-            earth.PlayAnim("Water");
-            yield return earth.WaitForAnim("Water", 0.6f, 1f);   // spray at the blow frame
+            earth.SetAnim(Earth_Boss.AnimBlow);
+            yield return earth.WaitForAnim(Earth_Boss.AnimBlow, 0.6f);   // spray at the blow frame
 
             lastSprayDone = Spray(cloudScale, cloudLifetime);
 
-            yield return earth.WaitForAnim("Water", 0.95f, 3f);  // let the blow finish
+            yield return earth.WaitForAnim(Earth_Boss.AnimBlow, 0.95f);  // let the blow finish
         }
 
         yield return new WaitForSeconds(lastSprayDone + earth.condenseTime + 0.3f);

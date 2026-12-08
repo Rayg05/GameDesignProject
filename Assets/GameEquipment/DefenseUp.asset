@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: DefenseUp
   m_EditorClassIdentifier: Assembly-CSharp::EquipmentData
   displayName: Bulwark
-  description: Increase defense for a short duration.
+  description: If you ever feel hopeless in battle, use the bulwark to gain added padding (confidence not included).
   icon: {fileID: -7243906165378231766, guid: 801f82e4eae4ba647b531a0562149924, type: 3}
   slotType: 1
   keybind: Q
-  unlockedByDefault: 1
+  unlockedByDefault: 0

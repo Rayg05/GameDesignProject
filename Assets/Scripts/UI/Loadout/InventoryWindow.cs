@@ -63,10 +63,9 @@ public class InventoryWindow : MonoBehaviour
 
     private void Update()
     {
-        // also closes if the Neptune conversation ends while it's open 
-        
-        if (isOpen && (Input.GetKeyDown(KeyCode.Escape) || !InventoryGate.CanOpen))
-        //if (isOpen && (Input.GetKeyDown(KeyCode.Escape) || !CanOpenNow))///////////REPLACE IF STATEMENT WITH THIS COMMENTED OUT ONE ABOVE BEFORE SUBMISSION
+        // Talking to Neptune is only needed to OPEN it; opening ends the conversation, so it stays
+        // open until Escape (or the inventory key again).
+        if (isOpen && Input.GetKeyDown(KeyCode.Escape))
         {  
             SetOpen(false);
         }
@@ -84,7 +83,13 @@ public class InventoryWindow : MonoBehaviour
         panel.SetActive(open);
         Time.timeScale = open ? 0f : 1f;
         SetStaticOpen(open);
-        if (open) Refresh();
+        if (open)
+        {
+            // Close Neptune's dialogue box so he isn't left on screen and the box can't sit over
+            // the inventory and catch the clicks meant for the items.
+            NPC.EndActiveDialogue();
+            Refresh();
+        }
     }
 
     private static void SetStaticOpen(bool open)

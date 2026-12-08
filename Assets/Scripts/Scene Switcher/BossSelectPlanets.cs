@@ -19,6 +19,13 @@ public class BossSelectPlanets : MonoBehaviour
     [SerializeField] TextMeshProUGUI nameLabel;
     [SerializeField] float glideSpeed = 4f;   // how fast the camera moves to a newly picked planet
 
+    [Header("No loadout warning")]
+    [SerializeField] string noLoadoutMessage = "No loadout equipped";
+    [SerializeField] Color errorColor = new Color(0.8f, 0.1f, 0.1f, 0.9f); // banner background
+    [SerializeField] float errorDuration = 2f;
+    GameObject errorBanner;
+    float errorShownTime;
+
     int index;
     float inputUnlockTime;
     bool gliding;
@@ -30,12 +37,14 @@ public class BossSelectPlanets : MonoBehaviour
 
         GameObject hint = KeyHintBar.Create("Boss Select Controls", ("A / D", "Choose Planet"), ("E", "Start"), ("ESC", "Exit"));
         hint.SetActive(true);
+        errorBanner = KeyHintBar.CreateWarning("No Loadout Warning", noLoadoutMessage, errorColor);
 
         nameLabel.rectTransform.anchoredPosition += new Vector2(0f, -150f);
     }
 
     void Update()
     {
+        UpdateWarning();
         if (SceneFader.IsTransitioning || Time.time < inputUnlockTime) return;
 
         if (Input.GetKeyDown(KeyCode.Escape)) SceneFader.LoadScene("HubWorld");
@@ -83,9 +92,24 @@ public class BossSelectPlanets : MonoBehaviour
     void SelectPlanet()
     {
         PlanetEntry entry = planets[index];
-        if (!Loadout.HasAnyEquipped()) return;
+        if (!Loadout.HasAnyEquipped())
+        {
+            // Can't fight a boss empty-handed.
+            errorBanner.SetActive(true);
+            errorShownTime = Time.unscaledTime;
+            return;
+        }
 
         if (Application.CanStreamedLevelBeLoaded(entry.sceneName))
             SceneFader.LoadScene(entry.sceneName);
+    }
+
+    // Pop the warning in so it catches the eye, hide it once its time is up.
+    void UpdateWarning()
+    {
+        if (errorBanner == null || !errorBanner.activeSelf) return;
+        float t = Mathf.Clamp01((Time.unscaledTime - errorShownTime) / 0.15f);
+        errorBanner.transform.GetChild(0).localScale = Vector3.one * Mathf.Lerp(1.25f, 1f, t);
+        if (Time.unscaledTime >= errorShownTime + errorDuration) errorBanner.SetActive(false);
     }
 }

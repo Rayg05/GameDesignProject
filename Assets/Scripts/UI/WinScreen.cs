@@ -29,6 +29,7 @@ public class WinScreen : MonoBehaviour
         if (instance != null) return;
         GameObject go = new GameObject("WinScreen");
         instance = go.AddComponent<WinScreen>();
+        MusicPlayer.PlayWin(); // plays once
         instance.Build();
         instance.StartCoroutine(instance.Play());
     }

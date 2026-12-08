@@ -30,7 +30,7 @@ public class HUD : MonoBehaviour
     [SerializeField] private float glowPulseSpeed = 4f;
 
     [Header("Debug")]
-    [SerializeField] private bool debugKeys = true; // O = damage, P = heal
+    [SerializeField] private bool debugKeys = false; // testing only: O = damage, P = heal
     [SerializeField] private float debugAmount = 20f;
 
     private Health target;

@@ -4,7 +4,7 @@ public class Projectile_Weapon : MonoBehaviour
 {
     [SerializeField] private int numOfShots = 15;
     [SerializeField] private float reloadCooldown = 10f;
-    [SerializeField] private float bulletSpeed = 50f;
+    [SerializeField] private float bulletSpeed = 80f;
     [SerializeField] private float fireRate = 0.15f;
     [SerializeField] private float bulletLifetime = 2f;
     [SerializeField] private GameObject[] projectilePrefabs;
@@ -20,6 +20,24 @@ public class Projectile_Weapon : MonoBehaviour
     private float reloadTimer;
     private float nextFireTime;
     private Camera cam;
+
+    // For the HUD ammo counter (CircleSlot): the gun in the current scene and its ammo.
+    public static Projectile_Weapon Active { get; private set; }
+    public EquipmentData Data => projectileWeapon;
+    public int CurrentAmmo => currentAmmo;
+    public int MaxAmmo => numOfShots;
+    public bool IsReloading => isReloading;
+
+    void Awake()
+    {
+        Active = this;
+        currentAmmo = numOfShots;
+    }
+
+    void OnDestroy()
+    {
+        if (Active == this) Active = null;
+    }
 
     void Start()
     {

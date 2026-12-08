@@ -392,10 +392,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Pluto
       objectReference: {fileID: 0}
-    - target: {fileID: 2974347782935590562, guid: ad4af34d8d483a745bf3290c52f7b6be, type: 3}
-      propertyPath: attackSpeed
-      value: 1
-      objectReference: {fileID: 0}
     - target: {fileID: 3665634787247887953, guid: ad4af34d8d483a745bf3290c52f7b6be, type: 3}
       propertyPath: dash
       value: 
