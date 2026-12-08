@@ -16,7 +16,8 @@ MonoBehaviour:
   npcPortrait: {fileID: 0}
   dialogueBox: {fileID: 0}
   dialogueLines:
-  - "[PLACEHOLDER] Jupiter defeat dialogue, line 1."
-  - "[PLACEHOLDER] Line 2."
+  - I think you'd make a mighty fine planet Plut.
+  - If Earth is who you seek, I cannot be the one to stop you.
+  - What are you waiting for? Go!
   typingSpeed: 0.04
   allowsInventory: 0

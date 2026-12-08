@@ -16,7 +16,7 @@ MonoBehaviour:
   npcPortrait: {fileID: 0}
   dialogueBox: {fileID: 0}
   dialogueLines:
-  - "[PLACEHOLDER] Jupiter second-meeting intro, line 1."
-  - "[PLACEHOLDER] Line 2."
+  - Heya Plut.
+  - I don't wanna bother you too much, just good luck.
   typingSpeed: 0.04
   allowsInventory: 0

@@ -16,7 +16,10 @@ MonoBehaviour:
   npcPortrait: {fileID: 0}
   dialogueBox: {fileID: 0}
   dialogueLines:
-  - "[PLACEHOLDER] Saturn defeat dialogue, line 1."
-  - "[PLACEHOLDER] Line 2."
+  - ...
+  - My exuberance was undeserved.
+  - I see now with mine own eyes how you've prepared.
+  - You may not be powerful enough for Earth yet, but I see in you a great light.
+  - Maybe next we meet, you'll shine like a star too.
   typingSpeed: 0.04
   allowsInventory: 0

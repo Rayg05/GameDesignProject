@@ -16,7 +16,9 @@ MonoBehaviour:
   npcPortrait: {fileID: 0}
   dialogueBox: {fileID: 0}
   dialogueLines:
-  - "[PLACEHOLDER] Saturn second-meeting intro, line 1."
-  - "[PLACEHOLDER] Line 2."
+  - I don't do encores.
+  - But maybe...
+  - ...Maybe I can make an exception just this once.
+  - You were so fun the first time!
   typingSpeed: 0.04
   allowsInventory: 0

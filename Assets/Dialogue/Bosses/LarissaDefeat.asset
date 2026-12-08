@@ -16,7 +16,7 @@ MonoBehaviour:
   npcPortrait: {fileID: 0}
   dialogueBox: {fileID: 0}
   dialogueLines:
-  - "[PLACEHOLDER] Larissa defeat dialogue, line 1."
-  - "[PLACEHOLDER] Line 2."
+  - I see you have learned a lot!
+  - I have faith in your journey, Pluto!
   typingSpeed: 0.04
   allowsInventory: 0

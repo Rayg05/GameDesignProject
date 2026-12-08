@@ -16,7 +16,12 @@ MonoBehaviour:
   npcPortrait: {fileID: 0}
   dialogueBox: {fileID: 0}
   dialogueLines:
-  - "[PLACEHOLDER] Jupiter first-meeting intro, line 1."
-  - "[PLACEHOLDER] Line 2."
+  - Heya Plut.
+  - Saturn told me what you've been doing.
+  - I think its cool.
+  - I can't let you get to Earth that quick though.
+  - Mars is slacking around somewhere, so I'm 'sposed to be your final challenge or something.
+  - ...
+  - Just try to dodge everything.
   typingSpeed: 0.04
   allowsInventory: 0

@@ -358,7 +358,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Basic_Movement2
   moveSpeed: 26
-  jumpHeight: 18
+  jumpHeight: 23
   timeToApex: 0.35
   fallGravityMultiplier: 2.5
   jumpCutMultiplier: 0.4
@@ -380,6 +380,7 @@ MonoBehaviour:
   dashSpeed: 140
   dashDuration: 0.2
   dashCooldown: 4
+  hitBounceHeight: 8
 --- !u!50 &6328211481800048188
 Rigidbody2D:
   serializedVersion: 5

@@ -16,7 +16,17 @@ MonoBehaviour:
   npcPortrait: {fileID: 0}
   dialogueBox: {fileID: 0}
   dialogueLines:
-  - "[PLACEHOLDER] Earth defeat dialogue, line 1."
-  - "[PLACEHOLDER] Line 2."
+  - Pluto...
+  - ...
+  - Pluto.
+  - I am sorry I made you go through all of that.
+  - Luna made me act irrationally, but that's inexcusable.
+  - I'll talk with my humans, and they'll for sure see you to your old status again.
+  - You arer enough for us.
+  - Me.
+  - Luna.
+  - My humans.
+  - The planets.
+  - And even to Sol.
   typingSpeed: 0.04
   allowsInventory: 0

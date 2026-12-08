@@ -16,7 +16,7 @@ MonoBehaviour:
   npcPortrait: {fileID: 0}
   dialogueBox: {fileID: 0}
   dialogueLines:
-  - "[PLACEHOLDER] Larissa second-meeting intro, line 1."
-  - "[PLACEHOLDER] Line 2."
+  - That was a good attempt the first try, but I know you can do better!
+  - Let's try again!
   typingSpeed: 0.04
   allowsInventory: 0

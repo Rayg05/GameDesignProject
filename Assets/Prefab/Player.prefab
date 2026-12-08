@@ -324,7 +324,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Basic_Movement2
   moveSpeed: 26
-  jumpHeight: 18
+  jumpHeight: 23
   timeToApex: 0.35
   fallGravityMultiplier: 2.5
   jumpCutMultiplier: 0.4
@@ -342,10 +342,11 @@ MonoBehaviour:
     m_Bits: 64
   groundCheckRadius: 0.1
   platformDropTime: 0.3
-  dash: {fileID: 0}
+  dash: {fileID: 11400000, guid: ddff4c7e1d4c0a34098364163ae89fe4, type: 2}
   dashSpeed: 140
   dashDuration: 0.2
   dashCooldown: 4
+  hitBounceHeight: 8
 --- !u!50 &1148066068047337554
 Rigidbody2D:
   serializedVersion: 5
@@ -454,7 +455,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::JabAttack
   jabWeapon: {fileID: 11400000, guid: 02fa3ec703aba52478452b2ade516dca, type: 2}
-  attackSpeed: 0.2
+  attackSpeed: 1.75
 --- !u!114 &421166142908128660
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -477,8 +478,8 @@ MonoBehaviour:
   shakeMagnitude: 0.3
   returnToHubOnDeath: 1
   returnSceneName: HubWorld
-  returnDelay: 2
-  deathAnimTime: 30
+  returnDelay: 5
+  deathAnimTime: 5
 --- !u!114 &3616376306847432278
 MonoBehaviour:
   m_ObjectHideFlags: 0

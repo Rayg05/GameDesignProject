@@ -49,6 +49,8 @@ public abstract class Boss : MonoBehaviour {
 
         // Talk first, and start the fight when the dialogue is done.
         if (intro != null) {
+            // Frame the player and boss above the dialogue box while they talk.
+            if (CameraFollow.Instance != null) CameraFollow.Instance.FrameIntro(transform);
             BossIntroDialogue.Play(intro, BeginFight);
         } else {
             BeginFight();
@@ -56,6 +58,8 @@ public abstract class Boss : MonoBehaviour {
     }
 
     void BeginFight() {
+        // Camera glides from the intro shot back to following the player.
+        if (CameraFollow.Instance != null) CameraFollow.Instance.EndIntro();
         FightStarted = true;
         state_machine.ChangeState(GetStartState());
     }

@@ -5,9 +5,9 @@ public class Earth_Vine : MonoBehaviour
 {
     static readonly Color glowColor = new Color(0.6f, 1f, 0.3f);
 
-    const float SpriteNativeHeight = 13f;
-    const float SpawnYOffset = 0.5f;
-    const float ColliderHeightTrim = 4f;
+    const float SpriteNativeHeight = 19.5f;   // Vine.png: art is 19.5 units tall at ppu 100, pivot set at its base
+    const float SpawnYOffset = 0f;            // pivot is at the vine's base, so it sits right on the floor
+    const float ColliderHeightTrim = 1.5f;    // leave the thin tip out of the hitbox
     static float ColliderHeight { get { return Mathf.Max(0.05f, SpriteNativeHeight - ColliderHeightTrim); } }
 
     float width, height, warnTime, growTime, holdTime;

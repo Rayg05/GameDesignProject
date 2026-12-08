@@ -16,7 +16,9 @@ MonoBehaviour:
   npcPortrait: {fileID: 0}
   dialogueBox: {fileID: 0}
   dialogueLines:
-  - "[PLACEHOLDER] Uranus defeat dialogue, line 1."
-  - "[PLACEHOLDER] Line 2."
+  - I see I was mistaken.
+  - I'm sorry, Pluto, I truly am.
+  - I retract my earlier claims, and wish to see you succeed.
+  - It would be nice to have someone of your caliber amongst us.
   typingSpeed: 0.04
   allowsInventory: 0

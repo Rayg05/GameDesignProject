@@ -16,7 +16,10 @@ MonoBehaviour:
   npcPortrait: {fileID: 0}
   dialogueBox: {fileID: 0}
   dialogueLines:
-  - "[PLACEHOLDER] Earth second-meeting intro, line 1."
-  - "[PLACEHOLDER] Line 2."
+  - Why did you come again?
+  - I don't want to continue this anymore...
+  - ...
+  - Yes Luna...
+  - I'll do it all again.
   typingSpeed: 0.04
   allowsInventory: 0
