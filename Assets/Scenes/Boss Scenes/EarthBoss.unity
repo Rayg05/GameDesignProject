@@ -2229,7 +2229,7 @@ MonoBehaviour:
   maxY: 10
   minY: -10
   hitShakeDuration: 1
-  hitShakeMagnitude: 5
+  hitShakeMagnitude: 1.2
   clampViewToBounds: 0
   viewBoundsMin: {x: -50, y: -30}
   viewBoundsMax: {x: 50, y: 30}
