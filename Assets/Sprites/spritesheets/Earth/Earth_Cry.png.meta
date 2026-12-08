@@ -1,0 +1,1549 @@
+fileFormatVersion: 2
+guid: afeb239fafc647128250c624243b13a0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 2972384577811053732
+    second: Earth_Cry_0
+  - first:
+      213: 2876136288469022806
+    second: Earth_Cry_1
+  - first:
+      213: 2340493535487211459
+    second: Earth_Cry_2
+  - first:
+      213: 2825616872593100558
+    second: Earth_Cry_3
+  - first:
+      213: 4223153971295058656
+    second: Earth_Cry_4
+  - first:
+      213: 3750761544552011939
+    second: Earth_Cry_5
+  - first:
+      213: 207845824979924574
+    second: Earth_Cry_6
+  - first:
+      213: 1474053838591271081
+    second: Earth_Cry_7
+  - first:
+      213: 770053968970878002
+    second: Earth_Cry_8
+  - first:
+      213: 2741963757355624104
+    second: Earth_Cry_9
+  - first:
+      213: 3309578255441093750
+    second: Earth_Cry_10
+  - first:
+      213: 1072784940451545838
+    second: Earth_Cry_11
+  - first:
+      213: 2201013572484536303
+    second: Earth_Cry_12
+  - first:
+      213: 1034282226677962141
+    second: Earth_Cry_13
+  - first:
+      213: 1019442185958185281
+    second: Earth_Cry_14
+  - first:
+      213: 4329990196352330291
+    second: Earth_Cry_15
+  - first:
+      213: 209810550007211767
+    second: Earth_Cry_16
+  - first:
+      213: 1434700582132876761
+    second: Earth_Cry_17
+  - first:
+      213: 2901896517866640684
+    second: Earth_Cry_18
+  - first:
+      213: 880473406103394373
+    second: Earth_Cry_19
+  - first:
+      213: 690041514712456383
+    second: Earth_Cry_20
+  - first:
+      213: 2951568859520959500
+    second: Earth_Cry_21
+  - first:
+      213: 2805045480278353267
+    second: Earth_Cry_22
+  - first:
+      213: 2906842383345057393
+    second: Earth_Cry_23
+  - first:
+      213: 4251482080367202015
+    second: Earth_Cry_24
+  - first:
+      213: 913504301994301788
+    second: Earth_Cry_25
+  - first:
+      213: 799376312934001970
+    second: Earth_Cry_26
+  - first:
+      213: 736342310309077757
+    second: Earth_Cry_27
+  - first:
+      213: 1223619071416807018
+    second: Earth_Cry_28
+  - first:
+      213: 2038449587921067158
+    second: Earth_Cry_29
+  - first:
+      213: 634606506666879122
+    second: Earth_Cry_30
+  - first:
+      213: 2929200641899557015
+    second: Earth_Cry_31
+  - first:
+      213: 600381156546427992
+    second: Earth_Cry_32
+  - first:
+      213: 1138488005393378981
+    second: Earth_Cry_33
+  - first:
+      213: 2931898191865631429
+    second: Earth_Cry_34
+  - first:
+      213: 1422177983620578727
+    second: Earth_Cry_35
+  - first:
+      213: 2338731728989257870
+    second: Earth_Cry_36
+  - first:
+      213: 986750962003182823
+    second: Earth_Cry_37
+  - first:
+      213: 3109835614379490570
+    second: Earth_Cry_38
+  - first:
+      213: 2203735647603680545
+    second: Earth_Cry_39
+  - first:
+      213: 481473715564989633
+    second: Earth_Cry_40
+  - first:
+      213: 3825210872775725195
+    second: Earth_Cry_41
+  - first:
+      213: 1908354861028808558
+    second: Earth_Cry_42
+  - first:
+      213: 3905648624897613982
+    second: Earth_Cry_43
+  - first:
+      213: 4327001029450313230
+    second: Earth_Cry_44
+  - first:
+      213: 1765156781099857184
+    second: Earth_Cry_45
+  - first:
+      213: 1002289614195154758
+    second: Earth_Cry_46
+  - first:
+      213: 3198934283678156418
+    second: Earth_Cry_47
+  - first:
+      213: 1076247032924801407
+    second: Earth_Cry_48
+  - first:
+      213: 3864970335246364426
+    second: Earth_Cry_49
+  - first:
+      213: 581901247380402525
+    second: Earth_Cry_50
+  - first:
+      213: 3268677183426820008
+    second: Earth_Cry_51
+  - first:
+      213: 1009999246775753633
+    second: Earth_Cry_52
+  - first:
+      213: 1683365500656973946
+    second: Earth_Cry_53
+  - first:
+      213: 1629047222480075753
+    second: Earth_Cry_54
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 16384
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Earth_Cry_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 12000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8496a06913c9aab70800000000000000
+      internalID: 2972384577811053732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_1
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 12000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e704e468a026bf90800000000000000
+      internalID: 2876136288469022806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_2
+      rect:
+        serializedVersion: 2
+        x: 3000
+        y: 12000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4bff27c158f895d00800000000000000
+      internalID: 2340493535487211459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_3
+      rect:
+        serializedVersion: 2
+        x: 4500
+        y: 12000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d46214df4486db60800000000000000
+      internalID: 2825616872593100558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_4
+      rect:
+        serializedVersion: 2
+        x: 6000
+        y: 12000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8d2ba9ee4bd38160800000000000000
+      internalID: 4223153971295058656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_5
+      rect:
+        serializedVersion: 2
+        x: 7500
+        y: 12000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21550806a56946070800000000000000
+      internalID: 3750761544552011939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_6
+      rect:
+        serializedVersion: 2
+        x: 9000
+        y: 12000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8be4dcfa961d7c260800000000000000
+      internalID: 207845824979924574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_7
+      rect:
+        serializedVersion: 2
+        x: 10500
+        y: 12000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa23a8ec50ccf2830800000000000000
+      internalID: 1474053838591271081
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 10000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5a3e1be67a7ef120800000000000000
+      internalID: 770053968970878002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_9
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 10000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 982bb2fcebdfd5800800000000000000
+      internalID: 2741963757355624104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_10
+      rect:
+        serializedVersion: 2
+        x: 3000
+        y: 10000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcfeb90583fc09260800000000000000
+      internalID: 3309578255441093750
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_11
+      rect:
+        serializedVersion: 2
+        x: 4500
+        y: 10000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6edab0672ff8fb940800000000000000
+      internalID: 1072784940451545838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_12
+      rect:
+        serializedVersion: 2
+        x: 6000
+        y: 10000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d551007c8b5b12580800000000000000
+      internalID: 2201013572484536303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_13
+      rect:
+        serializedVersion: 2
+        x: 7500
+        y: 10000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd05e8f902cd59620800000000000000
+      internalID: 1034282226677962141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_14
+      rect:
+        serializedVersion: 2
+        x: 9000
+        y: 10000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05d34ab40608bed30800000000000000
+      internalID: 1019442185958185281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_15
+      rect:
+        serializedVersion: 2
+        x: 10500
+        y: 10000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1293ba93a43bc39e0800000000000000
+      internalID: 4329990196352330291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 8000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50b540cbb1bea5ee0800000000000000
+      internalID: 209810550007211767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_17
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 8000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b157bd1d56791b4d0800000000000000
+      internalID: 1434700582132876761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_18
+      rect:
+        serializedVersion: 2
+        x: 3000
+        y: 8000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cf4e16a663176e70800000000000000
+      internalID: 2901896517866640684
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_19
+      rect:
+        serializedVersion: 2
+        x: 4500
+        y: 8000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 15ff5842f82d4b630800000000000000
+      internalID: 880473406103394373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_20
+      rect:
+        serializedVersion: 2
+        x: 6000
+        y: 8000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b128cccf13944940800000000000000
+      internalID: 690041514712456383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_21
+      rect:
+        serializedVersion: 2
+        x: 7500
+        y: 8000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c57cb605b65e812a0800000000000000
+      internalID: 2951568859520959500
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_22
+      rect:
+        serializedVersion: 2
+        x: 9000
+        y: 8000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3126d1f5a3c106eb0800000000000000
+      internalID: 2805045480278353267
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_23
+      rect:
+        serializedVersion: 2
+        x: 10500
+        y: 8000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6523ea5edf68b7a40800000000000000
+      internalID: 2906842383345057393
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 6000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5df00bb285431ed60800000000000000
+      internalID: 4251482080367202015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_25
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 6000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 772c530ea880bb3a0800000000000000
+      internalID: 913504301994301788
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_26
+      rect:
+        serializedVersion: 2
+        x: 3000
+        y: 6000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5818002981ff24560800000000000000
+      internalID: 799376312934001970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_27
+      rect:
+        serializedVersion: 2
+        x: 4500
+        y: 6000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc438ba706ebbc440800000000000000
+      internalID: 736342310309077757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_28
+      rect:
+        serializedVersion: 2
+        x: 6000
+        y: 6000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80c1dd86ae9d7dc80800000000000000
+      internalID: 1223619071416807018
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_29
+      rect:
+        serializedVersion: 2
+        x: 7500
+        y: 6000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 261125ecce1295010800000000000000
+      internalID: 2038449587921067158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_30
+      rect:
+        serializedVersion: 2
+        x: 9000
+        y: 6000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b3f6a860ab93daa0800000000000000
+      internalID: 634606506666879122
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_31
+      rect:
+        serializedVersion: 2
+        x: 10500
+        y: 6000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c62bf0ecfbeb551c0800000000000000
+      internalID: 2929200641899557015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 4000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac6d16880633d71c0800000000000000
+      internalID: 600381156546427992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_33
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 4000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae6eaa087d2a2f450800000000000000
+      internalID: 1138488005393378981
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_34
+      rect:
+        serializedVersion: 2
+        x: 3000
+        y: 4000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abec7b8998532dae0800000000000000
+      internalID: 2931898191865631429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_35
+      rect:
+        serializedVersion: 2
+        x: 4500
+        y: 4000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b00db965e226c0310800000000000000
+      internalID: 1422177983620578727
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_36
+      rect:
+        serializedVersion: 2
+        x: 6000
+        y: 4000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07465ef8f95448100800000000000000
+      internalID: 2338731728989257870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_37
+      rect:
+        serializedVersion: 2
+        x: 7500
+        y: 4000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80fc4b6513d844190800000000000000
+      internalID: 986750962003182823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_38
+      rect:
+        serializedVersion: 2
+        x: 9000
+        y: 4000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa62f770d53187010800000000000000
+      internalID: 3109835614379490570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_39
+      rect:
+        serializedVersion: 2
+        x: 10500
+        y: 4000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 928ea46f367f47180800000000000000
+      internalID: 2203735647603680545
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 2000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8245eba3cebbc7640800000000000000
+      internalID: 481473715564989633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_41
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 2000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8a3b367f166949d0800000000000000
+      internalID: 3825210872775725195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_42
+      rect:
+        serializedVersion: 2
+        x: 3000
+        y: 2000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18c160e1c3fda4620800000000000000
+      internalID: 1908354861028808558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_43
+      rect:
+        serializedVersion: 2
+        x: 4500
+        y: 2000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc9a214c268b9ece0800000000000000
+      internalID: 3905648624897613982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_44
+      rect:
+        serializedVersion: 2
+        x: 6000
+        y: 2000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d16548903a2bf03a0800000000000000
+      internalID: 4327001029450313230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_45
+      rect:
+        serializedVersion: 2
+        x: 7500
+        y: 2000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 243c1f885c1309880800000000000000
+      internalID: 1765156781099857184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_46
+      rect:
+        serializedVersion: 2
+        x: 9000
+        y: 2000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa2e5e23c7e3d3730800000000000000
+      internalID: 1002289614195154758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_47
+      rect:
+        serializedVersion: 2
+        x: 10500
+        y: 2000
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c118ccbc586a11a50800000000000000
+      internalID: 3198934283678156418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dfd8d70c1c6a9a50800000000000000
+      internalID: 1076247032924801407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_49
+      rect:
+        serializedVersion: 2
+        x: 1500
+        y: 0
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7569129f80fbceda0800000000000000
+      internalID: 3864970335246364426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_50
+      rect:
+        serializedVersion: 2
+        x: 3000
+        y: 0
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b465aa95c6214ef50800000000000000
+      internalID: 581901247380402525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_51
+      rect:
+        serializedVersion: 2
+        x: 4500
+        y: 0
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dd2ffed1296804d0800000000000000
+      internalID: 3268677183426820008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_52
+      rect:
+        serializedVersion: 2
+        x: 6000
+        y: 0
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03c34790e0aad52e0800000000000000
+      internalID: 1009999246775753633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_53
+      rect:
+        serializedVersion: 2
+        x: 7500
+        y: 0
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33f57ca21e81f8850800000000000000
+      internalID: 1683365500656973946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Earth_Cry_54
+      rect:
+        serializedVersion: 2
+        x: 9000
+        y: 0
+        width: 1500
+        height: 2000
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e050992aa30eab80800000000000000
+      internalID: 1629047222480075753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: b9ea783180fda884dbb32032504e79b5
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Earth_Cry_0: 2972384577811053732
+      Earth_Cry_1: 2876136288469022806
+      Earth_Cry_2: 2340493535487211459
+      Earth_Cry_3: 2825616872593100558
+      Earth_Cry_4: 4223153971295058656
+      Earth_Cry_5: 3750761544552011939
+      Earth_Cry_6: 207845824979924574
+      Earth_Cry_7: 1474053838591271081
+      Earth_Cry_8: 770053968970878002
+      Earth_Cry_9: 2741963757355624104
+      Earth_Cry_10: 3309578255441093750
+      Earth_Cry_11: 1072784940451545838
+      Earth_Cry_12: 2201013572484536303
+      Earth_Cry_13: 1034282226677962141
+      Earth_Cry_14: 1019442185958185281
+      Earth_Cry_15: 4329990196352330291
+      Earth_Cry_16: 209810550007211767
+      Earth_Cry_17: 1434700582132876761
+      Earth_Cry_18: 2901896517866640684
+      Earth_Cry_19: 880473406103394373
+      Earth_Cry_20: 690041514712456383
+      Earth_Cry_21: 2951568859520959500
+      Earth_Cry_22: 2805045480278353267
+      Earth_Cry_23: 2906842383345057393
+      Earth_Cry_24: 4251482080367202015
+      Earth_Cry_25: 913504301994301788
+      Earth_Cry_26: 799376312934001970
+      Earth_Cry_27: 736342310309077757
+      Earth_Cry_28: 1223619071416807018
+      Earth_Cry_29: 2038449587921067158
+      Earth_Cry_30: 634606506666879122
+      Earth_Cry_31: 2929200641899557015
+      Earth_Cry_32: 600381156546427992
+      Earth_Cry_33: 1138488005393378981
+      Earth_Cry_34: 2931898191865631429
+      Earth_Cry_35: 1422177983620578727
+      Earth_Cry_36: 2338731728989257870
+      Earth_Cry_37: 986750962003182823
+      Earth_Cry_38: 3109835614379490570
+      Earth_Cry_39: 2203735647603680545
+      Earth_Cry_40: 481473715564989633
+      Earth_Cry_41: 3825210872775725195
+      Earth_Cry_42: 1908354861028808558
+      Earth_Cry_43: 3905648624897613982
+      Earth_Cry_44: 4327001029450313230
+      Earth_Cry_45: 1765156781099857184
+      Earth_Cry_46: 1002289614195154758
+      Earth_Cry_47: 3198934283678156418
+      Earth_Cry_48: 1076247032924801407
+      Earth_Cry_49: 3864970335246364426
+      Earth_Cry_50: 581901247380402525
+      Earth_Cry_51: 3268677183426820008
+      Earth_Cry_52: 1009999246775753633
+      Earth_Cry_53: 1683365500656973946
+      Earth_Cry_54: 1629047222480075753
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

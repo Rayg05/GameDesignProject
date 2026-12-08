@@ -16,6 +16,8 @@ public class Earth_Boss : Boss
 
     [Header("Attack Damage")]
     public float radialVineDamage = 8f;
+    [Tooltip("Testing only: K drops Earth to half health.")]
+    public bool debugKeys = false;
     public float groundVineDamage = 12f;
 
     [Header("Enhanced Mode")]
@@ -35,6 +37,7 @@ public class Earth_Boss : Boss
     public float airMaxHeight = 14f;              // highest her feet can be above the floor
 
     [Header("Radial Vines (after each teleport)")]
+    [Range(0f, 1f)] public float cryTearsFrame = 0.27f;   // how far into the Cry clip the teardrops start (when she bursts into tears, frame 15 of 55)
     [Range(0f, 1f)] public float radialSpikeFrame = 0.45f; // how far into the TPAttack clip the vines fire (when the spikes burst out)
     public int radialVineCount = 8;               // evenly spaced directions
     public float radialVineLength = 12.5f;        // how far the spikes reach in the TPAttack art
@@ -109,7 +112,7 @@ public class Earth_Boss : Boss
             }
         };
 
-        gameObject.AddComponent<Earth_DebugKeys>();
+        if (debugKeys) gameObject.AddComponent<Earth_DebugKeys>();
         base.Awake();
     }
 
@@ -159,7 +162,8 @@ public class Earth_Boss : Boss
     public const string AnimTeleport = "Teleport"; // EarthTPStart: curls into her hair and flies off
     public const string AnimTPAttack = "TPAttack"; // EarthTPAttack: pops in from a puff, bursts spikes, flies off
     public const string AnimBlow = "Blow";         // EarthBlow: the water spray
-    static readonly string[] animBools = { AnimTeleport, AnimTPAttack, AnimBlow };
+    public const string AnimCry = "Cry";           // EarthCry: she sobs while teardrops fall from the ceiling
+    static readonly string[] animBools = { AnimTeleport, AnimTPAttack, AnimBlow, AnimCry };
 
     // Turns on exactly one animation bool (null = all off = Idle).
     public void SetAnim(string anim)
@@ -180,6 +184,7 @@ public class Earth_Boss : Boss
             case AnimTeleport: return "EarthTPStart";
             case AnimTPAttack: return "EarthTPAttack";
             case AnimBlow: return "EarthBlow";
+            case AnimCry: return "EarthCry";
             default: return "EarthIdle";
         }
     }

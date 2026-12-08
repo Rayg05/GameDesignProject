@@ -124,6 +124,31 @@ public class Earth_WaterDroplet : MonoBehaviour {
         return sr;
     }
 
+    bool popped;
+
+    // Burst by the player's bullets or a grenade: stops hurting at once and puffs away.
+    public void Pop() {
+        if (popped) return;
+        popped = true;
+        StopAllCoroutines(); // ends the fly/condense/linger routine
+        GetComponent<Collider2D>().enabled = false;
+        StartCoroutine(Burst());
+    }
+
+    IEnumerator Burst() {
+        const float time = 0.2f;
+        Vector3 startScale = transform.localScale;
+        Color drop = dropletArt.color, cloud = cloudArt.color;
+        for (float t = 0f; t < time; t += Time.deltaTime) {
+            float k = t / time;
+            transform.localScale = startScale * (1f + 0.3f * k);
+            dropletArt.color = new Color(drop.r, drop.g, drop.b, drop.a * (1f - k));
+            cloudArt.color = new Color(cloud.r, cloud.g, cloud.b, cloud.a * (1f - k));
+            yield return null;
+        }
+        Destroy(gameObject);
+    }
+
     IEnumerator Start() {
         // Fly out, slowing down as it arrives.
         for (float t = 0f; t < travelTime; t += Time.deltaTime) {

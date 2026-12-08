@@ -16,7 +16,7 @@ public class Basic_Movement2 : MonoBehaviour
     private Health playerHealth;
 
     [Header("Run")]
-    [SerializeField] private float moveSpeed = 10f;
+    [SerializeField] private float moveSpeed = 32f;
 
     [Header("Jump")]
     [SerializeField] private float jumpHeight = 7f;      // height of a full jump (space held the whole way up)

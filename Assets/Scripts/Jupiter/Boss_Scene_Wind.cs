@@ -9,6 +9,7 @@ public class Boss_Scene_Wind : MonoBehaviour
     float timer;
     float timer2 = 0f;
     float timeUntilEnable = 0;
+    bool blowing; // a gust is on (drives the on-screen wind effect)
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
@@ -18,6 +19,12 @@ public class Boss_Scene_Wind : MonoBehaviour
         
             
         if (player != null) player = player.GetComponentInParent<Basic_Movement2>();
+    }
+
+    void OnDisable()
+    {
+        blowing = false;
+        WindScreenEffect.Stop();
     }
 
     // Update is called once per frame
@@ -30,10 +37,13 @@ public class Boss_Scene_Wind : MonoBehaviour
             timer2 += Time.deltaTime;
             if (timer2 <= duration)
             {
+                if (!blowing) { blowing = true; WindScreenEffect.Play(direction); }
                 player.SetExternalPush(direction * strength);
             }
             else
             {
+                blowing = false;
+                WindScreenEffect.Stop();
                 player.SetExternalPush(direction / strength);
                 timer = 0;
                 timeUntilEnable = Random.Range(15, 31);

@@ -1670,7 +1670,7 @@ MonoBehaviour:
   goodIcon: {fileID: 7301928465012345671}
   criticalIcon: {fileID: 7301928465012346011}
   criticalThreshold: 0.2
-  debugKeys: 1
+  debugKeys: 0
   debugAmount: 20
 --- !u!1 &6866914338267029845
 GameObject:

@@ -1,6 +1,4 @@
 
-using Unity.AppUI.Core;
-using Unity.AppUI.UI;
 using UnityEngine;
 
 public class Hat_Projectile : MonoBehaviour

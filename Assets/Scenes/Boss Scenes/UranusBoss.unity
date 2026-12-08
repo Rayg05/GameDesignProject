@@ -1350,9 +1350,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::BossReward
   rewards:
-  - {fileID: 11400000, guid: 2a2c4ddd268f7d94f8b0d8cf9bfee0c3, type: 2}
-  - {fileID: 11400000, guid: a65180b267275c44cb5b0e9b79ba4373, type: 2}
-  - {fileID: 11400000, guid: 8669902dbe98191458b5f78d86ca63a0, type: 2}
+  - {fileID: 11400000, guid: ddff4c7e1d4c0a34098364163ae89fe4, type: 2}
+  - {fileID: 11400000, guid: fce75ea871050be4ebf6c5717f42936f, type: 2}
+  - {fileID: 11400000, guid: 5bf82a30c4ec3734599b9e64b8f5d52c, type: 2}
   bossHealth: {fileID: 5792595391559486564}
 --- !u!1001 &2036356756
 PrefabInstance:

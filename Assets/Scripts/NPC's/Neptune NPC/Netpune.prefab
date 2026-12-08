@@ -13,6 +13,7 @@ GameObject:
   - component: {fileID: 8253572144110726418}
   - component: {fileID: 4000572089664800138}
   - component: {fileID: -4256695094507719508}
+  - component: {fileID: 1938667972437078363}
   m_Layer: 0
   m_Name: Netpune
   m_TagString: Untagged
@@ -180,3 +181,19 @@ MonoBehaviour:
   dialogueText: {fileID: 0}
   nameText: {fileID: 0}
   portraitImage: {fileID: 0}
+--- !u!114 &1938667972437078363
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5110515629947937600}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 268612a1e100352ca67998c1ec8f8106, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::NeptuneBossNews
+  afterLarissa: {fileID: 11400000, guid: 0b0b00e8ecd1fea17164bd2c4d819cc5, type: 2}
+  afterSaturn: {fileID: 11400000, guid: e7817e56a4fe2d5fce3930c2acfb282c, type: 2}
+  afterUranus: {fileID: 11400000, guid: 326cd3a059da7e4fe132370566ed7e1a, type: 2}
+  afterJupiter: {fileID: 11400000, guid: 790451343111c2b297bea4ce8a0c80d2, type: 2}

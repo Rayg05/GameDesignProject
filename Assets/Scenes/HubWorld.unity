@@ -406,6 +406,10 @@ MonoBehaviour:
   clampViewToBounds: 1
   viewBoundsMin: {x: -36.29, y: -34.37}
   viewBoundsMax: {x: 110.3, y: 35.11}
+  boundsFromFloors: 0
+  floorNamePrefix: Floor
+  introScreenY: 0.64
+  introPadding: 6
 --- !u!1 &172209669
 GameObject:
   m_ObjectHideFlags: 0

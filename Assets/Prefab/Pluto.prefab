@@ -357,7 +357,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 497841347458d5642a0605074a36f9be, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Basic_Movement2
-  moveSpeed: 26
+  moveSpeed: 32
   jumpHeight: 23
   timeToApex: 0.35
   fallGravityMultiplier: 2.5

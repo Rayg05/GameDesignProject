@@ -90,6 +90,8 @@ public class BossHealth : MonoBehaviour, IDamageable
     private IEnumerator Death()
     {
         defeated = true;
+        // Neptune has something to say about it back in the hub (first win only; not after the final boss).
+        if (!winGameOnDefeat) BossNews.Post(BossNews.KeyFor(GetComponent<Boss>()));
         Time.timeScale = 0f;
         GameObject player = GameObject.FindGameObjectWithTag("Player");
 

@@ -346,34 +346,6 @@ AudioSource:
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
---- !u!114 &195754250 stripped
-MonoBehaviour:
-  m_CorrespondingSourceObject: {fileID: 8436547265689454977, guid: 2731e3f023b10824ba20385cd9ae6875, type: 3}
-  m_PrefabInstance: {fileID: 660296578}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 195754240}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7afad2071a6a4304abeea64d12673f59, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BossHealth
---- !u!114 &195754256
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 195754240}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 7d27d5b1198a229498a8c0e263decd4f, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::BossReward
-  rewards:
-  - {fileID: 11400000, guid: ddff4c7e1d4c0a34098364163ae89fe4, type: 2}
-  - {fileID: 11400000, guid: fce75ea871050be4ebf6c5717f42936f, type: 2}
-  - {fileID: 11400000, guid: 5bf82a30c4ec3734599b9e64b8f5d52c, type: 2}
-  bossHealth: {fileID: 195754250}
 --- !u!1 &264754713
 GameObject:
   m_ObjectHideFlags: 0
@@ -608,11 +580,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 7567656797137158369, guid: 2731e3f023b10824ba20385cd9ae6875, type: 3}
       propertyPath: hatDamage
-      value: 25
+      value: 20
       objectReference: {fileID: 0}
     - target: {fileID: 7567656797137158369, guid: 2731e3f023b10824ba20385cd9ae6875, type: 3}
       propertyPath: diveDamage
-      value: 50
+      value: 40
       objectReference: {fileID: 0}
     - target: {fileID: 7567656797137158369, guid: 2731e3f023b10824ba20385cd9ae6875, type: 3}
       propertyPath: projectile
@@ -661,9 +633,6 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 3803703699655012891, guid: 2731e3f023b10824ba20385cd9ae6875, type: 3}
       insertIndex: -1
       addedObject: {fileID: 195754248}
-    - targetCorrespondingSourceObject: {fileID: 3803703699655012891, guid: 2731e3f023b10824ba20385cd9ae6875, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 195754256}
   m_SourcePrefab: {fileID: 100100000, guid: 2731e3f023b10824ba20385cd9ae6875, type: 3}
 --- !u!1001 &766396721
 PrefabInstance:

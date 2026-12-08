@@ -13,6 +13,15 @@ public class NPC : MonoBehaviour, Interactable
     private int dialogueIndex;
     private bool isTyping, isDialogueActive;
 
+    // The NPC whose dialogue box is open right now (null if none).
+    public static NPC Talking { get; private set; }
+
+    // Closes whatever conversation is open (used when the inventory opens over Neptune's).
+    public static void EndActiveDialogue()
+    {
+        if (Talking != null) Talking.EndDialogue();
+    }
+
     void Awake()
     {
         InteractPrompt.GetOrAdd(gameObject, "SPEAK");
@@ -25,6 +34,11 @@ public class NPC : MonoBehaviour, Interactable
             dialoguePanel.SetActive(false);
     }
 
+    void OnDisable()
+    {
+        if (Talking == this) Talking = null;
+    }
+
     public bool canInteract()
     {
         return !isDialogueActive;
@@ -34,6 +48,10 @@ public class NPC : MonoBehaviour, Interactable
     {
         // If no dialogue data or the game is paused and no dialogue is active
         if (dialogueData == null /*|| (PauseController.IsGamePaused && !isDialogueActive)*/)
+            return;
+
+        // No talking while the inventory is open (the box would cover the items).
+        if (InventoryWindow.IsOpen)
             return;
 
         if (isDialogueActive)
@@ -50,6 +68,7 @@ public class NPC : MonoBehaviour, Interactable
     {
         isDialogueActive = true;
         dialogueIndex = 0;
+        Talking = this;
 
         nameText.SetText(dialogueData.npcName);
         portraitImage.sprite = dialogueData.npcPortrait;
@@ -113,6 +132,7 @@ public class NPC : MonoBehaviour, Interactable
     {
         StopAllCoroutines();
         isDialogueActive = false;
+        if (Talking == this) Talking = null;
         dialogueText.SetText("");
         dialoguePanel.SetActive(false);
         //Pause controller would be set false here
