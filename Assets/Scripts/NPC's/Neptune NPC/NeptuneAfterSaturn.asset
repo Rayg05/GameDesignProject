@@ -16,8 +16,8 @@ MonoBehaviour:
   npcPortrait: {fileID: 4587741999509736294, guid: 065d65947974955498604115560042d2, type: 3}
   dialogueBox: {fileID: 7495714598454710264, guid: 528e32851561d724c942ada76bfa6840, type: 3}
   dialogueLines:
-  - 'Pluto! I hear you outshone Saturn himself.'
-  - 'He doesn''t hand out praise lightly. Seems you''ve earned his respect.'
-  - 'Come see me whenever you want to change your gear.'
+  - You shined brighter than Saturn, eh?
+  - Nice work. I like to listen to her songs but you're my guy!
+  - I got no new wares, all I can do now is tell you to keep it up.
   typingSpeed: 0.05
   allowsInventory: 1

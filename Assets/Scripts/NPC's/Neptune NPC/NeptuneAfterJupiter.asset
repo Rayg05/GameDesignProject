@@ -16,8 +16,9 @@ MonoBehaviour:
   npcPortrait: {fileID: 4587741999509736294, guid: 065d65947974955498604115560042d2, type: 3}
   dialogueBox: {fileID: 7495714598454710264, guid: 528e32851561d724c942ada76bfa6840, type: 3}
   dialogueLines:
-  - 'You beat Jupiter? The biggest planet of them all!'
-  - 'They say he''s cheering you on now. Never thought I''d see the day.'
-  - 'Rest up, Pluto. You''ve more than earned it.'
+  - You beat Jupiter? Amazing.
+  - He always had a soft spot for you.
+  - Mars is out slacking somewhere, so he won't be an issue.
+  - There's nothing stopping you from Earth now. Good luck.
   typingSpeed: 0.05
   allowsInventory: 1

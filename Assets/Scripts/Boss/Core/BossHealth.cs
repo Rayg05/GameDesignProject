@@ -96,6 +96,7 @@ public class BossHealth : MonoBehaviour, IDamageable
         GameObject player = GameObject.FindGameObjectWithTag("Player");
 
         RedOut();
+        MusicPlayer.PlayBossDefeat(); // plays once over the red screen
 
         // Final hit audio.
         source.pitch = 1f;

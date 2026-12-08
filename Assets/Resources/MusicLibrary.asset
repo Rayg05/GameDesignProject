@@ -26,6 +26,8 @@ MonoBehaviour:
   - sceneName: JupiterBoss
     clip: {fileID: 8300000, guid: e6da188d584eded1bcbec6299aaaf1b5, type: 3}
   - sceneName: EarthBoss
-    clip: {fileID: 8300000, guid: 08fa4340ffc0f8557b9c4fce6aa98661, type: 3}
+    clip: {fileID: 8300000, guid: d2cad6a3edb9f0047b681a58dc11bdfb, type: 3}
+  bossDefeatClip: {fileID: 8300000, guid: fb66d6ee1bca7b144b901e6df61b2272, type: 3}
+  winClip: {fileID: 8300000, guid: 28a1c420ca3531240b18df12928f1bcf, type: 3}
   volume: 0.188
   fadeTime: 1

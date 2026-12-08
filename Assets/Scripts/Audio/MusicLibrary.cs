@@ -13,6 +13,10 @@ public class MusicLibrary : ScriptableObject
     }
 
     public SceneTrack[] tracks;
+
+    [Header("One-off tracks (play once, no loop)")]
+    public AudioClip bossDefeatClip; // when a boss dies and the screen turns red
+    public AudioClip winClip;        // on the win screen after the final boss
     [Range(0f, 1f)] public float volume = 0.6f;
     public float fadeTime = 1f; // seconds to fade out the old track and fade in the new one
 
