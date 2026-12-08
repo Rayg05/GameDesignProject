@@ -27,6 +27,7 @@ public class Saturn_Boss : Boss
     [Header("Sounds")]
     public AudioClip sfx_whipStart;
     public AudioClip sfx_whipCrack;
+    [Range(0f, 1f)] public float drillVolume = 0.35f; // volume of the drill sound during the dive attack
 
     public GameObject whipHitbox;
     BoxCollider2D selfHitbox;
@@ -86,7 +87,7 @@ public class Saturn_Boss : Boss
             // Weight modifiers.
             if(i == 0) { curWeight = 0f; } // Idle should not be possible.
             if(i == 1) { curWeight *= distMod; } // Whip is affected by distance.
-            if (i == 3) { curWeight *= (numhats > 1) ? 0f : (1/distMod); } // Hat is inversely affected by distance and whether there is already two hats out.
+            if (i == 3) { curWeight *= (numhats > 0) ? 0f : (1/distMod); } // Hat is inversely affected by distance, and only one hat can be out at a time.
             if (i == prevIndex) { curWeight *= 0.1f; } // Heavily reduce previous attack weight.
             // Assign to total weight.
             weights[i] = curWeight;

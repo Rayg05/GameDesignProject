@@ -190,11 +190,18 @@ public class BossHealth : MonoBehaviour, IDamageable
         sr.sortingLayerID = TopLayer();
         sr.sortingOrder = 30000;
 
-        float height = cam.orthographicSize * 2f;
-        screen.transform.SetParent(cam.transform);
-        screen.transform.localPosition = new Vector3(0f,0f,10f);
+        // Height of the view at the distance the red quad sits: orthographic cameras see the same
+        // height at any distance, perspective ones (all the boss scenes) see more the farther out it is.
+        const float distance = 10f;
+        float height = cam.orthographic
+            ? cam.orthographicSize * 2f
+            : 2f * distance * Mathf.Tan(cam.fieldOfView * 0.5f * Mathf.Deg2Rad);
+        screen.transform.SetParent(cam.transform, false);
+        screen.transform.localPosition = new Vector3(0f, 0f, distance);
         screen.transform.localRotation = Quaternion.identity;
-        screen.transform.localScale = new Vector3(height * cam.aspect * 1.1f, height * 1.1f, 1f);
+        // 1.5x margin so a camera shake or an odd aspect never shows an edge; divide out any camera scale.
+        Vector3 camScale = cam.transform.lossyScale;
+        screen.transform.localScale = new Vector3(height * cam.aspect * 1.5f / camScale.x, height * 1.5f / camScale.y, 1f);
 
     }
 

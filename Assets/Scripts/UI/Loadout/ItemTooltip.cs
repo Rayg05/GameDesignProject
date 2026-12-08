@@ -33,6 +33,9 @@ public class ItemTooltip : MonoBehaviour
         descriptionText.gameObject.SetActive(!string.IsNullOrEmpty(data.description));
 
         gameObject.SetActive(true);
+        // Look is set in Assets/Resources/TextStyles.asset (after SetActive so TMP has its material)
+        TextStyles.Apply(nameText, TextStyles.Kind.Name);
+        TextStyles.Apply(descriptionText, TextStyles.Kind.Flavor);
         LayoutRebuilder.ForceRebuildLayoutImmediate(rect); // so the height is right before placing it
 
         // centered above the slot, or below it if it would go off the top of the screen

@@ -60,6 +60,9 @@ public class NPC : MonoBehaviour, Interactable
             panelImage.sprite = dialogueData.dialogueBox;
 
         dialoguePanel.SetActive(true);
+        // Look is set in Assets/Resources/TextStyles.asset (after SetActive so TMP has its material)
+        TextStyles.Apply(nameText, TextStyles.Kind.Name);
+        TextStyles.Apply(dialogueText, TextStyles.Kind.Dialogue);
         //Pause controller set true here if we add it
 
         StartCoroutine(TypeLine());

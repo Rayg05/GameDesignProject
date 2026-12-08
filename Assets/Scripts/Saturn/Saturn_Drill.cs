@@ -74,7 +74,7 @@ public class Saturn_Drill : IState {
                     // Play audio
                     source.loop = false;
                     source.pitch = 1f;
-                    source.PlayOneShot(sfx_drill);
+                    source.PlayOneShot(sfx_drill, saturn.drillVolume);
                     audioplayed = true;
                 }
                 t.position += Vector3.down * saturn.diveSpeed * Time.deltaTime;

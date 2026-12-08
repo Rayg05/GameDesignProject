@@ -17,4 +17,4 @@ MonoBehaviour:
   icon: {fileID: 5018245360316724722, guid: fee51f9ad3308cc4a822c160b951aa69, type: 3}
   slotType: 0
   keybind: L-Click
-  unlockedByDefault: 1
+  unlockedByDefault: 0

@@ -17,4 +17,4 @@ MonoBehaviour:
   icon: {fileID: -7243906165378231766, guid: 801f82e4eae4ba647b531a0562149924, type: 3}
   slotType: 1
   keybind: Q
-  unlockedByDefault: 1
+  unlockedByDefault: 0
